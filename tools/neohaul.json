@@ -1,0 +1,7990 @@
+{
+ "activity": {
+  "americium_241": 0.00235,
+  "americium_242": 0.0071,
+  "americium_243": 0.00014,
+  "berkelium_247": 0.000725,
+  "berkelium_248": 0.00325,
+  "caesium_137": 0.033,
+  "californium_249": 0.00285,
+  "californium_250": 0.0765,
+  "californium_251": 0.00115,
+  "californium_252": 0.38,
+  "corium": 1.65e-05,
+  "curium_243": 0.0345,
+  "curium_245": 0.00012,
+  "curium_246": 0.000215,
+  "curium_247": 6.45e-08,
+  "depleted_hea_242": 0.035675000000000005,
+  "depleted_heb_248": 0.25093333333333334,
+  "depleted_hecf_249": 0.38516666666666666,
+  "depleted_hecf_251": 0.40755555555555556,
+  "depleted_hecm_243": 0.032273888888888894,
+  "depleted_hecm_245": 0.014549451611111113,
+  "depleted_hecm_247": 0.015127777777777776,
+  "depleted_hen_236": 0.011972522322222222,
+  "depleted_hep_239": 0.047170555555555556,
+  "depleted_hep_241": 0.04336944444444445,
+  "depleted_heu_233": 0.005641455766666668,
+  "depleted_heu_235": 0.002766877852777778,
+  "depleted_lea_242": 0.011048333333333334,
+  "depleted_leb_248": 0.042319444444444444,
+  "depleted_lecf_249": 0.3788888888888889,
+  "depleted_lecf_251": 0.3751111111111111,
+  "depleted_lecm_243": 0.0111733405,
+  "depleted_lecm_245": 0.005240007166666667,
+  "depleted_lecm_247": 0.005544444444444445,
+  "depleted_len_236": 0.008861763433333333,
+  "depleted_lep_239": 0.012343722222222221,
+  "depleted_lep_241": 0.011635388888888888,
+  "depleted_leu_233": 0.009835300125,
+  "depleted_leu_235": 0.0009374334333333334,
+  "depleted_mix_239": 0.019474488988888886,
+  "depleted_mix_241": 0.01947478896388889,
+  "depleted_tbu": 0.0018764745694444444,
+  "europium_155": 0.21,
+  "fusion": 3.15e-07,
+  "hea_242": 0.00246,
+  "heb_248": 0.0015666666666666667,
+  "hecf_249": 0.25428333333333336,
+  "hecf_251": 0.2537166666666667,
+  "hecm_243": 0.011643333333333334,
+  "hecm_245": 0.00018333333333333334,
+  "hecm_247": 0.00014335483333333333,
+  "hen_236": 2.48e-06,
+  "hep_239": 1.5633333333333335e-05,
+  "hep_241": 0.023835133333333328,
+  "heu_233": 2.1001499999999997e-06,
+  "heu_235": 6.333333333333333e-10,
+  "lea_242": 0.0009133333333333333,
+  "leb_248": 0.0010055555555555555,
+  "lecf_249": 0.3380944444444445,
+  "lecf_251": 0.33790555555555557,
+  "lecm_243": 0.004024444444444445,
+  "lecm_245": 0.00020444444444444446,
+  "lecm_247": 0.00019111827777777777,
+  "len_236": 1.14e-06,
+  "lep_239": 7.011111111111111e-06,
+  "lep_241": 0.007946844444444443,
+  "leu_233": 7.002e-07,
+  "leu_235": 3.611111111111111e-10,
+  "mix_239": 4.611311111111111e-06,
+  "mix_241": 0.007944444644444444,
+  "neptunium_236": 6.5e-06,
+  "neptunium_237": 4.7e-07,
+  "neutron": 0.00505,
+  "plutonium": 4.2e-05,
+  "plutonium_238": 0.0115,
+  "plutonium_239": 4.15e-05,
+  "plutonium_241": 0.0715,
+  "plutonium_242": 2.7e-06,
+  "polonium": 0.29333333333333333,
+  "promethium_147": 0.38,
+  "protactinium_233": 1.5044444444444443,
+  "radium": 0.000625,
+  "ruthenium_106": 0.98,
+  "strontium_90": 0.0345,
+  "tbp": 0.08358024698110801,
+  "tbu": 3.5006752777777777e-07,
+  "thorium": 7.15e-11,
+  "tritium": 0.0115,
+  "uranium": 3.85e-10,
+  "uranium_233": 6.3e-06,
+  "uranium_235": 1.45e-09,
+  "uranium_238": 2.25e-10
+ },
+ "blends": {
+  "hea_242": [
+   [
+    "americium_243",
+    6,
+    100
+   ],
+   [
+    "americium_242",
+    3,
+    100
+   ]
+  ],
+  "heb_248": [
+   [
+    "berkelium_247",
+    6,
+    100
+   ],
+   [
+    "berkelium_248",
+    3,
+    100
+   ]
+  ],
+  "hecf_249": [
+   [
+    "californium_252",
+    6,
+    100
+   ],
+   [
+    "californium_249",
+    3,
+    100
+   ]
+  ],
+  "hecf_251": [
+   [
+    "californium_252",
+    6,
+    100
+   ],
+   [
+    "californium_251",
+    3,
+    100
+   ]
+  ],
+  "hecm_243": [
+   [
+    "curium_246",
+    6,
+    100
+   ],
+   [
+    "curium_243",
+    3,
+    100
+   ]
+  ],
+  "hecm_245": [
+   [
+    "curium_246",
+    6,
+    100
+   ],
+   [
+    "curium_245",
+    3,
+    100
+   ]
+  ],
+  "hecm_247": [
+   [
+    "curium_246",
+    6,
+    100
+   ],
+   [
+    "curium_247",
+    3,
+    100
+   ]
+  ],
+  "hen_236": [
+   [
+    "neptunium_237",
+    6,
+    100
+   ],
+   [
+    "neptunium_236",
+    3,
+    100
+   ]
+  ],
+  "hep_239": [
+   [
+    "plutonium_242",
+    6,
+    100
+   ],
+   [
+    "plutonium_239",
+    3,
+    100
+   ]
+  ],
+  "hep_241": [
+   [
+    "plutonium_242",
+    6,
+    100
+   ],
+   [
+    "plutonium_241",
+    3,
+    100
+   ]
+  ],
+  "heu_233": [
+   [
+    "uranium_238",
+    6,
+    100
+   ],
+   [
+    "uranium_233",
+    3,
+    100
+   ]
+  ],
+  "heu_235": [
+   [
+    "uranium_238",
+    6,
+    100
+   ],
+   [
+    "uranium_235",
+    3,
+    100
+   ]
+  ],
+  "lea_242": [
+   [
+    "americium_243",
+    8,
+    100
+   ],
+   [
+    "americium_242",
+    1,
+    100
+   ]
+  ],
+  "leb_248": [
+   [
+    "berkelium_247",
+    8,
+    100
+   ],
+   [
+    "berkelium_248",
+    1,
+    100
+   ]
+  ],
+  "lecf_249": [
+   [
+    "californium_252",
+    8,
+    100
+   ],
+   [
+    "californium_249",
+    1,
+    100
+   ]
+  ],
+  "lecf_251": [
+   [
+    "californium_252",
+    8,
+    100
+   ],
+   [
+    "californium_251",
+    1,
+    100
+   ]
+  ],
+  "lecm_243": [
+   [
+    "curium_246",
+    8,
+    100
+   ],
+   [
+    "curium_243",
+    1,
+    100
+   ]
+  ],
+  "lecm_245": [
+   [
+    "curium_246",
+    8,
+    100
+   ],
+   [
+    "curium_245",
+    1,
+    100
+   ]
+  ],
+  "lecm_247": [
+   [
+    "curium_246",
+    8,
+    100
+   ],
+   [
+    "curium_247",
+    1,
+    100
+   ]
+  ],
+  "len_236": [
+   [
+    "neptunium_237",
+    8,
+    100
+   ],
+   [
+    "neptunium_236",
+    1,
+    100
+   ]
+  ],
+  "lep_239": [
+   [
+    "plutonium_242",
+    8,
+    100
+   ],
+   [
+    "plutonium_239",
+    1,
+    100
+   ]
+  ],
+  "lep_241": [
+   [
+    "plutonium_242",
+    8,
+    100
+   ],
+   [
+    "plutonium_241",
+    1,
+    100
+   ]
+  ],
+  "leu_233": [
+   [
+    "uranium_238",
+    8,
+    100
+   ],
+   [
+    "uranium_233",
+    1,
+    100
+   ]
+  ],
+  "leu_235": [
+   [
+    "uranium_238",
+    8,
+    100
+   ],
+   [
+    "uranium_235",
+    1,
+    100
+   ]
+  ],
+  "mix_239": [
+   [
+    "uranium_238",
+    8,
+    100
+   ],
+   [
+    "plutonium_239",
+    1,
+    100
+   ]
+  ],
+  "mix_241": [
+   [
+    "uranium_238",
+    8,
+    100
+   ],
+   [
+    "plutonium_241",
+    1,
+    100
+   ]
+  ]
+ },
+ "cooling": {
+  "aluminum_fission_coolant_heater": {
+   "coolant": "aluminum_nak",
+   "kind": "heater",
+   "material": "aluminum",
+   "rate": 175,
+   "rule": "one quartz heater && one lapis heater"
+  },
+  "aluminum_fission_heat_sink": {
+   "coolant": "",
+   "kind": "sink",
+   "material": "aluminum",
+   "rate": 175,
+   "rule": "one quartz sink && one lapis sink"
+  },
+  "ammonia_fission_gas_cooler": {
+   "coolant": "ammonia",
+   "kind": "cooler",
+   "material": "ammonia",
+   "rate": 95,
+   "rule": "exactly two nitrogen coolers && one casing"
+  },
+  "arsenic_fission_coolant_heater": {
+   "coolant": "arsenic_nak",
+   "kind": "heater",
+   "material": "arsenic",
+   "rate": 135,
+   "rule": "two axial reflectors"
+  },
+  "arsenic_fission_heat_sink": {
+   "coolant": "",
+   "kind": "sink",
+   "material": "arsenic",
+   "rate": 135,
+   "rule": "two axial reflectors"
+  },
+  "boron_fission_coolant_heater": {
+   "coolant": "boron_nak",
+   "kind": "heater",
+   "material": "boron",
+   "rate": 160,
+   "rule": "exactly one quartz heater && one casing"
+  },
+  "boron_fission_heat_sink": {
+   "coolant": "",
+   "kind": "sink",
+   "material": "boron",
+   "rate": 160,
+   "rule": "exactly one quartz sink && one casing"
+  },
+  "carbon_dioxide_fission_gas_cooler": {
+   "coolant": "carbon_dioxide",
+   "kind": "cooler",
+   "material": "carbon_dioxide",
+   "rate": 120,
+   "rule": "three moderators"
+  },
+  "carbon_monoxide_fission_gas_cooler": {
+   "coolant": "carbon_monoxide",
+   "kind": "cooler",
+   "material": "carbon_monoxide",
+   "rate": 105,
+   "rule": "exactly one oxygen cooler"
+  },
+  "carobbiite_fission_coolant_heater": {
+   "coolant": "carobbiite_nak",
+   "kind": "heater",
+   "material": "carobbiite",
+   "rate": 140,
+   "rule": "one end_stone heater && one copper heater"
+  },
+  "carobbiite_fission_heat_sink": {
+   "coolant": "",
+   "kind": "sink",
+   "material": "carobbiite",
+   "rate": 140,
+   "rule": "one end_stone sink && one copper sink"
+  },
+  "copper_fission_coolant_heater": {
+   "coolant": "copper_nak",
+   "kind": "heater",
+   "material": "copper",
+   "rate": 75,
+   "rule": "one standard heater"
+  },
+  "copper_fission_heat_sink": {
+   "coolant": "",
+   "kind": "sink",
+   "material": "copper",
+   "rate": 75,
+   "rule": "one water sink"
+  },
+  "cryotheum_fission_coolant_heater": {
+   "coolant": "cryotheum_nak",
+   "kind": "heater",
+   "material": "cryotheum",
+   "rate": 205,
+   "rule": "three vessels"
+  },
+  "cryotheum_fission_heat_sink": {
+   "coolant": "",
+   "kind": "sink",
+   "material": "cryotheum",
+   "rate": 205,
+   "rule": "three cells"
+  },
+  "diamond_fission_coolant_heater": {
+   "coolant": "diamond_nak",
+   "kind": "heater",
+   "material": "diamond",
+   "rate": 200,
+   "rule": "one vessel && one gold heater"
+  },
+  "diamond_fission_heat_sink": {
+   "coolant": "",
+   "kind": "sink",
+   "material": "diamond",
+   "rate": 200,
+   "rule": "one cell && one gold sink"
+  },
+  "diborane_fission_gas_cooler": {
+   "coolant": "diborane",
+   "kind": "cooler",
+   "material": "diborane",
+   "rate": 70,
+   "rule": "two hydrogen coolers"
+  },
+  "emerald_fission_coolant_heater": {
+   "coolant": "emerald_nak",
+   "kind": "heater",
+   "material": "emerald",
+   "rate": 195,
+   "rule": "one moderator && one prismarine heater"
+  },
+  "emerald_fission_heat_sink": {
+   "coolant": "",
+   "kind": "sink",
+   "material": "emerald",
+   "rate": 195,
+   "rule": "one moderator && one prismarine sink"
+  },
+  "end_stone_fission_coolant_heater": {
+   "coolant": "end_stone_nak",
+   "kind": "heater",
+   "material": "end_stone",
+   "rate": 65,
+   "rule": "one reflector"
+  },
+  "end_stone_fission_heat_sink": {
+   "coolant": "",
+   "kind": "sink",
+   "material": "end_stone",
+   "rate": 65,
+   "rule": "one reflector"
+  },
+  "enderium_fission_coolant_heater": {
+   "coolant": "enderium_nak",
+   "kind": "heater",
+   "material": "enderium",
+   "rate": 155,
+   "rule": "three moderators"
+  },
+  "enderium_fission_heat_sink": {
+   "coolant": "",
+   "kind": "sink",
+   "material": "enderium",
+   "rate": 155,
+   "rule": "three moderators"
+  },
+  "ethene_fission_gas_cooler": {
+   "coolant": "ethene",
+   "kind": "cooler",
+   "material": "ethene",
+   "rate": 85,
+   "rule": "exactly one methane cooler"
+  },
+  "ethyne_fission_gas_cooler": {
+   "coolant": "ethyne",
+   "kind": "cooler",
+   "material": "ethyne",
+   "rate": 80,
+   "rule": "one ethene cooler && exactly one moderator"
+  },
+  "fluorine_fission_gas_cooler": {
+   "coolant": "fluorine",
+   "kind": "cooler",
+   "material": "fluorine",
+   "rate": 75,
+   "rule": "one moderator"
+  },
+  "fluorite_fission_coolant_heater": {
+   "coolant": "fluorite_nak",
+   "kind": "heater",
+   "material": "fluorite",
+   "rate": 165,
+   "rule": "one gold heater && one prismarine heater"
+  },
+  "fluorite_fission_heat_sink": {
+   "coolant": "",
+   "kind": "sink",
+   "material": "fluorite",
+   "rate": 165,
+   "rule": "one gold sink && one prismarine sink"
+  },
+  "fluoromethane_fission_gas_cooler": {
+   "coolant": "fluoromethane",
+   "kind": "cooler",
+   "material": "fluoromethane",
+   "rate": 65,
+   "rule": "one fluorine cooler"
+  },
+  "glowstone_fission_coolant_heater": {
+   "coolant": "glowstone_nak",
+   "kind": "heater",
+   "material": "glowstone",
+   "rate": 90,
+   "rule": "two moderators"
+  },
+  "glowstone_fission_heat_sink": {
+   "coolant": "",
+   "kind": "sink",
+   "material": "glowstone",
+   "rate": 90,
+   "rule": "two moderators"
+  },
+  "gold_fission_coolant_heater": {
+   "coolant": "gold_nak",
+   "kind": "heater",
+   "material": "gold",
+   "rate": 110,
+   "rule": "exactly two iron heaters"
+  },
+  "gold_fission_heat_sink": {
+   "coolant": "",
+   "kind": "sink",
+   "material": "gold",
+   "rate": 110,
+   "rule": "exactly two iron sinks"
+  },
+  "helium_fission_gas_cooler": {
+   "coolant": "helium",
+   "kind": "cooler",
+   "material": "helium",
+   "rate": 125,
+   "rule": "three chambers"
+  },
+  "hydrogen_fission_gas_cooler": {
+   "coolant": "hydrogen",
+   "kind": "cooler",
+   "material": "hydrogen",
+   "rate": 110,
+   "rule": "exactly two chambers"
+  },
+  "iron_fission_coolant_heater": {
+   "coolant": "iron_nak",
+   "kind": "heater",
+   "material": "iron",
+   "rate": 50,
+   "rule": "one moderator"
+  },
+  "iron_fission_heat_sink": {
+   "coolant": "",
+   "kind": "sink",
+   "material": "iron",
+   "rate": 50,
+   "rule": "one moderator"
+  },
+  "lapis_fission_coolant_heater": {
+   "coolant": "lapis_nak",
+   "kind": "heater",
+   "material": "lapis",
+   "rate": 100,
+   "rule": "one vessel && one casing"
+  },
+  "lapis_fission_heat_sink": {
+   "coolant": "",
+   "kind": "sink",
+   "material": "lapis",
+   "rate": 100,
+   "rule": "one cell && one casing"
+  },
+  "lead_fission_coolant_heater": {
+   "coolant": "lead_nak",
+   "kind": "heater",
+   "material": "lead",
+   "rate": 60,
+   "rule": "one iron heater"
+  },
+  "lead_fission_heat_sink": {
+   "coolant": "",
+   "kind": "sink",
+   "material": "lead",
+   "rate": 60,
+   "rule": "one iron sink"
+  },
+  "liquid_helium_fission_coolant_heater": {
+   "coolant": "liquid_helium_nak",
+   "kind": "heater",
+   "material": "liquid_helium",
+   "rate": 190,
+   "rule": "exactly two redstone heaters"
+  },
+  "liquid_helium_fission_heat_sink": {
+   "coolant": "",
+   "kind": "sink",
+   "material": "liquid_helium",
+   "rate": 190,
+   "rule": "exactly two redstone sinks"
+  },
+  "liquid_nitrogen_fission_coolant_heater": {
+   "coolant": "liquid_nitrogen_nak",
+   "kind": "heater",
+   "material": "liquid_nitrogen",
+   "rate": 185,
+   "rule": "two copper heaters && one purpur heater"
+  },
+  "liquid_nitrogen_fission_heat_sink": {
+   "coolant": "",
+   "kind": "sink",
+   "material": "liquid_nitrogen",
+   "rate": 185,
+   "rule": "two copper sinks && one purpur sink"
+  },
+  "lithium_fission_coolant_heater": {
+   "coolant": "lithium_nak",
+   "kind": "heater",
+   "material": "lithium",
+   "rate": 130,
+   "rule": "exactly two axial lead heaters && one casing"
+  },
+  "lithium_fission_heat_sink": {
+   "coolant": "",
+   "kind": "sink",
+   "material": "lithium",
+   "rate": 130,
+   "rule": "exactly two axial lead sinks && one casing"
+  },
+  "magnesium_fission_coolant_heater": {
+   "coolant": "magnesium_nak",
+   "kind": "heater",
+   "material": "magnesium",
+   "rate": 125,
+   "rule": "exactly one moderator && one casing"
+  },
+  "magnesium_fission_heat_sink": {
+   "coolant": "",
+   "kind": "sink",
+   "material": "magnesium",
+   "rate": 125,
+   "rule": "exactly one moderator && one casing"
+  },
+  "manganese_fission_coolant_heater": {
+   "coolant": "manganese_nak",
+   "kind": "heater",
+   "material": "manganese",
+   "rate": 150,
+   "rule": "two vessels"
+  },
+  "manganese_fission_heat_sink": {
+   "coolant": "",
+   "kind": "sink",
+   "material": "manganese",
+   "rate": 150,
+   "rule": "two cells"
+  },
+  "methane_fission_gas_cooler": {
+   "coolant": "methane",
+   "kind": "cooler",
+   "material": "methane",
+   "rate": 100,
+   "rule": "two axial moderators"
+  },
+  "nether_brick_fission_coolant_heater": {
+   "coolant": "nether_brick_nak",
+   "kind": "heater",
+   "material": "nether_brick",
+   "rate": 105,
+   "rule": "one obsidian heater"
+  },
+  "nether_brick_fission_heat_sink": {
+   "coolant": "",
+   "kind": "sink",
+   "material": "nether_brick",
+   "rate": 105,
+   "rule": "one obsidian sink"
+  },
+  "nitrogen_fission_gas_cooler": {
+   "coolant": "nitrogen",
+   "kind": "cooler",
+   "material": "nitrogen",
+   "rate": 115,
+   "rule": "exactly two oxygen coolers"
+  },
+  "obsidian_fission_coolant_heater": {
+   "coolant": "obsidian_nak",
+   "kind": "heater",
+   "material": "obsidian",
+   "rate": 70,
+   "rule": "two axial glowstone heaters"
+  },
+  "obsidian_fission_heat_sink": {
+   "coolant": "",
+   "kind": "sink",
+   "material": "obsidian",
+   "rate": 70,
+   "rule": "two axial glowstone sinks"
+  },
+  "oxygen_fission_gas_cooler": {
+   "coolant": "oxygen",
+   "kind": "cooler",
+   "material": "oxygen",
+   "rate": 60,
+   "rule": "one chamber"
+  },
+  "prismarine_fission_coolant_heater": {
+   "coolant": "prismarine_nak",
+   "kind": "heater",
+   "material": "prismarine",
+   "rate": 115,
+   "rule": "two standard heaters"
+  },
+  "prismarine_fission_heat_sink": {
+   "coolant": "",
+   "kind": "sink",
+   "material": "prismarine",
+   "rate": 115,
+   "rule": "two water sinks"
+  },
+  "purpur_fission_coolant_heater": {
+   "coolant": "purpur_nak",
+   "kind": "heater",
+   "material": "purpur",
+   "rate": 95,
+   "rule": "one reflector && one iron heater"
+  },
+  "purpur_fission_heat_sink": {
+   "coolant": "",
+   "kind": "sink",
+   "material": "purpur",
+   "rate": 95,
+   "rule": "one reflector && one iron sink"
+  },
+  "quartz_fission_coolant_heater": {
+   "coolant": "quartz_nak",
+   "kind": "heater",
+   "material": "quartz",
+   "rate": 80,
+   "rule": "one redstone heater"
+  },
+  "quartz_fission_heat_sink": {
+   "coolant": "",
+   "kind": "sink",
+   "material": "quartz",
+   "rate": 80,
+   "rule": "one redstone sink"
+  },
+  "redstone_fission_coolant_heater": {
+   "coolant": "redstone_nak",
+   "kind": "heater",
+   "material": "redstone",
+   "rate": 85,
+   "rule": "one vessel && one moderator"
+  },
+  "redstone_fission_heat_sink": {
+   "coolant": "",
+   "kind": "sink",
+   "material": "redstone",
+   "rate": 85,
+   "rule": "one cell && one moderator"
+  },
+  "silver_fission_coolant_heater": {
+   "coolant": "silver_nak",
+   "kind": "heater",
+   "material": "silver",
+   "rate": 170,
+   "rule": "two glowstone heaters && one tin heater"
+  },
+  "silver_fission_heat_sink": {
+   "coolant": "",
+   "kind": "sink",
+   "material": "silver",
+   "rate": 170,
+   "rule": "two glowstone sinks && one tin sink"
+  },
+  "slime_fission_coolant_heater": {
+   "coolant": "slime_nak",
+   "kind": "heater",
+   "material": "slime",
+   "rate": 145,
+   "rule": "exactly one standard heater && two lead heaters"
+  },
+  "slime_fission_heat_sink": {
+   "coolant": "",
+   "kind": "sink",
+   "material": "slime",
+   "rate": 145,
+   "rule": "exactly one water sink && two lead sinks"
+  },
+  "standard_fission_coolant_heater": {
+   "coolant": "nak",
+   "kind": "heater",
+   "material": "standard",
+   "rate": 55,
+   "rule": "one vessel"
+  },
+  "sulfur_dioxide_fission_gas_cooler": {
+   "coolant": "sulfur_dioxide",
+   "kind": "cooler",
+   "material": "sulfur_dioxide",
+   "rate": 50,
+   "rule": "one reflector"
+  },
+  "sulfur_hexafluoride_fission_gas_cooler": {
+   "coolant": "sulfur_hexafluoride",
+   "kind": "cooler",
+   "material": "sulfur_hexafluoride",
+   "rate": 90,
+   "rule": "two axial sulfur_trioxide coolers && one casing"
+  },
+  "sulfur_trioxide_fission_gas_cooler": {
+   "coolant": "sulfur_trioxide",
+   "kind": "cooler",
+   "material": "sulfur_trioxide",
+   "rate": 55,
+   "rule": "one sulfur_dioxide cooler"
+  },
+  "tin_fission_coolant_heater": {
+   "coolant": "tin_nak",
+   "kind": "heater",
+   "material": "tin",
+   "rate": 120,
+   "rule": "two axial lapis heaters"
+  },
+  "tin_fission_heat_sink": {
+   "coolant": "",
+   "kind": "sink",
+   "material": "tin",
+   "rate": 120,
+   "rule": "two axial lapis sinks"
+  },
+  "villiaumite_fission_coolant_heater": {
+   "coolant": "villiaumite_nak",
+   "kind": "heater",
+   "material": "villiaumite",
+   "rate": 180,
+   "rule": "one redstone heater && one end_stone heater"
+  },
+  "villiaumite_fission_heat_sink": {
+   "coolant": "",
+   "kind": "sink",
+   "material": "villiaumite",
+   "rate": 180,
+   "rule": "one redstone sink && one end_stone sink"
+  },
+  "water_fission_heat_sink": {
+   "coolant": "",
+   "kind": "sink",
+   "material": "water",
+   "rate": 55,
+   "rule": "one cell"
+  }
+ },
+ "decay": {
+  "americium_243_c_from_berkelium_247_c": {
+   "inputs": [
+    "berkelium_247_c"
+   ],
+   "radiation": 0.000725,
+   "result": "americium_243_c"
+  },
+  "americium_243_c_from_curium_247_c": {
+   "inputs": [
+    "curium_247_c"
+   ],
+   "radiation": 6.45e-08,
+   "result": "americium_243_c"
+  },
+  "americium_243_from_berkelium_247": {
+   "inputs": [
+    "berkelium_247"
+   ],
+   "radiation": 0.000725,
+   "result": "americium_243"
+  },
+  "americium_243_from_curium_247": {
+   "inputs": [
+    "curium_247"
+   ],
+   "radiation": 6.45e-08,
+   "result": "americium_243"
+  },
+  "americium_243_ni_from_berkelium_247_ni": {
+   "inputs": [
+    "berkelium_247_ni"
+   ],
+   "radiation": 0.000725,
+   "result": "americium_243_ni"
+  },
+  "americium_243_ni_from_curium_247_ni": {
+   "inputs": [
+    "curium_247_ni"
+   ],
+   "radiation": 6.45e-08,
+   "result": "americium_243_ni"
+  },
+  "americium_243_ox_from_berkelium_247_ox": {
+   "inputs": [
+    "berkelium_247_ox"
+   ],
+   "radiation": 0.000725,
+   "result": "americium_243_ox"
+  },
+  "americium_243_ox_from_curium_247_ox": {
+   "inputs": [
+    "curium_247_ox"
+   ],
+   "radiation": 6.45e-08,
+   "result": "americium_243_ox"
+  },
+  "americium_243_za_from_berkelium_247_za": {
+   "inputs": [
+    "berkelium_247_za"
+   ],
+   "radiation": 0.000725,
+   "result": "americium_243_za"
+  },
+  "americium_243_za_from_curium_247_za": {
+   "inputs": [
+    "curium_247_za"
+   ],
+   "radiation": 6.45e-08,
+   "result": "americium_243_za"
+  },
+  "bismuth_from_233": {
+   "inputs": [
+    "uranium_233",
+    "uranium_233_ox",
+    "uranium_233_ni"
+   ],
+   "radiation": 6.3e-06,
+   "result": "bismuth_dust"
+  },
+  "curium_245_c_from_californium_249_c": {
+   "inputs": [
+    "californium_249_c"
+   ],
+   "radiation": 0.00285,
+   "result": "curium_245_c"
+  },
+  "curium_245_from_californium_249": {
+   "inputs": [
+    "californium_249"
+   ],
+   "radiation": 0.00285,
+   "result": "curium_245"
+  },
+  "curium_245_ni_from_californium_249_ni": {
+   "inputs": [
+    "californium_249_ni"
+   ],
+   "radiation": 0.00285,
+   "result": "curium_245_ni"
+  },
+  "curium_245_ox_from_californium_249_ox": {
+   "inputs": [
+    "californium_249_ox"
+   ],
+   "radiation": 0.00285,
+   "result": "curium_245_ox"
+  },
+  "curium_245_za_from_californium_249_za": {
+   "inputs": [
+    "californium_249_za"
+   ],
+   "radiation": 0.00285,
+   "result": "curium_245_za"
+  },
+  "curium_246_c_from_californium_250_c": {
+   "inputs": [
+    "californium_250_c"
+   ],
+   "radiation": 0.0765,
+   "result": "curium_246_c"
+  },
+  "curium_246_from_californium_250": {
+   "inputs": [
+    "californium_250"
+   ],
+   "radiation": 0.0765,
+   "result": "curium_246"
+  },
+  "curium_246_ni_from_californium_250_ni": {
+   "inputs": [
+    "californium_250_ni"
+   ],
+   "radiation": 0.0765,
+   "result": "curium_246_ni"
+  },
+  "curium_246_ox_from_californium_250_ox": {
+   "inputs": [
+    "californium_250_ox"
+   ],
+   "radiation": 0.0765,
+   "result": "curium_246_ox"
+  },
+  "curium_246_za_from_californium_250_za": {
+   "inputs": [
+    "californium_250_za"
+   ],
+   "radiation": 0.0765,
+   "result": "curium_246_za"
+  },
+  "curium_247_c_from_californium_251_c": {
+   "inputs": [
+    "californium_251_c"
+   ],
+   "radiation": 0.00115,
+   "result": "curium_247_c"
+  },
+  "curium_247_from_californium_251": {
+   "inputs": [
+    "californium_251"
+   ],
+   "radiation": 0.00115,
+   "result": "curium_247"
+  },
+  "curium_247_ni_from_californium_251_ni": {
+   "inputs": [
+    "californium_251_ni"
+   ],
+   "radiation": 0.00115,
+   "result": "curium_247_ni"
+  },
+  "curium_247_ox_from_californium_251_ox": {
+   "inputs": [
+    "californium_251_ox"
+   ],
+   "radiation": 0.00115,
+   "result": "curium_247_ox"
+  },
+  "curium_247_za_from_californium_251_za": {
+   "inputs": [
+    "californium_251_za"
+   ],
+   "radiation": 0.00115,
+   "result": "curium_247_za"
+  },
+  "gadolinium_from_europium_155": {
+   "inputs": [
+    "europium_155_dust"
+   ],
+   "radiation": 0.21,
+   "result": "gadolinium_dust"
+  },
+  "lead_from_235": {
+   "inputs": [
+    "uranium_235",
+    "uranium_235_ox",
+    "uranium_235_ni"
+   ],
+   "radiation": 1.45e-09,
+   "result": "lead_dust"
+  },
+  "lead_from_238": {
+   "inputs": [
+    "plutonium_238",
+    "plutonium_238_ox",
+    "plutonium_238_ni"
+   ],
+   "radiation": 0.0115,
+   "result": "lead_dust"
+  },
+  "lead_from_242": {
+   "inputs": [
+    "americium_242",
+    "americium_242_ox",
+    "americium_242_ni"
+   ],
+   "radiation": 0.0071,
+   "result": "lead_dust"
+  },
+  "lead_from_polonium": {
+   "inputs": [
+    "polonium_dust"
+   ],
+   "radiation": 0.29333333333333333,
+   "result": "lead_dust"
+  },
+  "lead_from_radium": {
+   "inputs": [
+    "radium_dust"
+   ],
+   "radiation": 0.000625,
+   "result": "lead_dust"
+  },
+  "lead_from_thorium": {
+   "inputs": [
+    "thorium_ingot"
+   ],
+   "radiation": 7.15e-11,
+   "result": "lead_dust"
+  },
+  "neptunium_237_c_from_americium_241_c": {
+   "inputs": [
+    "americium_241_c"
+   ],
+   "radiation": 0.00235,
+   "result": "neptunium_237_c"
+  },
+  "neptunium_237_c_from_plutonium_241_c": {
+   "inputs": [
+    "plutonium_241_c"
+   ],
+   "radiation": 0.0715,
+   "result": "neptunium_237_c"
+  },
+  "neptunium_237_from_americium_241": {
+   "inputs": [
+    "americium_241"
+   ],
+   "radiation": 0.00235,
+   "result": "neptunium_237"
+  },
+  "neptunium_237_from_plutonium_241": {
+   "inputs": [
+    "plutonium_241"
+   ],
+   "radiation": 0.0715,
+   "result": "neptunium_237"
+  },
+  "neptunium_237_ni_from_americium_241_ni": {
+   "inputs": [
+    "americium_241_ni"
+   ],
+   "radiation": 0.00235,
+   "result": "neptunium_237_ni"
+  },
+  "neptunium_237_ni_from_plutonium_241_ni": {
+   "inputs": [
+    "plutonium_241_ni"
+   ],
+   "radiation": 0.0715,
+   "result": "neptunium_237_ni"
+  },
+  "neptunium_237_ox_from_americium_241_ox": {
+   "inputs": [
+    "americium_241_ox"
+   ],
+   "radiation": 0.00235,
+   "result": "neptunium_237_ox"
+  },
+  "neptunium_237_ox_from_plutonium_241_ox": {
+   "inputs": [
+    "plutonium_241_ox"
+   ],
+   "radiation": 0.0715,
+   "result": "neptunium_237_ox"
+  },
+  "neptunium_237_za_from_americium_241_za": {
+   "inputs": [
+    "americium_241_za"
+   ],
+   "radiation": 0.00235,
+   "result": "neptunium_237_za"
+  },
+  "neptunium_237_za_from_plutonium_241_za": {
+   "inputs": [
+    "plutonium_241_za"
+   ],
+   "radiation": 0.0715,
+   "result": "neptunium_237_za"
+  },
+  "palladium_from_ruthenium_106": {
+   "inputs": [
+    "ruthenium_106_dust"
+   ],
+   "radiation": 0.98,
+   "result": "palladium_dust"
+  },
+  "plutonium_239_c_from_americium_243_c": {
+   "inputs": [
+    "americium_243_c"
+   ],
+   "radiation": 0.00014,
+   "result": "plutonium_239_c"
+  },
+  "plutonium_239_c_from_curium_243_c": {
+   "inputs": [
+    "curium_243_c"
+   ],
+   "radiation": 0.0345,
+   "result": "plutonium_239_c"
+  },
+  "plutonium_239_from_americium_243": {
+   "inputs": [
+    "americium_243"
+   ],
+   "radiation": 0.00014,
+   "result": "plutonium_239"
+  },
+  "plutonium_239_from_curium_243": {
+   "inputs": [
+    "curium_243"
+   ],
+   "radiation": 0.0345,
+   "result": "plutonium_239"
+  },
+  "plutonium_239_ni_from_americium_243_ni": {
+   "inputs": [
+    "americium_243_ni"
+   ],
+   "radiation": 0.00014,
+   "result": "plutonium_239_ni"
+  },
+  "plutonium_239_ni_from_curium_243_ni": {
+   "inputs": [
+    "curium_243_ni"
+   ],
+   "radiation": 0.0345,
+   "result": "plutonium_239_ni"
+  },
+  "plutonium_239_ox_from_americium_243_ox": {
+   "inputs": [
+    "americium_243_ox"
+   ],
+   "radiation": 0.00014,
+   "result": "plutonium_239_ox"
+  },
+  "plutonium_239_ox_from_curium_243_ox": {
+   "inputs": [
+    "curium_243_ox"
+   ],
+   "radiation": 0.0345,
+   "result": "plutonium_239_ox"
+  },
+  "plutonium_239_za_from_americium_243_za": {
+   "inputs": [
+    "americium_243_za"
+   ],
+   "radiation": 0.00014,
+   "result": "plutonium_239_za"
+  },
+  "plutonium_239_za_from_curium_243_za": {
+   "inputs": [
+    "curium_243_za"
+   ],
+   "radiation": 0.0345,
+   "result": "plutonium_239_za"
+  },
+  "plutonium_241_c_from_curium_245_c": {
+   "inputs": [
+    "curium_245_c"
+   ],
+   "radiation": 0.00012,
+   "result": "plutonium_241_c"
+  },
+  "plutonium_241_from_curium_245": {
+   "inputs": [
+    "curium_245"
+   ],
+   "radiation": 0.00012,
+   "result": "plutonium_241"
+  },
+  "plutonium_241_ni_from_curium_245_ni": {
+   "inputs": [
+    "curium_245_ni"
+   ],
+   "radiation": 0.00012,
+   "result": "plutonium_241_ni"
+  },
+  "plutonium_241_ox_from_curium_245_ox": {
+   "inputs": [
+    "curium_245_ox"
+   ],
+   "radiation": 0.00012,
+   "result": "plutonium_241_ox"
+  },
+  "plutonium_241_za_from_curium_245_za": {
+   "inputs": [
+    "curium_245_za"
+   ],
+   "radiation": 0.00012,
+   "result": "plutonium_241_za"
+  },
+  "plutonium_242_c_from_curium_246_c": {
+   "inputs": [
+    "curium_246_c"
+   ],
+   "radiation": 0.000215,
+   "result": "plutonium_242_c"
+  },
+  "plutonium_242_from_curium_246": {
+   "inputs": [
+    "curium_246"
+   ],
+   "radiation": 0.000215,
+   "result": "plutonium_242"
+  },
+  "plutonium_242_ni_from_curium_246_ni": {
+   "inputs": [
+    "curium_246_ni"
+   ],
+   "radiation": 0.000215,
+   "result": "plutonium_242_ni"
+  },
+  "plutonium_242_ox_from_curium_246_ox": {
+   "inputs": [
+    "curium_246_ox"
+   ],
+   "radiation": 0.000215,
+   "result": "plutonium_242_ox"
+  },
+  "plutonium_242_za_from_curium_246_za": {
+   "inputs": [
+    "curium_246_za"
+   ],
+   "radiation": 0.000215,
+   "result": "plutonium_242_za"
+  },
+  "radium_from_238": {
+   "inputs": [
+    "uranium_238",
+    "uranium_238_ox",
+    "uranium_238_ni"
+   ],
+   "radiation": 2.25e-10,
+   "result": "radium_dust"
+  },
+  "samarium_from_promethium_147": {
+   "inputs": [
+    "promethium_147_dust"
+   ],
+   "radiation": 0.38,
+   "result": "samarium_alloy"
+  },
+  "tbu_from_tbp_dust": {
+   "inputs": [
+    "tbp_dust"
+   ],
+   "radiation": 0.08358024698110801,
+   "result": "tbu"
+  },
+  "thorium_from_236": {
+   "inputs": [
+    "neptunium_236",
+    "neptunium_236_ox",
+    "neptunium_236_ni"
+   ],
+   "radiation": 6.5e-06,
+   "result": "thorium_dust"
+  },
+  "thorium_from_248": {
+   "inputs": [
+    "berkelium_248",
+    "berkelium_248_ox",
+    "berkelium_248_ni"
+   ],
+   "radiation": 0.00325,
+   "result": "thorium_dust"
+  },
+  "thorium_from_252": {
+   "inputs": [
+    "californium_252",
+    "californium_252_ox",
+    "californium_252_ni"
+   ],
+   "radiation": 0.38,
+   "result": "thorium_dust"
+  },
+  "uranium_233_c_from_neptunium_237_c": {
+   "inputs": [
+    "neptunium_237_c"
+   ],
+   "radiation": 4.7e-07,
+   "result": "uranium_233_c"
+  },
+  "uranium_233_from_neptunium_237": {
+   "inputs": [
+    "neptunium_237"
+   ],
+   "radiation": 4.7e-07,
+   "result": "uranium_233"
+  },
+  "uranium_233_from_protactinium_233_dust": {
+   "inputs": [
+    "protactinium_233_dust"
+   ],
+   "radiation": 1.5044444444444443,
+   "result": "uranium_233"
+  },
+  "uranium_233_ni_from_neptunium_237_ni": {
+   "inputs": [
+    "neptunium_237_ni"
+   ],
+   "radiation": 4.7e-07,
+   "result": "uranium_233_ni"
+  },
+  "uranium_233_ox_from_neptunium_237_ox": {
+   "inputs": [
+    "neptunium_237_ox"
+   ],
+   "radiation": 4.7e-07,
+   "result": "uranium_233_ox"
+  },
+  "uranium_233_za_from_neptunium_237_za": {
+   "inputs": [
+    "neptunium_237_za"
+   ],
+   "radiation": 4.7e-07,
+   "result": "uranium_233_za"
+  },
+  "uranium_235_c_from_plutonium_239_c": {
+   "inputs": [
+    "plutonium_239_c"
+   ],
+   "radiation": 4.15e-05,
+   "result": "uranium_235_c"
+  },
+  "uranium_235_from_plutonium_239": {
+   "inputs": [
+    "plutonium_239"
+   ],
+   "radiation": 4.15e-05,
+   "result": "uranium_235"
+  },
+  "uranium_235_ni_from_plutonium_239_ni": {
+   "inputs": [
+    "plutonium_239_ni"
+   ],
+   "radiation": 4.15e-05,
+   "result": "uranium_235_ni"
+  },
+  "uranium_235_ox_from_plutonium_239_ox": {
+   "inputs": [
+    "plutonium_239_ox"
+   ],
+   "radiation": 4.15e-05,
+   "result": "uranium_235_ox"
+  },
+  "uranium_235_za_from_plutonium_239_za": {
+   "inputs": [
+    "plutonium_239_za"
+   ],
+   "radiation": 4.15e-05,
+   "result": "uranium_235_za"
+  },
+  "uranium_238_c_from_plutonium_242_c": {
+   "inputs": [
+    "plutonium_242_c"
+   ],
+   "radiation": 2.7e-06,
+   "result": "uranium_238_c"
+  },
+  "uranium_238_from_plutonium_242": {
+   "inputs": [
+    "plutonium_242"
+   ],
+   "radiation": 2.7e-06,
+   "result": "uranium_238"
+  },
+  "uranium_238_ni_from_plutonium_242_ni": {
+   "inputs": [
+    "plutonium_242_ni"
+   ],
+   "radiation": 2.7e-06,
+   "result": "uranium_238_ni"
+  },
+  "uranium_238_ox_from_plutonium_242_ox": {
+   "inputs": [
+    "plutonium_242_ox"
+   ],
+   "radiation": 2.7e-06,
+   "result": "uranium_238_ox"
+  },
+  "uranium_238_za_from_plutonium_242_za": {
+   "inputs": [
+    "plutonium_242_za"
+   ],
+   "radiation": 2.7e-06,
+   "result": "uranium_238_za"
+  },
+  "zirconium_from_strontium_90": {
+   "inputs": [
+    "strontium_90_dust"
+   ],
+   "radiation": 0.0345,
+   "result": "zirconium_dust"
+  }
+ },
+ "fuels": {
+  "hea_242_fluoride_flibe": {
+   "criticality": 32,
+   "decayFactor": 0.08,
+   "efficiency": 1.4,
+   "family": "msr",
+   "heat": 936,
+   "intrinsic": 0,
+   "radiation": 0.0005958593749999999,
+   "selfPriming": false,
+   "spent": "depleted_hea_242_fluoride_flibe",
+   "time": 12.819444444444445
+  },
+  "hea_242_ni": {
+   "criticality": 40,
+   "decayFactor": 0.08,
+   "efficiency": 1.4,
+   "family": "sfr",
+   "heat": 936,
+   "intrinsic": 0,
+   "radiation": 0.0005958593749999999,
+   "selfPriming": false,
+   "spent": "depleted_hea_242_ni",
+   "time": 1846
+  },
+  "hea_242_ox": {
+   "criticality": 32,
+   "decayFactor": 0.08,
+   "efficiency": 1.4,
+   "family": "sfr",
+   "heat": 1170,
+   "intrinsic": 0,
+   "radiation": 0.0005958593749999999,
+   "selfPriming": false,
+   "spent": "depleted_hea_242_ox",
+   "time": 1476
+  },
+  "hea_242_tr": {
+   "criticality": 27,
+   "decayFactor": 0.08,
+   "efficiency": 1.4,
+   "family": "pbr",
+   "heat": 1170,
+   "intrinsic": 10,
+   "radiation": 0.0005958593749999999,
+   "selfPriming": false,
+   "spent": "depleted_hea_242_tr",
+   "time": 1476
+  },
+  "hea_242_za": {
+   "criticality": 27,
+   "decayFactor": 0.08,
+   "efficiency": 1.4,
+   "family": "sfr",
+   "heat": 1464,
+   "intrinsic": 0,
+   "radiation": 0.0005958593749999999,
+   "selfPriming": false,
+   "spent": "depleted_hea_242_za",
+   "time": 1180
+  },
+  "heb_248_fluoride_flibe": {
+   "criticality": 36,
+   "decayFactor": 0.09,
+   "efficiency": 1.7,
+   "family": "msr",
+   "heat": 636,
+   "intrinsic": 0,
+   "radiation": 0.003945312500000001,
+   "selfPriming": false,
+   "spent": "depleted_heb_248_fluoride_flibe",
+   "time": 18.86111111111111
+  },
+  "heb_248_ni": {
+   "criticality": 45,
+   "decayFactor": 0.09,
+   "efficiency": 1.7,
+   "family": "sfr",
+   "heat": 636,
+   "intrinsic": 0,
+   "radiation": 0.003945312500000001,
+   "selfPriming": false,
+   "spent": "depleted_heb_248_ni",
+   "time": 2716
+  },
+  "heb_248_ox": {
+   "criticality": 36,
+   "decayFactor": 0.09,
+   "efficiency": 1.7,
+   "family": "sfr",
+   "heat": 798,
+   "intrinsic": 0,
+   "radiation": 0.003945312500000001,
+   "selfPriming": false,
+   "spent": "depleted_heb_248_ox",
+   "time": 2166
+  },
+  "heb_248_tr": {
+   "criticality": 31,
+   "decayFactor": 0.09,
+   "efficiency": 1.7,
+   "family": "pbr",
+   "heat": 798,
+   "intrinsic": 10,
+   "radiation": 0.003945312500000001,
+   "selfPriming": false,
+   "spent": "depleted_heb_248_tr",
+   "time": 2166
+  },
+  "heb_248_za": {
+   "criticality": 31,
+   "decayFactor": 0.09,
+   "efficiency": 1.7,
+   "family": "sfr",
+   "heat": 996,
+   "intrinsic": 0,
+   "radiation": 0.003945312500000001,
+   "selfPriming": false,
+   "spent": "depleted_heb_248_za",
+   "time": 1734
+  },
+  "hecf_249_fluoride_flibe": {
+   "criticality": 30,
+   "decayFactor": 0.1,
+   "efficiency": 1.8,
+   "family": "msr",
+   "heat": 1296,
+   "intrinsic": 0,
+   "radiation": 0.009991406250000001,
+   "selfPriming": true,
+   "spent": "depleted_hecf_249_fluoride_flibe",
+   "time": 9.26388888888889
+  },
+  "hecf_249_ni": {
+   "criticality": 37,
+   "decayFactor": 0.1,
+   "efficiency": 1.8,
+   "family": "sfr",
+   "heat": 1296,
+   "intrinsic": 0,
+   "radiation": 0.009991406250000001,
+   "selfPriming": true,
+   "spent": "depleted_hecf_249_ni",
+   "time": 1334
+  },
+  "hecf_249_ox": {
+   "criticality": 30,
+   "decayFactor": 0.1,
+   "efficiency": 1.8,
+   "family": "sfr",
+   "heat": 1620,
+   "intrinsic": 0,
+   "radiation": 0.009991406250000001,
+   "selfPriming": true,
+   "spent": "depleted_hecf_249_ox",
+   "time": 1066
+  },
+  "hecf_249_tr": {
+   "criticality": 25,
+   "decayFactor": 0.1,
+   "efficiency": 1.8,
+   "family": "pbr",
+   "heat": 1620,
+   "intrinsic": 10,
+   "radiation": 0.009991406250000001,
+   "selfPriming": true,
+   "spent": "depleted_hecf_249_tr",
+   "time": 1066
+  },
+  "hecf_249_za": {
+   "criticality": 25,
+   "decayFactor": 0.1,
+   "efficiency": 1.8,
+   "family": "sfr",
+   "heat": 2028,
+   "intrinsic": 0,
+   "radiation": 0.009991406250000001,
+   "selfPriming": true,
+   "spent": "depleted_hecf_249_za",
+   "time": 852
+  },
+  "hecf_251_fluoride_flibe": {
+   "criticality": 35,
+   "decayFactor": 0.1,
+   "efficiency": 1.85,
+   "family": "msr",
+   "heat": 690,
+   "intrinsic": 0,
+   "radiation": 0.010332378472222223,
+   "selfPriming": true,
+   "spent": "depleted_hecf_251_fluoride_flibe",
+   "time": 17.38888888888889
+  },
+  "hecf_251_ni": {
+   "criticality": 44,
+   "decayFactor": 0.1,
+   "efficiency": 1.85,
+   "family": "sfr",
+   "heat": 690,
+   "intrinsic": 0,
+   "radiation": 0.010332378472222223,
+   "selfPriming": true,
+   "spent": "depleted_hecf_251_ni",
+   "time": 2504
+  },
+  "hecf_251_ox": {
+   "criticality": 35,
+   "decayFactor": 0.1,
+   "efficiency": 1.85,
+   "family": "sfr",
+   "heat": 864,
+   "intrinsic": 0,
+   "radiation": 0.010332378472222223,
+   "selfPriming": true,
+   "spent": "depleted_hecf_251_ox",
+   "time": 2000
+  },
+  "hecf_251_tr": {
+   "criticality": 30,
+   "decayFactor": 0.1,
+   "efficiency": 1.85,
+   "family": "pbr",
+   "heat": 864,
+   "intrinsic": 10,
+   "radiation": 0.010332378472222223,
+   "selfPriming": true,
+   "spent": "depleted_hecf_251_tr",
+   "time": 2000
+  },
+  "hecf_251_za": {
+   "criticality": 30,
+   "decayFactor": 0.1,
+   "efficiency": 1.85,
+   "family": "sfr",
+   "heat": 1080,
+   "intrinsic": 0,
+   "radiation": 0.010332378472222223,
+   "selfPriming": true,
+   "spent": "depleted_hecf_251_za",
+   "time": 1600
+  },
+  "hecm_243_fluoride_flibe": {
+   "criticality": 33,
+   "decayFactor": 0.085,
+   "efficiency": 1.5,
+   "family": "msr",
+   "heat": 924,
+   "intrinsic": 0,
+   "radiation": 0.0006862065972222223,
+   "selfPriming": false,
+   "spent": "depleted_hecm_243_fluoride_flibe",
+   "time": 12.98611111111111
+  },
+  "hecm_243_ni": {
+   "criticality": 41,
+   "decayFactor": 0.085,
+   "efficiency": 1.5,
+   "family": "sfr",
+   "heat": 924,
+   "intrinsic": 0,
+   "radiation": 0.0006862065972222223,
+   "selfPriming": false,
+   "spent": "depleted_hecm_243_ni",
+   "time": 1870
+  },
+  "hecm_243_ox": {
+   "criticality": 33,
+   "decayFactor": 0.085,
+   "efficiency": 1.5,
+   "family": "sfr",
+   "heat": 1152,
+   "intrinsic": 0,
+   "radiation": 0.0006862065972222223,
+   "selfPriming": false,
+   "spent": "depleted_hecm_243_ox",
+   "time": 1500
+  },
+  "hecm_243_tr": {
+   "criticality": 28,
+   "decayFactor": 0.085,
+   "efficiency": 1.5,
+   "family": "pbr",
+   "heat": 1152,
+   "intrinsic": 10,
+   "radiation": 0.0006862065972222223,
+   "selfPriming": false,
+   "spent": "depleted_hecm_243_tr",
+   "time": 1500
+  },
+  "hecm_243_za": {
+   "criticality": 28,
+   "decayFactor": 0.085,
+   "efficiency": 1.5,
+   "family": "sfr",
+   "heat": 1440,
+   "intrinsic": 0,
+   "radiation": 0.0006862065972222223,
+   "selfPriming": false,
+   "spent": "depleted_hecm_243_za",
+   "time": 1200
+  },
+  "hecm_245_fluoride_flibe": {
+   "criticality": 37,
+   "decayFactor": 0.085,
+   "efficiency": 1.55,
+   "family": "msr",
+   "heat": 570,
+   "intrinsic": 0,
+   "radiation": 0.00023019976475694448,
+   "selfPriming": false,
+   "spent": "depleted_hecm_245_fluoride_flibe",
+   "time": 21.055555555555557
+  },
+  "hecm_245_ni": {
+   "criticality": 47,
+   "decayFactor": 0.085,
+   "efficiency": 1.55,
+   "family": "sfr",
+   "heat": 570,
+   "intrinsic": 0,
+   "radiation": 0.00023019976475694448,
+   "selfPriming": false,
+   "spent": "depleted_hecm_245_ni",
+   "time": 3032
+  },
+  "hecm_245_ox": {
+   "criticality": 37,
+   "decayFactor": 0.085,
+   "efficiency": 1.55,
+   "family": "sfr",
+   "heat": 714,
+   "intrinsic": 0,
+   "radiation": 0.00023019976475694448,
+   "selfPriming": false,
+   "spent": "depleted_hecm_245_ox",
+   "time": 2420
+  },
+  "hecm_245_tr": {
+   "criticality": 32,
+   "decayFactor": 0.085,
+   "efficiency": 1.55,
+   "family": "pbr",
+   "heat": 714,
+   "intrinsic": 10,
+   "radiation": 0.00023019976475694448,
+   "selfPriming": false,
+   "spent": "depleted_hecm_245_tr",
+   "time": 2420
+  },
+  "hecm_245_za": {
+   "criticality": 32,
+   "decayFactor": 0.085,
+   "efficiency": 1.55,
+   "family": "sfr",
+   "heat": 894,
+   "intrinsic": 0,
+   "radiation": 0.00023019976475694448,
+   "selfPriming": false,
+   "spent": "depleted_hecm_245_za",
+   "time": 1932
+  },
+  "hecm_247_fluoride_flibe": {
+   "criticality": 36,
+   "decayFactor": 0.085,
+   "efficiency": 1.6,
+   "family": "msr",
+   "heat": 642,
+   "intrinsic": 0,
+   "radiation": 0.00023861144704861108,
+   "selfPriming": false,
+   "spent": "depleted_hecm_247_fluoride_flibe",
+   "time": 18.694444444444443
+  },
+  "hecm_247_ni": {
+   "criticality": 45,
+   "decayFactor": 0.085,
+   "efficiency": 1.6,
+   "family": "sfr",
+   "heat": 642,
+   "intrinsic": 0,
+   "radiation": 0.00023861144704861108,
+   "selfPriming": false,
+   "spent": "depleted_hecm_247_ni",
+   "time": 2692
+  },
+  "hecm_247_ox": {
+   "criticality": 36,
+   "decayFactor": 0.085,
+   "efficiency": 1.6,
+   "family": "sfr",
+   "heat": 804,
+   "intrinsic": 0,
+   "radiation": 0.00023861144704861108,
+   "selfPriming": false,
+   "spent": "depleted_hecm_247_ox",
+   "time": 2150
+  },
+  "hecm_247_tr": {
+   "criticality": 30,
+   "decayFactor": 0.085,
+   "efficiency": 1.6,
+   "family": "pbr",
+   "heat": 804,
+   "intrinsic": 10,
+   "radiation": 0.00023861144704861108,
+   "selfPriming": false,
+   "spent": "depleted_hecm_247_tr",
+   "time": 2150
+  },
+  "hecm_247_za": {
+   "criticality": 30,
+   "decayFactor": 0.085,
+   "efficiency": 1.6,
+   "family": "sfr",
+   "heat": 1008,
+   "intrinsic": 0,
+   "radiation": 0.00023861144704861108,
+   "selfPriming": false,
+   "spent": "depleted_hecm_247_za",
+   "time": 1714
+  },
+  "hen_236_fluoride_flibe": {
+   "criticality": 35,
+   "decayFactor": 0.07,
+   "efficiency": 1.15,
+   "family": "msr",
+   "heat": 702,
+   "intrinsic": 0,
+   "radiation": 0.0001871094112847222,
+   "selfPriming": false,
+   "spent": "depleted_hen_236_fluoride_flibe",
+   "time": 17.09722222222222
+  },
+  "hen_236_ni": {
+   "criticality": 44,
+   "decayFactor": 0.07,
+   "efficiency": 1.15,
+   "family": "sfr",
+   "heat": 702,
+   "intrinsic": 0,
+   "radiation": 0.0001871094112847222,
+   "selfPriming": false,
+   "spent": "depleted_hen_236_ni",
+   "time": 2462
+  },
+  "hen_236_ox": {
+   "criticality": 35,
+   "decayFactor": 0.07,
+   "efficiency": 1.15,
+   "family": "sfr",
+   "heat": 876,
+   "intrinsic": 0,
+   "radiation": 0.0001871094112847222,
+   "selfPriming": false,
+   "spent": "depleted_hen_236_ox",
+   "time": 1972
+  },
+  "hen_236_tr": {
+   "criticality": 30,
+   "decayFactor": 0.07,
+   "efficiency": 1.15,
+   "family": "pbr",
+   "heat": 876,
+   "intrinsic": 10,
+   "radiation": 0.0001871094112847222,
+   "selfPriming": false,
+   "spent": "depleted_hen_236_tr",
+   "time": 1972
+  },
+  "hen_236_za": {
+   "criticality": 30,
+   "decayFactor": 0.07,
+   "efficiency": 1.15,
+   "family": "sfr",
+   "heat": 1098,
+   "intrinsic": 0,
+   "radiation": 0.0001871094112847222,
+   "selfPriming": false,
+   "spent": "depleted_hen_236_za",
+   "time": 1574
+  },
+  "hep_239_fluoride_flibe": {
+   "criticality": 49,
+   "decayFactor": 0.075,
+   "efficiency": 1.25,
+   "family": "msr",
+   "heat": 300,
+   "intrinsic": 0,
+   "radiation": 0.0007372842013888889,
+   "selfPriming": false,
+   "spent": "depleted_hep_239_fluoride_flibe",
+   "time": 40.0
+  },
+  "hep_239_ni": {
+   "criticality": 62,
+   "decayFactor": 0.075,
+   "efficiency": 1.25,
+   "family": "sfr",
+   "heat": 300,
+   "intrinsic": 0,
+   "radiation": 0.0007372842013888889,
+   "selfPriming": false,
+   "spent": "depleted_hep_239_ni",
+   "time": 5760
+  },
+  "hep_239_ox": {
+   "criticality": 49,
+   "decayFactor": 0.075,
+   "efficiency": 1.25,
+   "family": "sfr",
+   "heat": 378,
+   "intrinsic": 0,
+   "radiation": 0.0007372842013888889,
+   "selfPriming": false,
+   "spent": "depleted_hep_239_ox",
+   "time": 4572
+  },
+  "hep_239_tr": {
+   "criticality": 42,
+   "decayFactor": 0.075,
+   "efficiency": 1.25,
+   "family": "pbr",
+   "heat": 378,
+   "intrinsic": 10,
+   "radiation": 0.0007372842013888889,
+   "selfPriming": false,
+   "spent": "depleted_hep_239_tr",
+   "time": 4572
+  },
+  "hep_239_za": {
+   "criticality": 42,
+   "decayFactor": 0.075,
+   "efficiency": 1.25,
+   "family": "sfr",
+   "heat": 474,
+   "intrinsic": 0,
+   "radiation": 0.0007372842013888889,
+   "selfPriming": false,
+   "spent": "depleted_hep_239_za",
+   "time": 3646
+  },
+  "hep_241_fluoride_flibe": {
+   "criticality": 42,
+   "decayFactor": 0.075,
+   "efficiency": 1.3,
+   "family": "msr",
+   "heat": 438,
+   "intrinsic": 0,
+   "radiation": 0.0010500715277777777,
+   "selfPriming": false,
+   "spent": "depleted_hep_241_fluoride_flibe",
+   "time": 27.40277777777778
+  },
+  "hep_241_ni": {
+   "criticality": 52,
+   "decayFactor": 0.075,
+   "efficiency": 1.3,
+   "family": "sfr",
+   "heat": 438,
+   "intrinsic": 0,
+   "radiation": 0.0010500715277777777,
+   "selfPriming": false,
+   "spent": "depleted_hep_241_ni",
+   "time": 3946
+  },
+  "hep_241_ox": {
+   "criticality": 42,
+   "decayFactor": 0.075,
+   "efficiency": 1.3,
+   "family": "sfr",
+   "heat": 546,
+   "intrinsic": 0,
+   "radiation": 0.0010500715277777777,
+   "selfPriming": false,
+   "spent": "depleted_hep_241_ox",
+   "time": 3164
+  },
+  "hep_241_tr": {
+   "criticality": 35,
+   "decayFactor": 0.075,
+   "efficiency": 1.3,
+   "family": "pbr",
+   "heat": 546,
+   "intrinsic": 10,
+   "radiation": 0.0010500715277777777,
+   "selfPriming": false,
+   "spent": "depleted_hep_241_tr",
+   "time": 3164
+  },
+  "hep_241_za": {
+   "criticality": 35,
+   "decayFactor": 0.075,
+   "efficiency": 1.3,
+   "family": "sfr",
+   "heat": 684,
+   "intrinsic": 0,
+   "radiation": 0.0010500715277777777,
+   "selfPriming": false,
+   "spent": "depleted_hep_241_za",
+   "time": 2526
+  },
+  "heu_233_fluoride_flibe": {
+   "criticality": 39,
+   "decayFactor": 0.065,
+   "efficiency": 1.15,
+   "family": "msr",
+   "heat": 516,
+   "intrinsic": 0,
+   "radiation": 8.818056119791668e-05,
+   "selfPriming": false,
+   "spent": "depleted_heu_233_fluoride_flibe",
+   "time": 23.25
+  },
+  "heu_233_ni": {
+   "criticality": 49,
+   "decayFactor": 0.065,
+   "efficiency": 1.1,
+   "family": "sfr",
+   "heat": 516,
+   "intrinsic": 0,
+   "radiation": 8.818056119791668e-05,
+   "selfPriming": false,
+   "spent": "depleted_heu_233_ni",
+   "time": 3348
+  },
+  "heu_233_ox": {
+   "criticality": 39,
+   "decayFactor": 0.065,
+   "efficiency": 1.1,
+   "family": "sfr",
+   "heat": 648,
+   "intrinsic": 0,
+   "radiation": 8.818056119791668e-05,
+   "selfPriming": false,
+   "spent": "depleted_heu_233_ox",
+   "time": 2666
+  },
+  "heu_233_tr": {
+   "criticality": 33,
+   "decayFactor": 0.065,
+   "efficiency": 1.1,
+   "family": "pbr",
+   "heat": 648,
+   "intrinsic": 10,
+   "radiation": 8.818056119791668e-05,
+   "selfPriming": false,
+   "spent": "depleted_heu_233_tr",
+   "time": 2666
+  },
+  "heu_233_za": {
+   "criticality": 33,
+   "decayFactor": 0.065,
+   "efficiency": 1.1,
+   "family": "sfr",
+   "heat": 810,
+   "intrinsic": 0,
+   "radiation": 8.818056119791668e-05,
+   "selfPriming": false,
+   "spent": "depleted_heu_233_za",
+   "time": 2134
+  },
+  "heu_235_fluoride_flibe": {
+   "criticality": 51,
+   "decayFactor": 0.065,
+   "efficiency": 1.05,
+   "family": "msr",
+   "heat": 288,
+   "intrinsic": 0,
+   "radiation": 4.3232476345486116e-05,
+   "selfPriming": false,
+   "spent": "depleted_heu_235_fluoride_flibe",
+   "time": 41.666666666666664
+  },
+  "heu_235_ni": {
+   "criticality": 64,
+   "decayFactor": 0.065,
+   "efficiency": 1.05,
+   "family": "sfr",
+   "heat": 288,
+   "intrinsic": 0,
+   "radiation": 4.3232476345486116e-05,
+   "selfPriming": false,
+   "spent": "depleted_heu_235_ni",
+   "time": 6000
+  },
+  "heu_235_ox": {
+   "criticality": 51,
+   "decayFactor": 0.065,
+   "efficiency": 1.05,
+   "family": "sfr",
+   "heat": 360,
+   "intrinsic": 0,
+   "radiation": 4.3232476345486116e-05,
+   "selfPriming": false,
+   "spent": "depleted_heu_235_ox",
+   "time": 4800
+  },
+  "heu_235_tr": {
+   "criticality": 43,
+   "decayFactor": 0.065,
+   "efficiency": 1.05,
+   "family": "pbr",
+   "heat": 360,
+   "intrinsic": 10,
+   "radiation": 4.3232476345486116e-05,
+   "selfPriming": false,
+   "spent": "depleted_heu_235_tr",
+   "time": 4800
+  },
+  "heu_235_za": {
+   "criticality": 43,
+   "decayFactor": 0.065,
+   "efficiency": 1.05,
+   "family": "sfr",
+   "heat": 450,
+   "intrinsic": 0,
+   "radiation": 4.3232476345486116e-05,
+   "selfPriming": false,
+   "spent": "depleted_heu_235_za",
+   "time": 3840
+  },
+  "lea_242_fluoride_flibe": {
+   "criticality": 65,
+   "decayFactor": 0.08,
+   "efficiency": 1.35,
+   "family": "msr",
+   "heat": 312,
+   "intrinsic": 0,
+   "radiation": 0.00018690104166666668,
+   "selfPriming": false,
+   "spent": "depleted_lea_242_fluoride_flibe",
+   "time": 12.819444444444445
+  },
+  "lea_242_ni": {
+   "criticality": 81,
+   "decayFactor": 0.08,
+   "efficiency": 1.35,
+   "family": "sfr",
+   "heat": 312,
+   "intrinsic": 0,
+   "radiation": 0.00018690104166666668,
+   "selfPriming": false,
+   "spent": "depleted_lea_242_ni",
+   "time": 1846
+  },
+  "lea_242_ox": {
+   "criticality": 65,
+   "decayFactor": 0.08,
+   "efficiency": 1.35,
+   "family": "sfr",
+   "heat": 390,
+   "intrinsic": 0,
+   "radiation": 0.00018690104166666668,
+   "selfPriming": false,
+   "spent": "depleted_lea_242_ox",
+   "time": 1476
+  },
+  "lea_242_tr": {
+   "criticality": 55,
+   "decayFactor": 0.08,
+   "efficiency": 1.35,
+   "family": "pbr",
+   "heat": 390,
+   "intrinsic": 10,
+   "radiation": 0.00018690104166666668,
+   "selfPriming": false,
+   "spent": "depleted_lea_242_tr",
+   "time": 1476
+  },
+  "lea_242_za": {
+   "criticality": 55,
+   "decayFactor": 0.08,
+   "efficiency": 1.35,
+   "family": "sfr",
+   "heat": 488,
+   "intrinsic": 0,
+   "radiation": 0.00018690104166666668,
+   "selfPriming": false,
+   "spent": "depleted_lea_242_za",
+   "time": 1180
+  },
+  "leb_248_fluoride_flibe": {
+   "criticality": 73,
+   "decayFactor": 0.09,
+   "efficiency": 1.65,
+   "family": "msr",
+   "heat": 212,
+   "intrinsic": 0,
+   "radiation": 0.000676953125,
+   "selfPriming": false,
+   "spent": "depleted_leb_248_fluoride_flibe",
+   "time": 18.86111111111111
+  },
+  "leb_248_ni": {
+   "criticality": 91,
+   "decayFactor": 0.09,
+   "efficiency": 1.65,
+   "family": "sfr",
+   "heat": 212,
+   "intrinsic": 0,
+   "radiation": 0.000676953125,
+   "selfPriming": false,
+   "spent": "depleted_leb_248_ni",
+   "time": 2716
+  },
+  "leb_248_ox": {
+   "criticality": 73,
+   "decayFactor": 0.09,
+   "efficiency": 1.65,
+   "family": "sfr",
+   "heat": 266,
+   "intrinsic": 0,
+   "radiation": 0.000676953125,
+   "selfPriming": false,
+   "spent": "depleted_leb_248_ox",
+   "time": 2166
+  },
+  "leb_248_tr": {
+   "criticality": 62,
+   "decayFactor": 0.09,
+   "efficiency": 1.65,
+   "family": "pbr",
+   "heat": 266,
+   "intrinsic": 10,
+   "radiation": 0.000676953125,
+   "selfPriming": false,
+   "spent": "depleted_leb_248_tr",
+   "time": 2166
+  },
+  "leb_248_za": {
+   "criticality": 62,
+   "decayFactor": 0.09,
+   "efficiency": 1.65,
+   "family": "sfr",
+   "heat": 332,
+   "intrinsic": 0,
+   "radiation": 0.000676953125,
+   "selfPriming": false,
+   "spent": "depleted_leb_248_za",
+   "time": 1734
+  },
+  "lecf_249_fluoride_flibe": {
+   "criticality": 60,
+   "decayFactor": 0.1,
+   "efficiency": 1.75,
+   "family": "msr",
+   "heat": 432,
+   "intrinsic": 0,
+   "radiation": 0.011202864583333333,
+   "selfPriming": true,
+   "spent": "depleted_lecf_249_fluoride_flibe",
+   "time": 9.26388888888889
+  },
+  "lecf_249_ni": {
+   "criticality": 75,
+   "decayFactor": 0.1,
+   "efficiency": 1.75,
+   "family": "sfr",
+   "heat": 432,
+   "intrinsic": 0,
+   "radiation": 0.011202864583333333,
+   "selfPriming": true,
+   "spent": "depleted_lecf_249_ni",
+   "time": 1334
+  },
+  "lecf_249_ox": {
+   "criticality": 60,
+   "decayFactor": 0.1,
+   "efficiency": 1.75,
+   "family": "sfr",
+   "heat": 540,
+   "intrinsic": 0,
+   "radiation": 0.011202864583333333,
+   "selfPriming": true,
+   "spent": "depleted_lecf_249_ox",
+   "time": 1066
+  },
+  "lecf_249_tr": {
+   "criticality": 51,
+   "decayFactor": 0.1,
+   "efficiency": 1.75,
+   "family": "pbr",
+   "heat": 540,
+   "intrinsic": 10,
+   "radiation": 0.011202864583333333,
+   "selfPriming": true,
+   "spent": "depleted_lecf_249_tr",
+   "time": 1066
+  },
+  "lecf_249_za": {
+   "criticality": 51,
+   "decayFactor": 0.1,
+   "efficiency": 1.75,
+   "family": "sfr",
+   "heat": 676,
+   "intrinsic": 0,
+   "radiation": 0.011202864583333333,
+   "selfPriming": true,
+   "spent": "depleted_lecf_249_za",
+   "time": 852
+  },
+  "lecf_251_fluoride_flibe": {
+   "criticality": 71,
+   "decayFactor": 0.1,
+   "efficiency": 1.8,
+   "family": "msr",
+   "heat": 230,
+   "intrinsic": 0,
+   "radiation": 0.011140885416666666,
+   "selfPriming": true,
+   "spent": "depleted_lecf_251_fluoride_flibe",
+   "time": 17.38888888888889
+  },
+  "lecf_251_ni": {
+   "criticality": 89,
+   "decayFactor": 0.1,
+   "efficiency": 1.8,
+   "family": "sfr",
+   "heat": 230,
+   "intrinsic": 0,
+   "radiation": 0.011140885416666666,
+   "selfPriming": true,
+   "spent": "depleted_lecf_251_ni",
+   "time": 2504
+  },
+  "lecf_251_ox": {
+   "criticality": 71,
+   "decayFactor": 0.1,
+   "efficiency": 1.8,
+   "family": "sfr",
+   "heat": 288,
+   "intrinsic": 0,
+   "radiation": 0.011140885416666666,
+   "selfPriming": true,
+   "spent": "depleted_lecf_251_ox",
+   "time": 2000
+  },
+  "lecf_251_tr": {
+   "criticality": 60,
+   "decayFactor": 0.1,
+   "efficiency": 1.8,
+   "family": "pbr",
+   "heat": 288,
+   "intrinsic": 10,
+   "radiation": 0.011140885416666666,
+   "selfPriming": true,
+   "spent": "depleted_lecf_251_tr",
+   "time": 2000
+  },
+  "lecf_251_za": {
+   "criticality": 60,
+   "decayFactor": 0.1,
+   "efficiency": 1.8,
+   "family": "sfr",
+   "heat": 360,
+   "intrinsic": 0,
+   "radiation": 0.011140885416666666,
+   "selfPriming": true,
+   "spent": "depleted_lecf_251_za",
+   "time": 1600
+  },
+  "lecm_243_fluoride_flibe": {
+   "criticality": 66,
+   "decayFactor": 0.085,
+   "efficiency": 1.45,
+   "family": "msr",
+   "heat": 308,
+   "intrinsic": 0,
+   "radiation": 0.00023746538975694446,
+   "selfPriming": false,
+   "spent": "depleted_lecm_243_fluoride_flibe",
+   "time": 12.98611111111111
+  },
+  "lecm_243_ni": {
+   "criticality": 83,
+   "decayFactor": 0.085,
+   "efficiency": 1.45,
+   "family": "sfr",
+   "heat": 308,
+   "intrinsic": 0,
+   "radiation": 0.00023746538975694446,
+   "selfPriming": false,
+   "spent": "depleted_lecm_243_ni",
+   "time": 1870
+  },
+  "lecm_243_ox": {
+   "criticality": 66,
+   "decayFactor": 0.085,
+   "efficiency": 1.45,
+   "family": "sfr",
+   "heat": 384,
+   "intrinsic": 0,
+   "radiation": 0.00023746538975694446,
+   "selfPriming": false,
+   "spent": "depleted_lecm_243_ox",
+   "time": 1500
+  },
+  "lecm_243_tr": {
+   "criticality": 56,
+   "decayFactor": 0.085,
+   "efficiency": 1.45,
+   "family": "pbr",
+   "heat": 384,
+   "intrinsic": 10,
+   "radiation": 0.00023746538975694446,
+   "selfPriming": false,
+   "spent": "depleted_lecm_243_tr",
+   "time": 1500
+  },
+  "lecm_243_za": {
+   "criticality": 56,
+   "decayFactor": 0.085,
+   "efficiency": 1.45,
+   "family": "sfr",
+   "heat": 480,
+   "intrinsic": 0,
+   "radiation": 0.00023746538975694446,
+   "selfPriming": false,
+   "spent": "depleted_lecm_243_za",
+   "time": 1200
+  },
+  "lecm_245_fluoride_flibe": {
+   "criticality": 75,
+   "decayFactor": 0.085,
+   "efficiency": 1.5,
+   "family": "msr",
+   "heat": 190,
+   "intrinsic": 0,
+   "radiation": 8.506955642361112e-05,
+   "selfPriming": false,
+   "spent": "depleted_lecm_245_fluoride_flibe",
+   "time": 21.055555555555557
+  },
+  "lecm_245_ni": {
+   "criticality": 94,
+   "decayFactor": 0.085,
+   "efficiency": 1.5,
+   "family": "sfr",
+   "heat": 190,
+   "intrinsic": 0,
+   "radiation": 8.506955642361112e-05,
+   "selfPriming": false,
+   "spent": "depleted_lecm_245_ni",
+   "time": 3032
+  },
+  "lecm_245_ox": {
+   "criticality": 75,
+   "decayFactor": 0.085,
+   "efficiency": 1.5,
+   "family": "sfr",
+   "heat": 238,
+   "intrinsic": 0,
+   "radiation": 8.506955642361112e-05,
+   "selfPriming": false,
+   "spent": "depleted_lecm_245_ox",
+   "time": 2420
+  },
+  "lecm_245_tr": {
+   "criticality": 64,
+   "decayFactor": 0.085,
+   "efficiency": 1.5,
+   "family": "pbr",
+   "heat": 238,
+   "intrinsic": 10,
+   "radiation": 8.506955642361112e-05,
+   "selfPriming": false,
+   "spent": "depleted_lecm_245_tr",
+   "time": 2420
+  },
+  "lecm_245_za": {
+   "criticality": 64,
+   "decayFactor": 0.085,
+   "efficiency": 1.5,
+   "family": "sfr",
+   "heat": 298,
+   "intrinsic": 0,
+   "radiation": 8.506955642361112e-05,
+   "selfPriming": false,
+   "spent": "depleted_lecm_245_za",
+   "time": 1932
+  },
+  "lecm_247_fluoride_flibe": {
+   "criticality": 72,
+   "decayFactor": 0.085,
+   "efficiency": 1.55,
+   "family": "msr",
+   "heat": 214,
+   "intrinsic": 0,
+   "radiation": 8.961816753472223e-05,
+   "selfPriming": false,
+   "spent": "depleted_lecm_247_fluoride_flibe",
+   "time": 18.694444444444443
+  },
+  "lecm_247_ni": {
+   "criticality": 90,
+   "decayFactor": 0.085,
+   "efficiency": 1.55,
+   "family": "sfr",
+   "heat": 214,
+   "intrinsic": 0,
+   "radiation": 8.961816753472223e-05,
+   "selfPriming": false,
+   "spent": "depleted_lecm_247_ni",
+   "time": 2692
+  },
+  "lecm_247_ox": {
+   "criticality": 72,
+   "decayFactor": 0.085,
+   "efficiency": 1.55,
+   "family": "sfr",
+   "heat": 268,
+   "intrinsic": 0,
+   "radiation": 8.961816753472223e-05,
+   "selfPriming": false,
+   "spent": "depleted_lecm_247_ox",
+   "time": 2150
+  },
+  "lecm_247_tr": {
+   "criticality": 61,
+   "decayFactor": 0.085,
+   "efficiency": 1.55,
+   "family": "pbr",
+   "heat": 268,
+   "intrinsic": 10,
+   "radiation": 8.961816753472223e-05,
+   "selfPriming": false,
+   "spent": "depleted_lecm_247_tr",
+   "time": 2150
+  },
+  "lecm_247_za": {
+   "criticality": 61,
+   "decayFactor": 0.085,
+   "efficiency": 1.55,
+   "family": "sfr",
+   "heat": 336,
+   "intrinsic": 0,
+   "radiation": 8.961816753472223e-05,
+   "selfPriming": false,
+   "spent": "depleted_lecm_247_za",
+   "time": 1714
+  },
+  "len_236_fluoride_flibe": {
+   "criticality": 70,
+   "decayFactor": 0.07,
+   "efficiency": 1.1,
+   "family": "msr",
+   "heat": 234,
+   "intrinsic": 0,
+   "radiation": 0.00013848286614583333,
+   "selfPriming": false,
+   "spent": "depleted_len_236_fluoride_flibe",
+   "time": 17.09722222222222
+  },
+  "len_236_ni": {
+   "criticality": 88,
+   "decayFactor": 0.07,
+   "efficiency": 1.1,
+   "family": "sfr",
+   "heat": 234,
+   "intrinsic": 0,
+   "radiation": 0.00013848286614583333,
+   "selfPriming": false,
+   "spent": "depleted_len_236_ni",
+   "time": 2462
+  },
+  "len_236_ox": {
+   "criticality": 70,
+   "decayFactor": 0.07,
+   "efficiency": 1.1,
+   "family": "sfr",
+   "heat": 292,
+   "intrinsic": 0,
+   "radiation": 0.00013848286614583333,
+   "selfPriming": false,
+   "spent": "depleted_len_236_ox",
+   "time": 1972
+  },
+  "len_236_tr": {
+   "criticality": 60,
+   "decayFactor": 0.07,
+   "efficiency": 1.1,
+   "family": "pbr",
+   "heat": 292,
+   "intrinsic": 10,
+   "radiation": 0.00013848286614583333,
+   "selfPriming": false,
+   "spent": "depleted_len_236_tr",
+   "time": 1972
+  },
+  "len_236_za": {
+   "criticality": 60,
+   "decayFactor": 0.07,
+   "efficiency": 1.1,
+   "family": "sfr",
+   "heat": 366,
+   "intrinsic": 0,
+   "radiation": 0.00013848286614583333,
+   "selfPriming": false,
+   "spent": "depleted_len_236_za",
+   "time": 1574
+  },
+  "lep_239_fluoride_flibe": {
+   "criticality": 99,
+   "decayFactor": 0.075,
+   "efficiency": 1.2,
+   "family": "msr",
+   "heat": 100,
+   "intrinsic": 0,
+   "radiation": 0.00019298020833333332,
+   "selfPriming": false,
+   "spent": "depleted_lep_239_fluoride_flibe",
+   "time": 40.0
+  },
+  "lep_239_ni": {
+   "criticality": 124,
+   "decayFactor": 0.075,
+   "efficiency": 1.2,
+   "family": "sfr",
+   "heat": 100,
+   "intrinsic": 0,
+   "radiation": 0.00019298020833333332,
+   "selfPriming": false,
+   "spent": "depleted_lep_239_ni",
+   "time": 5760
+  },
+  "lep_239_ox": {
+   "criticality": 99,
+   "decayFactor": 0.075,
+   "efficiency": 1.2,
+   "family": "sfr",
+   "heat": 126,
+   "intrinsic": 0,
+   "radiation": 0.00019298020833333332,
+   "selfPriming": false,
+   "spent": "depleted_lep_239_ox",
+   "time": 4572
+  },
+  "lep_239_tr": {
+   "criticality": 84,
+   "decayFactor": 0.075,
+   "efficiency": 1.2,
+   "family": "pbr",
+   "heat": 126,
+   "intrinsic": 10,
+   "radiation": 0.00019298020833333332,
+   "selfPriming": false,
+   "spent": "depleted_lep_239_tr",
+   "time": 4572
+  },
+  "lep_239_za": {
+   "criticality": 84,
+   "decayFactor": 0.075,
+   "efficiency": 1.2,
+   "family": "sfr",
+   "heat": 158,
+   "intrinsic": 0,
+   "radiation": 0.00019298020833333332,
+   "selfPriming": false,
+   "spent": "depleted_lep_239_za",
+   "time": 3646
+  },
+  "lep_241_fluoride_flibe": {
+   "criticality": 84,
+   "decayFactor": 0.075,
+   "efficiency": 1.25,
+   "family": "msr",
+   "heat": 146,
+   "intrinsic": 0,
+   "radiation": 0.0003059723958333333,
+   "selfPriming": false,
+   "spent": "depleted_lep_241_fluoride_flibe",
+   "time": 27.40277777777778
+  },
+  "lep_241_ni": {
+   "criticality": 105,
+   "decayFactor": 0.075,
+   "efficiency": 1.25,
+   "family": "sfr",
+   "heat": 146,
+   "intrinsic": 0,
+   "radiation": 0.0003059723958333333,
+   "selfPriming": false,
+   "spent": "depleted_lep_241_ni",
+   "time": 3946
+  },
+  "lep_241_ox": {
+   "criticality": 84,
+   "decayFactor": 0.075,
+   "efficiency": 1.25,
+   "family": "sfr",
+   "heat": 182,
+   "intrinsic": 0,
+   "radiation": 0.0003059723958333333,
+   "selfPriming": false,
+   "spent": "depleted_lep_241_ox",
+   "time": 3164
+  },
+  "lep_241_tr": {
+   "criticality": 71,
+   "decayFactor": 0.075,
+   "efficiency": 1.25,
+   "family": "pbr",
+   "heat": 182,
+   "intrinsic": 10,
+   "radiation": 0.0003059723958333333,
+   "selfPriming": false,
+   "spent": "depleted_lep_241_tr",
+   "time": 3164
+  },
+  "lep_241_za": {
+   "criticality": 71,
+   "decayFactor": 0.075,
+   "efficiency": 1.25,
+   "family": "sfr",
+   "heat": 228,
+   "intrinsic": 0,
+   "radiation": 0.0003059723958333333,
+   "selfPriming": false,
+   "spent": "depleted_lep_241_za",
+   "time": 2526
+  },
+  "leu_233_fluoride_flibe": {
+   "criticality": 78,
+   "decayFactor": 0.065,
+   "efficiency": 1.1,
+   "family": "msr",
+   "heat": 172,
+   "intrinsic": 0,
+   "radiation": 0.00015368750507812497,
+   "selfPriming": false,
+   "spent": "depleted_leu_233_fluoride_flibe",
+   "time": 23.25
+  },
+  "leu_233_ni": {
+   "criticality": 98,
+   "decayFactor": 0.065,
+   "efficiency": 1.1,
+   "family": "sfr",
+   "heat": 172,
+   "intrinsic": 0,
+   "radiation": 0.00015368750507812497,
+   "selfPriming": false,
+   "spent": "depleted_leu_233_ni",
+   "time": 3348
+  },
+  "leu_233_ox": {
+   "criticality": 78,
+   "decayFactor": 0.065,
+   "efficiency": 1.1,
+   "family": "sfr",
+   "heat": 216,
+   "intrinsic": 0,
+   "radiation": 0.00015368750507812497,
+   "selfPriming": false,
+   "spent": "depleted_leu_233_ox",
+   "time": 2666
+  },
+  "leu_233_tr": {
+   "criticality": 66,
+   "decayFactor": 0.065,
+   "efficiency": 1.1,
+   "family": "pbr",
+   "heat": 216,
+   "intrinsic": 10,
+   "radiation": 0.00015368750507812497,
+   "selfPriming": false,
+   "spent": "depleted_leu_233_tr",
+   "time": 2666
+  },
+  "leu_233_za": {
+   "criticality": 66,
+   "decayFactor": 0.065,
+   "efficiency": 1.1,
+   "family": "sfr",
+   "heat": 270,
+   "intrinsic": 0,
+   "radiation": 0.00015368750507812497,
+   "selfPriming": false,
+   "spent": "depleted_leu_233_za",
+   "time": 2134
+  },
+  "leu_235_fluoride_flibe": {
+   "criticality": 102,
+   "decayFactor": 0.065,
+   "efficiency": 1.0,
+   "family": "msr",
+   "heat": 96,
+   "intrinsic": 0,
+   "radiation": 1.4647403038194445e-05,
+   "selfPriming": false,
+   "spent": "depleted_leu_235_fluoride_flibe",
+   "time": 41.666666666666664
+  },
+  "leu_235_ni": {
+   "criticality": 128,
+   "decayFactor": 0.065,
+   "efficiency": 1.0,
+   "family": "sfr",
+   "heat": 96,
+   "intrinsic": 0,
+   "radiation": 1.4647403038194445e-05,
+   "selfPriming": false,
+   "spent": "depleted_leu_235_ni",
+   "time": 6000
+  },
+  "leu_235_ox": {
+   "criticality": 102,
+   "decayFactor": 0.065,
+   "efficiency": 1.0,
+   "family": "sfr",
+   "heat": 120,
+   "intrinsic": 0,
+   "radiation": 1.4647403038194445e-05,
+   "selfPriming": false,
+   "spent": "depleted_leu_235_ox",
+   "time": 4800
+  },
+  "leu_235_tr": {
+   "criticality": 87,
+   "decayFactor": 0.065,
+   "efficiency": 1.0,
+   "family": "pbr",
+   "heat": 120,
+   "intrinsic": 10,
+   "radiation": 1.4647403038194445e-05,
+   "selfPriming": false,
+   "spent": "depleted_leu_235_tr",
+   "time": 4800
+  },
+  "leu_235_za": {
+   "criticality": 87,
+   "decayFactor": 0.065,
+   "efficiency": 1.0,
+   "family": "sfr",
+   "heat": 150,
+   "intrinsic": 0,
+   "radiation": 1.4647403038194445e-05,
+   "selfPriming": false,
+   "spent": "depleted_leu_235_za",
+   "time": 3840
+  },
+  "mix_239_fluoride_flibe": {
+   "criticality": 94,
+   "decayFactor": 0.075,
+   "efficiency": 1.05,
+   "family": "msr",
+   "heat": 106,
+   "intrinsic": 0,
+   "radiation": 0.0003043609421875,
+   "selfPriming": false,
+   "spent": "depleted_mix_239_fluoride_flibe",
+   "time": 38.09722222222222
+  },
+  "mix_239_ni": {
+   "criticality": 118,
+   "decayFactor": 0.075,
+   "efficiency": 1.05,
+   "family": "sfr",
+   "heat": 106,
+   "intrinsic": 0,
+   "radiation": 0.0003043609421875,
+   "selfPriming": false,
+   "spent": "depleted_mix_239_ni",
+   "time": 5486
+  },
+  "mix_239_ox": {
+   "criticality": 94,
+   "decayFactor": 0.075,
+   "efficiency": 1.05,
+   "family": "sfr",
+   "heat": 132,
+   "intrinsic": 0,
+   "radiation": 0.0003043609421875,
+   "selfPriming": false,
+   "spent": "depleted_mix_239_ox",
+   "time": 4354
+  },
+  "mix_239_tr": {
+   "criticality": 80,
+   "decayFactor": 0.075,
+   "efficiency": 1.05,
+   "family": "pbr",
+   "heat": 132,
+   "intrinsic": 10,
+   "radiation": 0.0003043609421875,
+   "selfPriming": false,
+   "spent": "depleted_mix_239_tr",
+   "time": 4354
+  },
+  "mix_239_za": {
+   "criticality": 80,
+   "decayFactor": 0.075,
+   "efficiency": 1.05,
+   "family": "sfr",
+   "heat": 166,
+   "intrinsic": 0,
+   "radiation": 0.0003043609421875,
+   "selfPriming": false,
+   "spent": "depleted_mix_239_za",
+   "time": 3472
+  },
+  "mix_241_fluoride_flibe": {
+   "criticality": 80,
+   "decayFactor": 0.075,
+   "efficiency": 1.15,
+   "family": "msr",
+   "heat": 154,
+   "intrinsic": 0,
+   "radiation": 0.0004284255251302083,
+   "selfPriming": false,
+   "spent": "depleted_mix_241_fluoride_flibe",
+   "time": 26.09722222222222
+  },
+  "mix_241_ni": {
+   "criticality": 100,
+   "decayFactor": 0.075,
+   "efficiency": 1.15,
+   "family": "sfr",
+   "heat": 154,
+   "intrinsic": 0,
+   "radiation": 0.0004284255251302083,
+   "selfPriming": false,
+   "spent": "depleted_mix_241_ni",
+   "time": 3758
+  },
+  "mix_241_ox": {
+   "criticality": 80,
+   "decayFactor": 0.075,
+   "efficiency": 1.15,
+   "family": "sfr",
+   "heat": 192,
+   "intrinsic": 0,
+   "radiation": 0.0004284255251302083,
+   "selfPriming": false,
+   "spent": "depleted_mix_241_ox",
+   "time": 3014
+  },
+  "mix_241_tr": {
+   "criticality": 68,
+   "decayFactor": 0.075,
+   "efficiency": 1.15,
+   "family": "pbr",
+   "heat": 192,
+   "intrinsic": 10,
+   "radiation": 0.0004284255251302083,
+   "selfPriming": false,
+   "spent": "depleted_mix_241_tr",
+   "time": 3014
+  },
+  "mix_241_za": {
+   "criticality": 68,
+   "decayFactor": 0.075,
+   "efficiency": 1.15,
+   "family": "sfr",
+   "heat": 240,
+   "intrinsic": 0,
+   "radiation": 0.0004284255251302083,
+   "selfPriming": false,
+   "spent": "depleted_mix_241_za",
+   "time": 2406
+  },
+  "tbu_fluoride_flibe": {
+   "criticality": 234,
+   "decayFactor": 0.04,
+   "efficiency": 1.25,
+   "family": "msr",
+   "heat": 32,
+   "intrinsic": 0,
+   "radiation": 0.000544950384952691,
+   "selfPriming": false,
+   "spent": "depleted_tbu_fluoride_flibe",
+   "time": 125.0
+  },
+  "tbu_ni": {
+   "criticality": 293,
+   "decayFactor": 0.04,
+   "efficiency": 1.25,
+   "family": "sfr",
+   "heat": 32,
+   "intrinsic": 0,
+   "radiation": 0.000544950384952691,
+   "selfPriming": false,
+   "spent": "depleted_tbu_ni",
+   "time": 18000
+  },
+  "tbu_ox": {
+   "criticality": 234,
+   "decayFactor": 0.04,
+   "efficiency": 1.25,
+   "family": "sfr",
+   "heat": 40,
+   "intrinsic": 0,
+   "radiation": 0.000544950384952691,
+   "selfPriming": false,
+   "spent": "depleted_tbu_ox",
+   "time": 14400
+  },
+  "tbu_tr": {
+   "criticality": 199,
+   "decayFactor": 0.04,
+   "efficiency": 1.25,
+   "family": "pbr",
+   "heat": 40,
+   "intrinsic": 10,
+   "radiation": 0.000544950384952691,
+   "selfPriming": false,
+   "spent": "depleted_tbu_tr",
+   "time": 14400
+  },
+  "tbu_za": {
+   "criticality": 199,
+   "decayFactor": 0.04,
+   "efficiency": 1.25,
+   "family": "sfr",
+   "heat": 50,
+   "intrinsic": 0,
+   "radiation": 0.000544950384952691,
+   "selfPriming": false,
+   "spent": "depleted_tbu_za",
+   "time": 11520
+  }
+ },
+ "irradiation": {
+  "bismuth_dust": {
+   "flux": 1920000,
+   "radiation": 4.975e-20,
+   "result": "polonium_dust"
+  },
+  "tbp_dust": {
+   "flux": 2720000,
+   "radiation": 0.08358024698110801,
+   "result": "protactinium_233_dust"
+  },
+  "thorium_ingot": {
+   "flux": 160000,
+   "radiation": 7.15e-11,
+   "result": "tbp_dust"
+  }
+ },
+ "moderator": {
+  "beryllium_block": {
+   "efficiency": 1.05,
+   "fluxFactor": 22
+  },
+  "graphite_block": {
+   "efficiency": 1.1,
+   "fluxFactor": 10
+  },
+  "heavy_water_moderator": {
+   "efficiency": 1.0,
+   "fluxFactor": 36
+  }
+ },
+ "recovery": {
+  "hea_242_fluoride_flibe": [
+   [
+    "americium_243",
+    3,
+    100
+   ],
+   [
+    "curium_243",
+    1,
+    100
+   ],
+   [
+    "molybdenum",
+    2,
+    75
+   ],
+   [
+    "curium_246",
+    2,
+    100
+   ],
+   [
+    "berkelium_247",
+    1,
+    100
+   ],
+   [
+    "promethium_147",
+    2,
+    75
+   ]
+  ],
+  "hea_242_ni": [
+   [
+    "americium_243_ni",
+    3,
+    100
+   ],
+   [
+    "curium_243_ni",
+    1,
+    100
+   ],
+   [
+    "molybdenum_dust",
+    2,
+    75
+   ],
+   [
+    "curium_246_ni",
+    2,
+    100
+   ],
+   [
+    "berkelium_247_ni",
+    1,
+    100
+   ],
+   [
+    "promethium_147_dust",
+    2,
+    75
+   ]
+  ],
+  "hea_242_ox": [
+   [
+    "americium_243_ox",
+    3,
+    100
+   ],
+   [
+    "curium_243_ox",
+    1,
+    100
+   ],
+   [
+    "molybdenum_dust",
+    2,
+    75
+   ],
+   [
+    "curium_246_ox",
+    2,
+    100
+   ],
+   [
+    "berkelium_247_ox",
+    1,
+    100
+   ],
+   [
+    "promethium_147_dust",
+    2,
+    75
+   ]
+  ],
+  "hea_242_tr": [
+   [
+    "americium_243_c",
+    3,
+    100
+   ],
+   [
+    "curium_243_c",
+    1,
+    100
+   ],
+   [
+    "molybdenum_dust",
+    2,
+    75
+   ],
+   [
+    "graphite_dust",
+    4,
+    100
+   ],
+   [
+    "curium_246_c",
+    2,
+    100
+   ],
+   [
+    "berkelium_247_c",
+    1,
+    100
+   ],
+   [
+    "promethium_147_dust",
+    2,
+    75
+   ],
+   [
+    "silicon_carbide_alloy",
+    1,
+    100
+   ]
+  ],
+  "hea_242_za": [
+   [
+    "americium_243_za",
+    3,
+    100
+   ],
+   [
+    "curium_243_za",
+    1,
+    100
+   ],
+   [
+    "molybdenum_dust",
+    2,
+    75
+   ],
+   [
+    "zirconium_dust",
+    2,
+    100
+   ],
+   [
+    "curium_246_za",
+    2,
+    100
+   ],
+   [
+    "berkelium_247_za",
+    1,
+    100
+   ],
+   [
+    "promethium_147_dust",
+    2,
+    75
+   ]
+  ],
+  "heb_248_fluoride_flibe": [
+   [
+    "berkelium_248",
+    1,
+    100
+   ],
+   [
+    "californium_249",
+    1,
+    100
+   ],
+   [
+    "ruthenium_106",
+    2,
+    90
+   ],
+   [
+    "californium_251",
+    2,
+    100
+   ],
+   [
+    "californium_252",
+    3,
+    100
+   ],
+   [
+    "promethium_147",
+    2,
+    60
+   ]
+  ],
+  "heb_248_ni": [
+   [
+    "berkelium_248_ni",
+    1,
+    100
+   ],
+   [
+    "californium_249_ni",
+    1,
+    100
+   ],
+   [
+    "ruthenium_106_dust",
+    2,
+    90
+   ],
+   [
+    "californium_251_ni",
+    2,
+    100
+   ],
+   [
+    "californium_252_ni",
+    3,
+    100
+   ],
+   [
+    "promethium_147_dust",
+    2,
+    60
+   ]
+  ],
+  "heb_248_ox": [
+   [
+    "berkelium_248_ox",
+    1,
+    100
+   ],
+   [
+    "californium_249_ox",
+    1,
+    100
+   ],
+   [
+    "ruthenium_106_dust",
+    2,
+    90
+   ],
+   [
+    "californium_251_ox",
+    2,
+    100
+   ],
+   [
+    "californium_252_ox",
+    3,
+    100
+   ],
+   [
+    "promethium_147_dust",
+    2,
+    60
+   ]
+  ],
+  "heb_248_tr": [
+   [
+    "berkelium_248_c",
+    1,
+    100
+   ],
+   [
+    "californium_249_c",
+    1,
+    100
+   ],
+   [
+    "ruthenium_106_dust",
+    2,
+    90
+   ],
+   [
+    "graphite_dust",
+    4,
+    100
+   ],
+   [
+    "californium_251_c",
+    2,
+    100
+   ],
+   [
+    "californium_252_c",
+    3,
+    100
+   ],
+   [
+    "promethium_147_dust",
+    2,
+    60
+   ],
+   [
+    "silicon_carbide_alloy",
+    1,
+    100
+   ]
+  ],
+  "heb_248_za": [
+   [
+    "berkelium_248_za",
+    1,
+    100
+   ],
+   [
+    "californium_249_za",
+    1,
+    100
+   ],
+   [
+    "ruthenium_106_dust",
+    2,
+    90
+   ],
+   [
+    "zirconium_dust",
+    2,
+    100
+   ],
+   [
+    "californium_251_za",
+    2,
+    100
+   ],
+   [
+    "californium_252_za",
+    3,
+    100
+   ],
+   [
+    "promethium_147_dust",
+    2,
+    60
+   ]
+  ],
+  "hecf_249_fluoride_flibe": [
+   [
+    "californium_250",
+    1,
+    100
+   ],
+   [
+    "californium_252",
+    2,
+    100
+   ],
+   [
+    "ruthenium_106",
+    2,
+    90
+   ],
+   [
+    "californium_252",
+    2,
+    100
+   ],
+   [
+    "californium_252",
+    2,
+    100
+   ],
+   [
+    "promethium_147",
+    2,
+    60
+   ]
+  ],
+  "hecf_249_ni": [
+   [
+    "californium_250_ni",
+    1,
+    100
+   ],
+   [
+    "californium_252_ni",
+    2,
+    100
+   ],
+   [
+    "ruthenium_106_dust",
+    2,
+    90
+   ],
+   [
+    "californium_252_ni",
+    2,
+    100
+   ],
+   [
+    "californium_252_ni",
+    2,
+    100
+   ],
+   [
+    "promethium_147_dust",
+    2,
+    60
+   ]
+  ],
+  "hecf_249_ox": [
+   [
+    "californium_250_ox",
+    1,
+    100
+   ],
+   [
+    "californium_252_ox",
+    2,
+    100
+   ],
+   [
+    "ruthenium_106_dust",
+    2,
+    90
+   ],
+   [
+    "californium_252_ox",
+    2,
+    100
+   ],
+   [
+    "californium_252_ox",
+    2,
+    100
+   ],
+   [
+    "promethium_147_dust",
+    2,
+    60
+   ]
+  ],
+  "hecf_249_tr": [
+   [
+    "californium_250_c",
+    1,
+    100
+   ],
+   [
+    "californium_252_c",
+    2,
+    100
+   ],
+   [
+    "ruthenium_106_dust",
+    2,
+    90
+   ],
+   [
+    "graphite_dust",
+    4,
+    100
+   ],
+   [
+    "californium_252_c",
+    2,
+    100
+   ],
+   [
+    "californium_252_c",
+    2,
+    100
+   ],
+   [
+    "promethium_147_dust",
+    2,
+    60
+   ],
+   [
+    "silicon_carbide_alloy",
+    1,
+    100
+   ]
+  ],
+  "hecf_249_za": [
+   [
+    "californium_250_za",
+    1,
+    100
+   ],
+   [
+    "californium_252_za",
+    2,
+    100
+   ],
+   [
+    "ruthenium_106_dust",
+    2,
+    90
+   ],
+   [
+    "zirconium_dust",
+    2,
+    100
+   ],
+   [
+    "californium_252_za",
+    2,
+    100
+   ],
+   [
+    "californium_252_za",
+    2,
+    100
+   ],
+   [
+    "promethium_147_dust",
+    2,
+    60
+   ]
+  ],
+  "hecf_251_fluoride_flibe": [
+   [
+    "californium_252",
+    2,
+    100
+   ],
+   [
+    "californium_252",
+    2,
+    100
+   ],
+   [
+    "ruthenium_106",
+    2,
+    90
+   ],
+   [
+    "californium_252",
+    2,
+    100
+   ],
+   [
+    "californium_252",
+    1,
+    100
+   ],
+   [
+    "europium_155",
+    2,
+    60
+   ]
+  ],
+  "hecf_251_ni": [
+   [
+    "californium_252_ni",
+    2,
+    100
+   ],
+   [
+    "californium_252_ni",
+    2,
+    100
+   ],
+   [
+    "ruthenium_106_dust",
+    2,
+    90
+   ],
+   [
+    "californium_252_ni",
+    2,
+    100
+   ],
+   [
+    "californium_252_ni",
+    1,
+    100
+   ],
+   [
+    "europium_155_dust",
+    2,
+    60
+   ]
+  ],
+  "hecf_251_ox": [
+   [
+    "californium_252_ox",
+    2,
+    100
+   ],
+   [
+    "californium_252_ox",
+    2,
+    100
+   ],
+   [
+    "ruthenium_106_dust",
+    2,
+    90
+   ],
+   [
+    "californium_252_ox",
+    2,
+    100
+   ],
+   [
+    "californium_252_ox",
+    1,
+    100
+   ],
+   [
+    "europium_155_dust",
+    2,
+    60
+   ]
+  ],
+  "hecf_251_tr": [
+   [
+    "californium_252_c",
+    2,
+    100
+   ],
+   [
+    "californium_252_c",
+    2,
+    100
+   ],
+   [
+    "ruthenium_106_dust",
+    2,
+    90
+   ],
+   [
+    "graphite_dust",
+    4,
+    100
+   ],
+   [
+    "californium_252_c",
+    2,
+    100
+   ],
+   [
+    "californium_252_c",
+    1,
+    100
+   ],
+   [
+    "europium_155_dust",
+    2,
+    60
+   ],
+   [
+    "silicon_carbide_alloy",
+    1,
+    100
+   ]
+  ],
+  "hecf_251_za": [
+   [
+    "californium_252_za",
+    2,
+    100
+   ],
+   [
+    "californium_252_za",
+    2,
+    100
+   ],
+   [
+    "ruthenium_106_dust",
+    2,
+    90
+   ],
+   [
+    "zirconium_dust",
+    2,
+    100
+   ],
+   [
+    "californium_252_za",
+    2,
+    100
+   ],
+   [
+    "californium_252_za",
+    1,
+    100
+   ],
+   [
+    "europium_155_dust",
+    2,
+    60
+   ]
+  ],
+  "hecm_243_fluoride_flibe": [
+   [
+    "curium_245",
+    1,
+    100
+   ],
+   [
+    "curium_246",
+    3,
+    100
+   ],
+   [
+    "molybdenum",
+    2,
+    75
+   ],
+   [
+    "berkelium_247",
+    2,
+    100
+   ],
+   [
+    "berkelium_248",
+    1,
+    100
+   ],
+   [
+    "promethium_147",
+    2,
+    75
+   ]
+  ],
+  "hecm_243_ni": [
+   [
+    "curium_245_ni",
+    1,
+    100
+   ],
+   [
+    "curium_246_ni",
+    3,
+    100
+   ],
+   [
+    "molybdenum_dust",
+    2,
+    75
+   ],
+   [
+    "berkelium_247_ni",
+    2,
+    100
+   ],
+   [
+    "berkelium_248_ni",
+    1,
+    100
+   ],
+   [
+    "promethium_147_dust",
+    2,
+    75
+   ]
+  ],
+  "hecm_243_ox": [
+   [
+    "curium_245_ox",
+    1,
+    100
+   ],
+   [
+    "curium_246_ox",
+    3,
+    100
+   ],
+   [
+    "molybdenum_dust",
+    2,
+    75
+   ],
+   [
+    "berkelium_247_ox",
+    2,
+    100
+   ],
+   [
+    "berkelium_248_ox",
+    1,
+    100
+   ],
+   [
+    "promethium_147_dust",
+    2,
+    75
+   ]
+  ],
+  "hecm_243_tr": [
+   [
+    "curium_245_c",
+    1,
+    100
+   ],
+   [
+    "curium_246_c",
+    3,
+    100
+   ],
+   [
+    "molybdenum_dust",
+    2,
+    75
+   ],
+   [
+    "graphite_dust",
+    4,
+    100
+   ],
+   [
+    "berkelium_247_c",
+    2,
+    100
+   ],
+   [
+    "berkelium_248_c",
+    1,
+    100
+   ],
+   [
+    "promethium_147_dust",
+    2,
+    75
+   ],
+   [
+    "silicon_carbide_alloy",
+    1,
+    100
+   ]
+  ],
+  "hecm_243_za": [
+   [
+    "curium_245_za",
+    1,
+    100
+   ],
+   [
+    "curium_246_za",
+    3,
+    100
+   ],
+   [
+    "molybdenum_dust",
+    2,
+    75
+   ],
+   [
+    "zirconium_dust",
+    2,
+    100
+   ],
+   [
+    "berkelium_247_za",
+    2,
+    100
+   ],
+   [
+    "berkelium_248_za",
+    1,
+    100
+   ],
+   [
+    "promethium_147_dust",
+    2,
+    75
+   ]
+  ],
+  "hecm_245_fluoride_flibe": [
+   [
+    "curium_246",
+    3,
+    100
+   ],
+   [
+    "curium_247",
+    1,
+    100
+   ],
+   [
+    "molybdenum",
+    2,
+    90
+   ],
+   [
+    "berkelium_247",
+    2,
+    100
+   ],
+   [
+    "californium_249",
+    1,
+    100
+   ],
+   [
+    "europium_155",
+    2,
+    60
+   ]
+  ],
+  "hecm_245_ni": [
+   [
+    "curium_246_ni",
+    3,
+    100
+   ],
+   [
+    "curium_247_ni",
+    1,
+    100
+   ],
+   [
+    "molybdenum_dust",
+    2,
+    90
+   ],
+   [
+    "berkelium_247_ni",
+    2,
+    100
+   ],
+   [
+    "californium_249_ni",
+    1,
+    100
+   ],
+   [
+    "europium_155_dust",
+    2,
+    60
+   ]
+  ],
+  "hecm_245_ox": [
+   [
+    "curium_246_ox",
+    3,
+    100
+   ],
+   [
+    "curium_247_ox",
+    1,
+    100
+   ],
+   [
+    "molybdenum_dust",
+    2,
+    90
+   ],
+   [
+    "berkelium_247_ox",
+    2,
+    100
+   ],
+   [
+    "californium_249_ox",
+    1,
+    100
+   ],
+   [
+    "europium_155_dust",
+    2,
+    60
+   ]
+  ],
+  "hecm_245_tr": [
+   [
+    "curium_246_c",
+    3,
+    100
+   ],
+   [
+    "curium_247_c",
+    1,
+    100
+   ],
+   [
+    "molybdenum_dust",
+    2,
+    90
+   ],
+   [
+    "graphite_dust",
+    4,
+    100
+   ],
+   [
+    "berkelium_247_c",
+    2,
+    100
+   ],
+   [
+    "californium_249_c",
+    1,
+    100
+   ],
+   [
+    "europium_155_dust",
+    2,
+    60
+   ],
+   [
+    "silicon_carbide_alloy",
+    1,
+    100
+   ]
+  ],
+  "hecm_245_za": [
+   [
+    "curium_246_za",
+    3,
+    100
+   ],
+   [
+    "curium_247_za",
+    1,
+    100
+   ],
+   [
+    "molybdenum_dust",
+    2,
+    90
+   ],
+   [
+    "zirconium_dust",
+    2,
+    100
+   ],
+   [
+    "berkelium_247_za",
+    2,
+    100
+   ],
+   [
+    "californium_249_za",
+    1,
+    100
+   ],
+   [
+    "europium_155_dust",
+    2,
+    60
+   ]
+  ],
+  "hecm_247_fluoride_flibe": [
+   [
+    "berkelium_247",
+    4,
+    100
+   ],
+   [
+    "berkelium_248",
+    1,
+    100
+   ],
+   [
+    "molybdenum",
+    2,
+    90
+   ],
+   [
+    "californium_249",
+    1,
+    100
+   ],
+   [
+    "californium_251",
+    1,
+    100
+   ],
+   [
+    "europium_155",
+    2,
+    60
+   ]
+  ],
+  "hecm_247_ni": [
+   [
+    "berkelium_247_ni",
+    4,
+    100
+   ],
+   [
+    "berkelium_248_ni",
+    1,
+    100
+   ],
+   [
+    "molybdenum_dust",
+    2,
+    90
+   ],
+   [
+    "californium_249_ni",
+    1,
+    100
+   ],
+   [
+    "californium_251_ni",
+    1,
+    100
+   ],
+   [
+    "europium_155_dust",
+    2,
+    60
+   ]
+  ],
+  "hecm_247_ox": [
+   [
+    "berkelium_247_ox",
+    4,
+    100
+   ],
+   [
+    "berkelium_248_ox",
+    1,
+    100
+   ],
+   [
+    "molybdenum_dust",
+    2,
+    90
+   ],
+   [
+    "californium_249_ox",
+    1,
+    100
+   ],
+   [
+    "californium_251_ox",
+    1,
+    100
+   ],
+   [
+    "europium_155_dust",
+    2,
+    60
+   ]
+  ],
+  "hecm_247_tr": [
+   [
+    "berkelium_247_c",
+    4,
+    100
+   ],
+   [
+    "berkelium_248_c",
+    1,
+    100
+   ],
+   [
+    "molybdenum_dust",
+    2,
+    90
+   ],
+   [
+    "graphite_dust",
+    4,
+    100
+   ],
+   [
+    "californium_249_c",
+    1,
+    100
+   ],
+   [
+    "californium_251_c",
+    1,
+    100
+   ],
+   [
+    "europium_155_dust",
+    2,
+    60
+   ],
+   [
+    "silicon_carbide_alloy",
+    1,
+    100
+   ]
+  ],
+  "hecm_247_za": [
+   [
+    "berkelium_247_za",
+    4,
+    100
+   ],
+   [
+    "berkelium_248_za",
+    1,
+    100
+   ],
+   [
+    "molybdenum_dust",
+    2,
+    90
+   ],
+   [
+    "zirconium_dust",
+    2,
+    100
+   ],
+   [
+    "californium_249_za",
+    1,
+    100
+   ],
+   [
+    "californium_251_za",
+    1,
+    100
+   ],
+   [
+    "europium_155_dust",
+    2,
+    60
+   ]
+  ],
+  "hen_236_fluoride_flibe": [
+   [
+    "uranium_238",
+    4,
+    100
+   ],
+   [
+    "plutonium_238",
+    1,
+    100
+   ],
+   [
+    "molybdenum",
+    2,
+    75
+   ],
+   [
+    "plutonium_241",
+    1,
+    100
+   ],
+   [
+    "plutonium_242",
+    1,
+    100
+   ],
+   [
+    "caesium_137",
+    2,
+    75
+   ]
+  ],
+  "hen_236_ni": [
+   [
+    "uranium_238_ni",
+    4,
+    100
+   ],
+   [
+    "plutonium_238_ni",
+    1,
+    100
+   ],
+   [
+    "molybdenum_dust",
+    2,
+    75
+   ],
+   [
+    "plutonium_241_ni",
+    1,
+    100
+   ],
+   [
+    "plutonium_242_ni",
+    1,
+    100
+   ],
+   [
+    "caesium_137_dust",
+    2,
+    75
+   ]
+  ],
+  "hen_236_ox": [
+   [
+    "uranium_238_ox",
+    4,
+    100
+   ],
+   [
+    "plutonium_238_ox",
+    1,
+    100
+   ],
+   [
+    "molybdenum_dust",
+    2,
+    75
+   ],
+   [
+    "plutonium_241_ox",
+    1,
+    100
+   ],
+   [
+    "plutonium_242_ox",
+    1,
+    100
+   ],
+   [
+    "caesium_137_dust",
+    2,
+    75
+   ]
+  ],
+  "hen_236_tr": [
+   [
+    "uranium_238_c",
+    4,
+    100
+   ],
+   [
+    "plutonium_238_c",
+    1,
+    100
+   ],
+   [
+    "molybdenum_dust",
+    2,
+    75
+   ],
+   [
+    "graphite_dust",
+    4,
+    100
+   ],
+   [
+    "plutonium_241_c",
+    1,
+    100
+   ],
+   [
+    "plutonium_242_c",
+    1,
+    100
+   ],
+   [
+    "caesium_137_dust",
+    2,
+    75
+   ],
+   [
+    "silicon_carbide_alloy",
+    1,
+    100
+   ]
+  ],
+  "hen_236_za": [
+   [
+    "uranium_238_za",
+    4,
+    100
+   ],
+   [
+    "plutonium_238_za",
+    1,
+    100
+   ],
+   [
+    "molybdenum_dust",
+    2,
+    75
+   ],
+   [
+    "zirconium_dust",
+    2,
+    100
+   ],
+   [
+    "plutonium_241_za",
+    1,
+    100
+   ],
+   [
+    "plutonium_242_za",
+    1,
+    100
+   ],
+   [
+    "caesium_137_dust",
+    2,
+    75
+   ]
+  ],
+  "hep_239_fluoride_flibe": [
+   [
+    "plutonium_241",
+    1,
+    100
+   ],
+   [
+    "americium_242",
+    1,
+    100
+   ],
+   [
+    "strontium_90",
+    2,
+    75
+   ],
+   [
+    "americium_243",
+    4,
+    100
+   ],
+   [
+    "curium_243",
+    1,
+    100
+   ],
+   [
+    "promethium_147",
+    2,
+    75
+   ]
+  ],
+  "hep_239_ni": [
+   [
+    "plutonium_241_ni",
+    1,
+    100
+   ],
+   [
+    "americium_242_ni",
+    1,
+    100
+   ],
+   [
+    "strontium_90_dust",
+    2,
+    75
+   ],
+   [
+    "americium_243_ni",
+    4,
+    100
+   ],
+   [
+    "curium_243_ni",
+    1,
+    100
+   ],
+   [
+    "promethium_147_dust",
+    2,
+    75
+   ]
+  ],
+  "hep_239_ox": [
+   [
+    "plutonium_241_ox",
+    1,
+    100
+   ],
+   [
+    "americium_242_ox",
+    1,
+    100
+   ],
+   [
+    "strontium_90_dust",
+    2,
+    75
+   ],
+   [
+    "americium_243_ox",
+    4,
+    100
+   ],
+   [
+    "curium_243_ox",
+    1,
+    100
+   ],
+   [
+    "promethium_147_dust",
+    2,
+    75
+   ]
+  ],
+  "hep_239_tr": [
+   [
+    "plutonium_241_c",
+    1,
+    100
+   ],
+   [
+    "americium_242_c",
+    1,
+    100
+   ],
+   [
+    "strontium_90_dust",
+    2,
+    75
+   ],
+   [
+    "graphite_dust",
+    4,
+    100
+   ],
+   [
+    "americium_243_c",
+    4,
+    100
+   ],
+   [
+    "curium_243_c",
+    1,
+    100
+   ],
+   [
+    "promethium_147_dust",
+    2,
+    75
+   ],
+   [
+    "silicon_carbide_alloy",
+    1,
+    100
+   ]
+  ],
+  "hep_239_za": [
+   [
+    "plutonium_241_za",
+    1,
+    100
+   ],
+   [
+    "americium_242_za",
+    1,
+    100
+   ],
+   [
+    "strontium_90_dust",
+    2,
+    75
+   ],
+   [
+    "zirconium_dust",
+    2,
+    100
+   ],
+   [
+    "americium_243_za",
+    4,
+    100
+   ],
+   [
+    "curium_243_za",
+    1,
+    100
+   ],
+   [
+    "promethium_147_dust",
+    2,
+    75
+   ]
+  ],
+  "hep_241_fluoride_flibe": [
+   [
+    "americium_241",
+    1,
+    100
+   ],
+   [
+    "americium_242",
+    1,
+    100
+   ],
+   [
+    "strontium_90",
+    2,
+    75
+   ],
+   [
+    "americium_243",
+    3,
+    100
+   ],
+   [
+    "curium_246",
+    2,
+    100
+   ],
+   [
+    "promethium_147",
+    2,
+    75
+   ]
+  ],
+  "hep_241_ni": [
+   [
+    "americium_241_ni",
+    1,
+    100
+   ],
+   [
+    "americium_242_ni",
+    1,
+    100
+   ],
+   [
+    "strontium_90_dust",
+    2,
+    75
+   ],
+   [
+    "americium_243_ni",
+    3,
+    100
+   ],
+   [
+    "curium_246_ni",
+    2,
+    100
+   ],
+   [
+    "promethium_147_dust",
+    2,
+    75
+   ]
+  ],
+  "hep_241_ox": [
+   [
+    "americium_241_ox",
+    1,
+    100
+   ],
+   [
+    "americium_242_ox",
+    1,
+    100
+   ],
+   [
+    "strontium_90_dust",
+    2,
+    75
+   ],
+   [
+    "americium_243_ox",
+    3,
+    100
+   ],
+   [
+    "curium_246_ox",
+    2,
+    100
+   ],
+   [
+    "promethium_147_dust",
+    2,
+    75
+   ]
+  ],
+  "hep_241_tr": [
+   [
+    "americium_241_c",
+    1,
+    100
+   ],
+   [
+    "americium_242_c",
+    1,
+    100
+   ],
+   [
+    "strontium_90_dust",
+    2,
+    75
+   ],
+   [
+    "graphite_dust",
+    4,
+    100
+   ],
+   [
+    "americium_243_c",
+    3,
+    100
+   ],
+   [
+    "curium_246_c",
+    2,
+    100
+   ],
+   [
+    "promethium_147_dust",
+    2,
+    75
+   ],
+   [
+    "silicon_carbide_alloy",
+    1,
+    100
+   ]
+  ],
+  "hep_241_za": [
+   [
+    "americium_241_za",
+    1,
+    100
+   ],
+   [
+    "americium_242_za",
+    1,
+    100
+   ],
+   [
+    "strontium_90_dust",
+    2,
+    75
+   ],
+   [
+    "zirconium_dust",
+    2,
+    100
+   ],
+   [
+    "americium_243_za",
+    3,
+    100
+   ],
+   [
+    "curium_246_za",
+    2,
+    100
+   ],
+   [
+    "promethium_147_dust",
+    2,
+    75
+   ]
+  ],
+  "heu_233_fluoride_flibe": [
+   [
+    "uranium_235",
+    1,
+    100
+   ],
+   [
+    "uranium_238",
+    2,
+    100
+   ],
+   [
+    "strontium_90",
+    2,
+    75
+   ],
+   [
+    "plutonium_242",
+    3,
+    100
+   ],
+   [
+    "americium_243",
+    1,
+    100
+   ],
+   [
+    "caesium_137",
+    2,
+    75
+   ]
+  ],
+  "heu_233_ni": [
+   [
+    "uranium_235_ni",
+    1,
+    100
+   ],
+   [
+    "uranium_238_ni",
+    2,
+    100
+   ],
+   [
+    "strontium_90_dust",
+    2,
+    75
+   ],
+   [
+    "plutonium_242_ni",
+    3,
+    100
+   ],
+   [
+    "americium_243_ni",
+    1,
+    100
+   ],
+   [
+    "caesium_137_dust",
+    2,
+    75
+   ]
+  ],
+  "heu_233_ox": [
+   [
+    "uranium_235_ox",
+    1,
+    100
+   ],
+   [
+    "uranium_238_ox",
+    2,
+    100
+   ],
+   [
+    "strontium_90_dust",
+    2,
+    75
+   ],
+   [
+    "plutonium_242_ox",
+    3,
+    100
+   ],
+   [
+    "americium_243_ox",
+    1,
+    100
+   ],
+   [
+    "caesium_137_dust",
+    2,
+    75
+   ]
+  ],
+  "heu_233_tr": [
+   [
+    "uranium_235_c",
+    1,
+    100
+   ],
+   [
+    "uranium_238_c",
+    2,
+    100
+   ],
+   [
+    "strontium_90_dust",
+    2,
+    75
+   ],
+   [
+    "graphite_dust",
+    4,
+    100
+   ],
+   [
+    "plutonium_242_c",
+    3,
+    100
+   ],
+   [
+    "americium_243_c",
+    1,
+    100
+   ],
+   [
+    "caesium_137_dust",
+    2,
+    75
+   ],
+   [
+    "silicon_carbide_alloy",
+    1,
+    100
+   ]
+  ],
+  "heu_233_za": [
+   [
+    "uranium_235_za",
+    1,
+    100
+   ],
+   [
+    "uranium_238_za",
+    2,
+    100
+   ],
+   [
+    "strontium_90_dust",
+    2,
+    75
+   ],
+   [
+    "zirconium_dust",
+    2,
+    100
+   ],
+   [
+    "plutonium_242_za",
+    3,
+    100
+   ],
+   [
+    "americium_243_za",
+    1,
+    100
+   ],
+   [
+    "caesium_137_dust",
+    2,
+    75
+   ]
+  ],
+  "heu_235_fluoride_flibe": [
+   [
+    "uranium_238",
+    3,
+    100
+   ],
+   [
+    "neptunium_236",
+    1,
+    100
+   ],
+   [
+    "molybdenum",
+    2,
+    75
+   ],
+   [
+    "plutonium_242",
+    2,
+    100
+   ],
+   [
+    "americium_243",
+    1,
+    100
+   ],
+   [
+    "caesium_137",
+    2,
+    75
+   ]
+  ],
+  "heu_235_ni": [
+   [
+    "uranium_238_ni",
+    3,
+    100
+   ],
+   [
+    "neptunium_236_ni",
+    1,
+    100
+   ],
+   [
+    "molybdenum_dust",
+    2,
+    75
+   ],
+   [
+    "plutonium_242_ni",
+    2,
+    100
+   ],
+   [
+    "americium_243_ni",
+    1,
+    100
+   ],
+   [
+    "caesium_137_dust",
+    2,
+    75
+   ]
+  ],
+  "heu_235_ox": [
+   [
+    "uranium_238_ox",
+    3,
+    100
+   ],
+   [
+    "neptunium_236_ox",
+    1,
+    100
+   ],
+   [
+    "molybdenum_dust",
+    2,
+    75
+   ],
+   [
+    "plutonium_242_ox",
+    2,
+    100
+   ],
+   [
+    "americium_243_ox",
+    1,
+    100
+   ],
+   [
+    "caesium_137_dust",
+    2,
+    75
+   ]
+  ],
+  "heu_235_tr": [
+   [
+    "uranium_238_c",
+    3,
+    100
+   ],
+   [
+    "neptunium_236_c",
+    1,
+    100
+   ],
+   [
+    "molybdenum_dust",
+    2,
+    75
+   ],
+   [
+    "graphite_dust",
+    4,
+    100
+   ],
+   [
+    "plutonium_242_c",
+    2,
+    100
+   ],
+   [
+    "americium_243_c",
+    1,
+    100
+   ],
+   [
+    "caesium_137_dust",
+    2,
+    75
+   ],
+   [
+    "silicon_carbide_alloy",
+    1,
+    100
+   ]
+  ],
+  "heu_235_za": [
+   [
+    "uranium_238_za",
+    3,
+    100
+   ],
+   [
+    "neptunium_236_za",
+    1,
+    100
+   ],
+   [
+    "molybdenum_dust",
+    2,
+    75
+   ],
+   [
+    "zirconium_dust",
+    2,
+    100
+   ],
+   [
+    "plutonium_242_za",
+    2,
+    100
+   ],
+   [
+    "americium_243_za",
+    1,
+    100
+   ],
+   [
+    "caesium_137_dust",
+    2,
+    75
+   ]
+  ],
+  "lea_242_fluoride_flibe": [
+   [
+    "americium_243",
+    3,
+    100
+   ],
+   [
+    "curium_245",
+    1,
+    100
+   ],
+   [
+    "molybdenum",
+    2,
+    25
+   ],
+   [
+    "curium_246",
+    3,
+    100
+   ],
+   [
+    "berkelium_248",
+    1,
+    100
+   ],
+   [
+    "promethium_147",
+    2,
+    25
+   ]
+  ],
+  "lea_242_ni": [
+   [
+    "americium_243_ni",
+    3,
+    100
+   ],
+   [
+    "curium_245_ni",
+    1,
+    100
+   ],
+   [
+    "molybdenum_dust",
+    2,
+    25
+   ],
+   [
+    "curium_246_ni",
+    3,
+    100
+   ],
+   [
+    "berkelium_248_ni",
+    1,
+    100
+   ],
+   [
+    "promethium_147_dust",
+    2,
+    25
+   ]
+  ],
+  "lea_242_ox": [
+   [
+    "americium_243_ox",
+    3,
+    100
+   ],
+   [
+    "curium_245_ox",
+    1,
+    100
+   ],
+   [
+    "molybdenum_dust",
+    2,
+    25
+   ],
+   [
+    "curium_246_ox",
+    3,
+    100
+   ],
+   [
+    "berkelium_248_ox",
+    1,
+    100
+   ],
+   [
+    "promethium_147_dust",
+    2,
+    25
+   ]
+  ],
+  "lea_242_tr": [
+   [
+    "americium_243_c",
+    3,
+    100
+   ],
+   [
+    "curium_245_c",
+    1,
+    100
+   ],
+   [
+    "molybdenum_dust",
+    2,
+    25
+   ],
+   [
+    "graphite_dust",
+    3,
+    100
+   ],
+   [
+    "curium_246_c",
+    3,
+    100
+   ],
+   [
+    "berkelium_248_c",
+    1,
+    100
+   ],
+   [
+    "promethium_147_dust",
+    2,
+    25
+   ],
+   [
+    "silicon_carbide_alloy",
+    1,
+    100
+   ]
+  ],
+  "lea_242_za": [
+   [
+    "americium_243_za",
+    3,
+    100
+   ],
+   [
+    "curium_245_za",
+    1,
+    100
+   ],
+   [
+    "molybdenum_dust",
+    2,
+    25
+   ],
+   [
+    "zirconium_dust",
+    1,
+    100
+   ],
+   [
+    "curium_246_za",
+    3,
+    100
+   ],
+   [
+    "berkelium_248_za",
+    1,
+    100
+   ],
+   [
+    "promethium_147_dust",
+    2,
+    25
+   ]
+  ],
+  "leb_248_fluoride_flibe": [
+   [
+    "berkelium_247",
+    5,
+    100
+   ],
+   [
+    "berkelium_248",
+    1,
+    100
+   ],
+   [
+    "ruthenium_106",
+    2,
+    30
+   ],
+   [
+    "californium_249",
+    1,
+    100
+   ],
+   [
+    "californium_251",
+    1,
+    100
+   ],
+   [
+    "promethium_147",
+    2,
+    20
+   ]
+  ],
+  "leb_248_ni": [
+   [
+    "berkelium_247_ni",
+    5,
+    100
+   ],
+   [
+    "berkelium_248_ni",
+    1,
+    100
+   ],
+   [
+    "ruthenium_106_dust",
+    2,
+    30
+   ],
+   [
+    "californium_249_ni",
+    1,
+    100
+   ],
+   [
+    "californium_251_ni",
+    1,
+    100
+   ],
+   [
+    "promethium_147_dust",
+    2,
+    20
+   ]
+  ],
+  "leb_248_ox": [
+   [
+    "berkelium_247_ox",
+    5,
+    100
+   ],
+   [
+    "berkelium_248_ox",
+    1,
+    100
+   ],
+   [
+    "ruthenium_106_dust",
+    2,
+    30
+   ],
+   [
+    "californium_249_ox",
+    1,
+    100
+   ],
+   [
+    "californium_251_ox",
+    1,
+    100
+   ],
+   [
+    "promethium_147_dust",
+    2,
+    20
+   ]
+  ],
+  "leb_248_tr": [
+   [
+    "berkelium_247_c",
+    5,
+    100
+   ],
+   [
+    "berkelium_248_c",
+    1,
+    100
+   ],
+   [
+    "ruthenium_106_dust",
+    2,
+    30
+   ],
+   [
+    "graphite_dust",
+    3,
+    100
+   ],
+   [
+    "californium_249_c",
+    1,
+    100
+   ],
+   [
+    "californium_251_c",
+    1,
+    100
+   ],
+   [
+    "promethium_147_dust",
+    2,
+    20
+   ],
+   [
+    "silicon_carbide_alloy",
+    1,
+    100
+   ]
+  ],
+  "leb_248_za": [
+   [
+    "berkelium_247_za",
+    5,
+    100
+   ],
+   [
+    "berkelium_248_za",
+    1,
+    100
+   ],
+   [
+    "ruthenium_106_dust",
+    2,
+    30
+   ],
+   [
+    "zirconium_dust",
+    1,
+    100
+   ],
+   [
+    "californium_249_za",
+    1,
+    100
+   ],
+   [
+    "californium_251_za",
+    1,
+    100
+   ],
+   [
+    "promethium_147_dust",
+    2,
+    20
+   ]
+  ],
+  "lecf_249_fluoride_flibe": [
+   [
+    "californium_252",
+    2,
+    100
+   ],
+   [
+    "californium_252",
+    2,
+    100
+   ],
+   [
+    "ruthenium_106",
+    2,
+    30
+   ],
+   [
+    "californium_252",
+    2,
+    100
+   ],
+   [
+    "californium_252",
+    2,
+    100
+   ],
+   [
+    "promethium_147",
+    2,
+    20
+   ]
+  ],
+  "lecf_249_ni": [
+   [
+    "californium_252_ni",
+    2,
+    100
+   ],
+   [
+    "californium_252_ni",
+    2,
+    100
+   ],
+   [
+    "ruthenium_106_dust",
+    2,
+    30
+   ],
+   [
+    "californium_252_ni",
+    2,
+    100
+   ],
+   [
+    "californium_252_ni",
+    2,
+    100
+   ],
+   [
+    "promethium_147_dust",
+    2,
+    20
+   ]
+  ],
+  "lecf_249_ox": [
+   [
+    "californium_252_ox",
+    2,
+    100
+   ],
+   [
+    "californium_252_ox",
+    2,
+    100
+   ],
+   [
+    "ruthenium_106_dust",
+    2,
+    30
+   ],
+   [
+    "californium_252_ox",
+    2,
+    100
+   ],
+   [
+    "californium_252_ox",
+    2,
+    100
+   ],
+   [
+    "promethium_147_dust",
+    2,
+    20
+   ]
+  ],
+  "lecf_249_tr": [
+   [
+    "californium_252_c",
+    2,
+    100
+   ],
+   [
+    "californium_252_c",
+    2,
+    100
+   ],
+   [
+    "ruthenium_106_dust",
+    2,
+    30
+   ],
+   [
+    "graphite_dust",
+    3,
+    100
+   ],
+   [
+    "californium_252_c",
+    2,
+    100
+   ],
+   [
+    "californium_252_c",
+    2,
+    100
+   ],
+   [
+    "promethium_147_dust",
+    2,
+    20
+   ],
+   [
+    "silicon_carbide_alloy",
+    1,
+    100
+   ]
+  ],
+  "lecf_249_za": [
+   [
+    "californium_252_za",
+    2,
+    100
+   ],
+   [
+    "californium_252_za",
+    2,
+    100
+   ],
+   [
+    "ruthenium_106_dust",
+    2,
+    30
+   ],
+   [
+    "zirconium_dust",
+    1,
+    100
+   ],
+   [
+    "californium_252_za",
+    2,
+    100
+   ],
+   [
+    "californium_252_za",
+    2,
+    100
+   ],
+   [
+    "promethium_147_dust",
+    2,
+    20
+   ]
+  ],
+  "lecf_251_fluoride_flibe": [
+   [
+    "californium_252",
+    2,
+    100
+   ],
+   [
+    "californium_252",
+    2,
+    100
+   ],
+   [
+    "ruthenium_106",
+    2,
+    30
+   ],
+   [
+    "californium_252",
+    2,
+    100
+   ],
+   [
+    "californium_252",
+    2,
+    100
+   ],
+   [
+    "europium_155",
+    2,
+    20
+   ]
+  ],
+  "lecf_251_ni": [
+   [
+    "californium_252_ni",
+    2,
+    100
+   ],
+   [
+    "californium_252_ni",
+    2,
+    100
+   ],
+   [
+    "ruthenium_106_dust",
+    2,
+    30
+   ],
+   [
+    "californium_252_ni",
+    2,
+    100
+   ],
+   [
+    "californium_252_ni",
+    2,
+    100
+   ],
+   [
+    "europium_155_dust",
+    2,
+    20
+   ]
+  ],
+  "lecf_251_ox": [
+   [
+    "californium_252_ox",
+    2,
+    100
+   ],
+   [
+    "californium_252_ox",
+    2,
+    100
+   ],
+   [
+    "ruthenium_106_dust",
+    2,
+    30
+   ],
+   [
+    "californium_252_ox",
+    2,
+    100
+   ],
+   [
+    "californium_252_ox",
+    2,
+    100
+   ],
+   [
+    "europium_155_dust",
+    2,
+    20
+   ]
+  ],
+  "lecf_251_tr": [
+   [
+    "californium_252_c",
+    2,
+    100
+   ],
+   [
+    "californium_252_c",
+    2,
+    100
+   ],
+   [
+    "ruthenium_106_dust",
+    2,
+    30
+   ],
+   [
+    "graphite_dust",
+    3,
+    100
+   ],
+   [
+    "californium_252_c",
+    2,
+    100
+   ],
+   [
+    "californium_252_c",
+    2,
+    100
+   ],
+   [
+    "europium_155_dust",
+    2,
+    20
+   ],
+   [
+    "silicon_carbide_alloy",
+    1,
+    100
+   ]
+  ],
+  "lecf_251_za": [
+   [
+    "californium_252_za",
+    2,
+    100
+   ],
+   [
+    "californium_252_za",
+    2,
+    100
+   ],
+   [
+    "ruthenium_106_dust",
+    2,
+    30
+   ],
+   [
+    "zirconium_dust",
+    1,
+    100
+   ],
+   [
+    "californium_252_za",
+    2,
+    100
+   ],
+   [
+    "californium_252_za",
+    2,
+    100
+   ],
+   [
+    "europium_155_dust",
+    2,
+    20
+   ]
+  ],
+  "lecm_243_fluoride_flibe": [
+   [
+    "curium_246",
+    4,
+    100
+   ],
+   [
+    "curium_247",
+    1,
+    100
+   ],
+   [
+    "molybdenum",
+    2,
+    25
+   ],
+   [
+    "berkelium_247",
+    2,
+    100
+   ],
+   [
+    "berkelium_248",
+    1,
+    100
+   ],
+   [
+    "promethium_147",
+    2,
+    25
+   ]
+  ],
+  "lecm_243_ni": [
+   [
+    "curium_246_ni",
+    4,
+    100
+   ],
+   [
+    "curium_247_ni",
+    1,
+    100
+   ],
+   [
+    "molybdenum_dust",
+    2,
+    25
+   ],
+   [
+    "berkelium_247_ni",
+    2,
+    100
+   ],
+   [
+    "berkelium_248_ni",
+    1,
+    100
+   ],
+   [
+    "promethium_147_dust",
+    2,
+    25
+   ]
+  ],
+  "lecm_243_ox": [
+   [
+    "curium_246_ox",
+    4,
+    100
+   ],
+   [
+    "curium_247_ox",
+    1,
+    100
+   ],
+   [
+    "molybdenum_dust",
+    2,
+    25
+   ],
+   [
+    "berkelium_247_ox",
+    2,
+    100
+   ],
+   [
+    "berkelium_248_ox",
+    1,
+    100
+   ],
+   [
+    "promethium_147_dust",
+    2,
+    25
+   ]
+  ],
+  "lecm_243_tr": [
+   [
+    "curium_246_c",
+    4,
+    100
+   ],
+   [
+    "curium_247_c",
+    1,
+    100
+   ],
+   [
+    "molybdenum_dust",
+    2,
+    25
+   ],
+   [
+    "graphite_dust",
+    3,
+    100
+   ],
+   [
+    "berkelium_247_c",
+    2,
+    100
+   ],
+   [
+    "berkelium_248_c",
+    1,
+    100
+   ],
+   [
+    "promethium_147_dust",
+    2,
+    25
+   ],
+   [
+    "silicon_carbide_alloy",
+    1,
+    100
+   ]
+  ],
+  "lecm_243_za": [
+   [
+    "curium_246_za",
+    4,
+    100
+   ],
+   [
+    "curium_247_za",
+    1,
+    100
+   ],
+   [
+    "molybdenum_dust",
+    2,
+    25
+   ],
+   [
+    "zirconium_dust",
+    1,
+    100
+   ],
+   [
+    "berkelium_247_za",
+    2,
+    100
+   ],
+   [
+    "berkelium_248_za",
+    1,
+    100
+   ],
+   [
+    "promethium_147_dust",
+    2,
+    25
+   ]
+  ],
+  "lecm_245_fluoride_flibe": [
+   [
+    "curium_246",
+    4,
+    100
+   ],
+   [
+    "curium_247",
+    1,
+    100
+   ],
+   [
+    "molybdenum",
+    2,
+    30
+   ],
+   [
+    "berkelium_247",
+    2,
+    100
+   ],
+   [
+    "californium_249",
+    1,
+    100
+   ],
+   [
+    "europium_155",
+    2,
+    20
+   ]
+  ],
+  "lecm_245_ni": [
+   [
+    "curium_246_ni",
+    4,
+    100
+   ],
+   [
+    "curium_247_ni",
+    1,
+    100
+   ],
+   [
+    "molybdenum_dust",
+    2,
+    30
+   ],
+   [
+    "berkelium_247_ni",
+    2,
+    100
+   ],
+   [
+    "californium_249_ni",
+    1,
+    100
+   ],
+   [
+    "europium_155_dust",
+    2,
+    20
+   ]
+  ],
+  "lecm_245_ox": [
+   [
+    "curium_246_ox",
+    4,
+    100
+   ],
+   [
+    "curium_247_ox",
+    1,
+    100
+   ],
+   [
+    "molybdenum_dust",
+    2,
+    30
+   ],
+   [
+    "berkelium_247_ox",
+    2,
+    100
+   ],
+   [
+    "californium_249_ox",
+    1,
+    100
+   ],
+   [
+    "europium_155_dust",
+    2,
+    20
+   ]
+  ],
+  "lecm_245_tr": [
+   [
+    "curium_246_c",
+    4,
+    100
+   ],
+   [
+    "curium_247_c",
+    1,
+    100
+   ],
+   [
+    "molybdenum_dust",
+    2,
+    30
+   ],
+   [
+    "graphite_dust",
+    3,
+    100
+   ],
+   [
+    "berkelium_247_c",
+    2,
+    100
+   ],
+   [
+    "californium_249_c",
+    1,
+    100
+   ],
+   [
+    "europium_155_dust",
+    2,
+    20
+   ],
+   [
+    "silicon_carbide_alloy",
+    1,
+    100
+   ]
+  ],
+  "lecm_245_za": [
+   [
+    "curium_246_za",
+    4,
+    100
+   ],
+   [
+    "curium_247_za",
+    1,
+    100
+   ],
+   [
+    "molybdenum_dust",
+    2,
+    30
+   ],
+   [
+    "zirconium_dust",
+    1,
+    100
+   ],
+   [
+    "berkelium_247_za",
+    2,
+    100
+   ],
+   [
+    "californium_249_za",
+    1,
+    100
+   ],
+   [
+    "europium_155_dust",
+    2,
+    20
+   ]
+  ],
+  "lecm_247_fluoride_flibe": [
+   [
+    "curium_246",
+    5,
+    100
+   ],
+   [
+    "berkelium_247",
+    1,
+    100
+   ],
+   [
+    "molybdenum",
+    2,
+    30
+   ],
+   [
+    "berkelium_248",
+    1,
+    100
+   ],
+   [
+    "californium_249",
+    1,
+    100
+   ],
+   [
+    "europium_155",
+    2,
+    20
+   ]
+  ],
+  "lecm_247_ni": [
+   [
+    "curium_246_ni",
+    5,
+    100
+   ],
+   [
+    "berkelium_247_ni",
+    1,
+    100
+   ],
+   [
+    "molybdenum_dust",
+    2,
+    30
+   ],
+   [
+    "berkelium_248_ni",
+    1,
+    100
+   ],
+   [
+    "californium_249_ni",
+    1,
+    100
+   ],
+   [
+    "europium_155_dust",
+    2,
+    20
+   ]
+  ],
+  "lecm_247_ox": [
+   [
+    "curium_246_ox",
+    5,
+    100
+   ],
+   [
+    "berkelium_247_ox",
+    1,
+    100
+   ],
+   [
+    "molybdenum_dust",
+    2,
+    30
+   ],
+   [
+    "berkelium_248_ox",
+    1,
+    100
+   ],
+   [
+    "californium_249_ox",
+    1,
+    100
+   ],
+   [
+    "europium_155_dust",
+    2,
+    20
+   ]
+  ],
+  "lecm_247_tr": [
+   [
+    "curium_246_c",
+    5,
+    100
+   ],
+   [
+    "berkelium_247_c",
+    1,
+    100
+   ],
+   [
+    "molybdenum_dust",
+    2,
+    30
+   ],
+   [
+    "graphite_dust",
+    3,
+    100
+   ],
+   [
+    "berkelium_248_c",
+    1,
+    100
+   ],
+   [
+    "californium_249_c",
+    1,
+    100
+   ],
+   [
+    "europium_155_dust",
+    2,
+    20
+   ],
+   [
+    "silicon_carbide_alloy",
+    1,
+    100
+   ]
+  ],
+  "lecm_247_za": [
+   [
+    "curium_246_za",
+    5,
+    100
+   ],
+   [
+    "berkelium_247_za",
+    1,
+    100
+   ],
+   [
+    "molybdenum_dust",
+    2,
+    30
+   ],
+   [
+    "zirconium_dust",
+    1,
+    100
+   ],
+   [
+    "berkelium_248_za",
+    1,
+    100
+   ],
+   [
+    "californium_249_za",
+    1,
+    100
+   ],
+   [
+    "europium_155_dust",
+    2,
+    20
+   ]
+  ],
+  "len_236_fluoride_flibe": [
+   [
+    "uranium_238",
+    4,
+    100
+   ],
+   [
+    "neptunium_237",
+    1,
+    100
+   ],
+   [
+    "molybdenum",
+    2,
+    25
+   ],
+   [
+    "plutonium_241",
+    1,
+    100
+   ],
+   [
+    "plutonium_242",
+    2,
+    100
+   ],
+   [
+    "caesium_137",
+    2,
+    25
+   ]
+  ],
+  "len_236_ni": [
+   [
+    "uranium_238_ni",
+    4,
+    100
+   ],
+   [
+    "neptunium_237_ni",
+    1,
+    100
+   ],
+   [
+    "molybdenum_dust",
+    2,
+    25
+   ],
+   [
+    "plutonium_241_ni",
+    1,
+    100
+   ],
+   [
+    "plutonium_242_ni",
+    2,
+    100
+   ],
+   [
+    "caesium_137_dust",
+    2,
+    25
+   ]
+  ],
+  "len_236_ox": [
+   [
+    "uranium_238_ox",
+    4,
+    100
+   ],
+   [
+    "neptunium_237_ox",
+    1,
+    100
+   ],
+   [
+    "molybdenum_dust",
+    2,
+    25
+   ],
+   [
+    "plutonium_241_ox",
+    1,
+    100
+   ],
+   [
+    "plutonium_242_ox",
+    2,
+    100
+   ],
+   [
+    "caesium_137_dust",
+    2,
+    25
+   ]
+  ],
+  "len_236_tr": [
+   [
+    "uranium_238_c",
+    4,
+    100
+   ],
+   [
+    "neptunium_237_c",
+    1,
+    100
+   ],
+   [
+    "molybdenum_dust",
+    2,
+    25
+   ],
+   [
+    "graphite_dust",
+    3,
+    100
+   ],
+   [
+    "plutonium_241_c",
+    1,
+    100
+   ],
+   [
+    "plutonium_242_c",
+    2,
+    100
+   ],
+   [
+    "caesium_137_dust",
+    2,
+    25
+   ],
+   [
+    "silicon_carbide_alloy",
+    1,
+    100
+   ]
+  ],
+  "len_236_za": [
+   [
+    "uranium_238_za",
+    4,
+    100
+   ],
+   [
+    "neptunium_237_za",
+    1,
+    100
+   ],
+   [
+    "molybdenum_dust",
+    2,
+    25
+   ],
+   [
+    "zirconium_dust",
+    1,
+    100
+   ],
+   [
+    "plutonium_241_za",
+    1,
+    100
+   ],
+   [
+    "plutonium_242_za",
+    2,
+    100
+   ],
+   [
+    "caesium_137_dust",
+    2,
+    25
+   ]
+  ],
+  "lep_239_fluoride_flibe": [
+   [
+    "plutonium_242",
+    5,
+    100
+   ],
+   [
+    "americium_242",
+    1,
+    100
+   ],
+   [
+    "strontium_90",
+    2,
+    25
+   ],
+   [
+    "americium_243",
+    1,
+    100
+   ],
+   [
+    "curium_246",
+    1,
+    100
+   ],
+   [
+    "promethium_147",
+    2,
+    25
+   ]
+  ],
+  "lep_239_ni": [
+   [
+    "plutonium_242_ni",
+    5,
+    100
+   ],
+   [
+    "americium_242_ni",
+    1,
+    100
+   ],
+   [
+    "strontium_90_dust",
+    2,
+    25
+   ],
+   [
+    "americium_243_ni",
+    1,
+    100
+   ],
+   [
+    "curium_246_ni",
+    1,
+    100
+   ],
+   [
+    "promethium_147_dust",
+    2,
+    25
+   ]
+  ],
+  "lep_239_ox": [
+   [
+    "plutonium_242_ox",
+    5,
+    100
+   ],
+   [
+    "americium_242_ox",
+    1,
+    100
+   ],
+   [
+    "strontium_90_dust",
+    2,
+    25
+   ],
+   [
+    "americium_243_ox",
+    1,
+    100
+   ],
+   [
+    "curium_246_ox",
+    1,
+    100
+   ],
+   [
+    "promethium_147_dust",
+    2,
+    25
+   ]
+  ],
+  "lep_239_tr": [
+   [
+    "plutonium_242_c",
+    5,
+    100
+   ],
+   [
+    "americium_242_c",
+    1,
+    100
+   ],
+   [
+    "strontium_90_dust",
+    2,
+    25
+   ],
+   [
+    "graphite_dust",
+    3,
+    100
+   ],
+   [
+    "americium_243_c",
+    1,
+    100
+   ],
+   [
+    "curium_246_c",
+    1,
+    100
+   ],
+   [
+    "promethium_147_dust",
+    2,
+    25
+   ],
+   [
+    "silicon_carbide_alloy",
+    1,
+    100
+   ]
+  ],
+  "lep_239_za": [
+   [
+    "plutonium_242_za",
+    5,
+    100
+   ],
+   [
+    "americium_242_za",
+    1,
+    100
+   ],
+   [
+    "strontium_90_dust",
+    2,
+    25
+   ],
+   [
+    "zirconium_dust",
+    1,
+    100
+   ],
+   [
+    "americium_243_za",
+    1,
+    100
+   ],
+   [
+    "curium_246_za",
+    1,
+    100
+   ],
+   [
+    "promethium_147_dust",
+    2,
+    25
+   ]
+  ],
+  "lep_241_fluoride_flibe": [
+   [
+    "plutonium_242",
+    5,
+    100
+   ],
+   [
+    "americium_243",
+    1,
+    100
+   ],
+   [
+    "strontium_90",
+    2,
+    25
+   ],
+   [
+    "curium_246",
+    1,
+    100
+   ],
+   [
+    "berkelium_247",
+    1,
+    100
+   ],
+   [
+    "promethium_147",
+    2,
+    25
+   ]
+  ],
+  "lep_241_ni": [
+   [
+    "plutonium_242_ni",
+    5,
+    100
+   ],
+   [
+    "americium_243_ni",
+    1,
+    100
+   ],
+   [
+    "strontium_90_dust",
+    2,
+    25
+   ],
+   [
+    "curium_246_ni",
+    1,
+    100
+   ],
+   [
+    "berkelium_247_ni",
+    1,
+    100
+   ],
+   [
+    "promethium_147_dust",
+    2,
+    25
+   ]
+  ],
+  "lep_241_ox": [
+   [
+    "plutonium_242_ox",
+    5,
+    100
+   ],
+   [
+    "americium_243_ox",
+    1,
+    100
+   ],
+   [
+    "strontium_90_dust",
+    2,
+    25
+   ],
+   [
+    "curium_246_ox",
+    1,
+    100
+   ],
+   [
+    "berkelium_247_ox",
+    1,
+    100
+   ],
+   [
+    "promethium_147_dust",
+    2,
+    25
+   ]
+  ],
+  "lep_241_tr": [
+   [
+    "plutonium_242_c",
+    5,
+    100
+   ],
+   [
+    "americium_243_c",
+    1,
+    100
+   ],
+   [
+    "strontium_90_dust",
+    2,
+    25
+   ],
+   [
+    "graphite_dust",
+    3,
+    100
+   ],
+   [
+    "curium_246_c",
+    1,
+    100
+   ],
+   [
+    "berkelium_247_c",
+    1,
+    100
+   ],
+   [
+    "promethium_147_dust",
+    2,
+    25
+   ],
+   [
+    "silicon_carbide_alloy",
+    1,
+    100
+   ]
+  ],
+  "lep_241_za": [
+   [
+    "plutonium_242_za",
+    5,
+    100
+   ],
+   [
+    "americium_243_za",
+    1,
+    100
+   ],
+   [
+    "strontium_90_dust",
+    2,
+    25
+   ],
+   [
+    "zirconium_dust",
+    1,
+    100
+   ],
+   [
+    "curium_246_za",
+    1,
+    100
+   ],
+   [
+    "berkelium_247_za",
+    1,
+    100
+   ],
+   [
+    "promethium_147_dust",
+    2,
+    25
+   ]
+  ],
+  "leu_233_fluoride_flibe": [
+   [
+    "uranium_238",
+    5,
+    100
+   ],
+   [
+    "plutonium_241",
+    1,
+    100
+   ],
+   [
+    "strontium_90",
+    2,
+    25
+   ],
+   [
+    "plutonium_242",
+    1,
+    100
+   ],
+   [
+    "americium_243",
+    1,
+    100
+   ],
+   [
+    "caesium_137",
+    2,
+    25
+   ]
+  ],
+  "leu_233_ni": [
+   [
+    "uranium_238_ni",
+    5,
+    100
+   ],
+   [
+    "plutonium_241_ni",
+    1,
+    100
+   ],
+   [
+    "strontium_90_dust",
+    2,
+    25
+   ],
+   [
+    "plutonium_242_ni",
+    1,
+    100
+   ],
+   [
+    "americium_243_ni",
+    1,
+    100
+   ],
+   [
+    "caesium_137_dust",
+    2,
+    25
+   ]
+  ],
+  "leu_233_ox": [
+   [
+    "uranium_238_ox",
+    5,
+    100
+   ],
+   [
+    "plutonium_241_ox",
+    1,
+    100
+   ],
+   [
+    "strontium_90_dust",
+    2,
+    25
+   ],
+   [
+    "plutonium_242_ox",
+    1,
+    100
+   ],
+   [
+    "americium_243_ox",
+    1,
+    100
+   ],
+   [
+    "caesium_137_dust",
+    2,
+    25
+   ]
+  ],
+  "leu_233_tr": [
+   [
+    "uranium_238_c",
+    5,
+    100
+   ],
+   [
+    "plutonium_241_c",
+    1,
+    100
+   ],
+   [
+    "strontium_90_dust",
+    2,
+    25
+   ],
+   [
+    "graphite_dust",
+    3,
+    100
+   ],
+   [
+    "plutonium_242_c",
+    1,
+    100
+   ],
+   [
+    "americium_243_c",
+    1,
+    100
+   ],
+   [
+    "caesium_137_dust",
+    2,
+    25
+   ],
+   [
+    "silicon_carbide_alloy",
+    1,
+    100
+   ]
+  ],
+  "leu_233_za": [
+   [
+    "uranium_238_za",
+    5,
+    100
+   ],
+   [
+    "plutonium_241_za",
+    1,
+    100
+   ],
+   [
+    "strontium_90_dust",
+    2,
+    25
+   ],
+   [
+    "zirconium_dust",
+    1,
+    100
+   ],
+   [
+    "plutonium_242_za",
+    1,
+    100
+   ],
+   [
+    "americium_243_za",
+    1,
+    100
+   ],
+   [
+    "caesium_137_dust",
+    2,
+    25
+   ]
+  ],
+  "leu_235_fluoride_flibe": [
+   [
+    "uranium_238",
+    4,
+    100
+   ],
+   [
+    "plutonium_239",
+    1,
+    100
+   ],
+   [
+    "molybdenum",
+    2,
+    25
+   ],
+   [
+    "plutonium_242",
+    2,
+    100
+   ],
+   [
+    "americium_243",
+    1,
+    100
+   ],
+   [
+    "caesium_137",
+    2,
+    25
+   ]
+  ],
+  "leu_235_ni": [
+   [
+    "uranium_238_ni",
+    4,
+    100
+   ],
+   [
+    "plutonium_239_ni",
+    1,
+    100
+   ],
+   [
+    "molybdenum_dust",
+    2,
+    25
+   ],
+   [
+    "plutonium_242_ni",
+    2,
+    100
+   ],
+   [
+    "americium_243_ni",
+    1,
+    100
+   ],
+   [
+    "caesium_137_dust",
+    2,
+    25
+   ]
+  ],
+  "leu_235_ox": [
+   [
+    "uranium_238_ox",
+    4,
+    100
+   ],
+   [
+    "plutonium_239_ox",
+    1,
+    100
+   ],
+   [
+    "molybdenum_dust",
+    2,
+    25
+   ],
+   [
+    "plutonium_242_ox",
+    2,
+    100
+   ],
+   [
+    "americium_243_ox",
+    1,
+    100
+   ],
+   [
+    "caesium_137_dust",
+    2,
+    25
+   ]
+  ],
+  "leu_235_tr": [
+   [
+    "uranium_238_c",
+    4,
+    100
+   ],
+   [
+    "plutonium_239_c",
+    1,
+    100
+   ],
+   [
+    "molybdenum_dust",
+    2,
+    25
+   ],
+   [
+    "graphite_dust",
+    3,
+    100
+   ],
+   [
+    "plutonium_242_c",
+    2,
+    100
+   ],
+   [
+    "americium_243_c",
+    1,
+    100
+   ],
+   [
+    "caesium_137_dust",
+    2,
+    25
+   ],
+   [
+    "silicon_carbide_alloy",
+    1,
+    100
+   ]
+  ],
+  "leu_235_za": [
+   [
+    "uranium_238_za",
+    4,
+    100
+   ],
+   [
+    "plutonium_239_za",
+    1,
+    100
+   ],
+   [
+    "molybdenum_dust",
+    2,
+    25
+   ],
+   [
+    "zirconium_dust",
+    1,
+    100
+   ],
+   [
+    "plutonium_242_za",
+    2,
+    100
+   ],
+   [
+    "americium_243_za",
+    1,
+    100
+   ],
+   [
+    "caesium_137_dust",
+    2,
+    25
+   ]
+  ],
+  "mix_239_fluoride_flibe": [
+   [
+    "uranium_238",
+    4,
+    100
+   ],
+   [
+    "plutonium_241",
+    1,
+    100
+   ],
+   [
+    "strontium_90",
+    2,
+    25
+   ],
+   [
+    "plutonium_242",
+    2,
+    100
+   ],
+   [
+    "americium_243",
+    1,
+    100
+   ],
+   [
+    "promethium_147",
+    2,
+    25
+   ]
+  ],
+  "mix_239_ni": [
+   [
+    "uranium_238_ni",
+    4,
+    100
+   ],
+   [
+    "plutonium_241_ni",
+    1,
+    100
+   ],
+   [
+    "strontium_90_dust",
+    2,
+    25
+   ],
+   [
+    "plutonium_242_ni",
+    2,
+    100
+   ],
+   [
+    "americium_243_ni",
+    1,
+    100
+   ],
+   [
+    "promethium_147_dust",
+    2,
+    25
+   ]
+  ],
+  "mix_239_ox": [
+   [
+    "uranium_238_ox",
+    4,
+    100
+   ],
+   [
+    "plutonium_241_ox",
+    1,
+    100
+   ],
+   [
+    "strontium_90_dust",
+    2,
+    25
+   ],
+   [
+    "plutonium_242_ox",
+    2,
+    100
+   ],
+   [
+    "americium_243_ox",
+    1,
+    100
+   ],
+   [
+    "promethium_147_dust",
+    2,
+    25
+   ]
+  ],
+  "mix_239_tr": [
+   [
+    "uranium_238_c",
+    4,
+    100
+   ],
+   [
+    "plutonium_241_c",
+    1,
+    100
+   ],
+   [
+    "strontium_90_dust",
+    2,
+    25
+   ],
+   [
+    "graphite_dust",
+    3,
+    100
+   ],
+   [
+    "plutonium_242_c",
+    2,
+    100
+   ],
+   [
+    "americium_243_c",
+    1,
+    100
+   ],
+   [
+    "promethium_147_dust",
+    2,
+    25
+   ],
+   [
+    "silicon_carbide_alloy",
+    1,
+    100
+   ]
+  ],
+  "mix_239_za": [
+   [
+    "uranium_238_za",
+    4,
+    100
+   ],
+   [
+    "plutonium_241_za",
+    1,
+    100
+   ],
+   [
+    "strontium_90_dust",
+    2,
+    25
+   ],
+   [
+    "zirconium_dust",
+    1,
+    100
+   ],
+   [
+    "plutonium_242_za",
+    2,
+    100
+   ],
+   [
+    "americium_243_za",
+    1,
+    100
+   ],
+   [
+    "promethium_147_dust",
+    2,
+    25
+   ]
+  ],
+  "mix_241_fluoride_flibe": [
+   [
+    "uranium_238",
+    3,
+    100
+   ],
+   [
+    "plutonium_241",
+    1,
+    100
+   ],
+   [
+    "strontium_90",
+    2,
+    25
+   ],
+   [
+    "plutonium_242",
+    3,
+    100
+   ],
+   [
+    "americium_243",
+    1,
+    100
+   ],
+   [
+    "promethium_147",
+    2,
+    25
+   ]
+  ],
+  "mix_241_ni": [
+   [
+    "uranium_238_ni",
+    3,
+    100
+   ],
+   [
+    "plutonium_241_ni",
+    1,
+    100
+   ],
+   [
+    "strontium_90_dust",
+    2,
+    25
+   ],
+   [
+    "plutonium_242_ni",
+    3,
+    100
+   ],
+   [
+    "americium_243_ni",
+    1,
+    100
+   ],
+   [
+    "promethium_147_dust",
+    2,
+    25
+   ]
+  ],
+  "mix_241_ox": [
+   [
+    "uranium_238_ox",
+    3,
+    100
+   ],
+   [
+    "plutonium_241_ox",
+    1,
+    100
+   ],
+   [
+    "strontium_90_dust",
+    2,
+    25
+   ],
+   [
+    "plutonium_242_ox",
+    3,
+    100
+   ],
+   [
+    "americium_243_ox",
+    1,
+    100
+   ],
+   [
+    "promethium_147_dust",
+    2,
+    25
+   ]
+  ],
+  "mix_241_tr": [
+   [
+    "uranium_238_c",
+    3,
+    100
+   ],
+   [
+    "plutonium_241_c",
+    1,
+    100
+   ],
+   [
+    "strontium_90_dust",
+    2,
+    25
+   ],
+   [
+    "graphite_dust",
+    3,
+    100
+   ],
+   [
+    "plutonium_242_c",
+    3,
+    100
+   ],
+   [
+    "americium_243_c",
+    1,
+    100
+   ],
+   [
+    "promethium_147_dust",
+    2,
+    25
+   ],
+   [
+    "silicon_carbide_alloy",
+    1,
+    100
+   ]
+  ],
+  "mix_241_za": [
+   [
+    "uranium_238_za",
+    3,
+    100
+   ],
+   [
+    "plutonium_241_za",
+    1,
+    100
+   ],
+   [
+    "strontium_90_dust",
+    2,
+    25
+   ],
+   [
+    "zirconium_dust",
+    1,
+    100
+   ],
+   [
+    "plutonium_242_za",
+    3,
+    100
+   ],
+   [
+    "americium_243_za",
+    1,
+    100
+   ],
+   [
+    "promethium_147_dust",
+    2,
+    25
+   ]
+  ],
+  "tbu_fluoride_flibe": [
+   [
+    "uranium_233",
+    1,
+    100
+   ],
+   [
+    "uranium_238",
+    5,
+    100
+   ],
+   [
+    "strontium_90",
+    2,
+    25
+   ],
+   [
+    "neptunium_236",
+    1,
+    100
+   ],
+   [
+    "neptunium_237",
+    1,
+    100
+   ],
+   [
+    "caesium_137",
+    2,
+    25
+   ]
+  ],
+  "tbu_ni": [
+   [
+    "uranium_233_ni",
+    1,
+    100
+   ],
+   [
+    "uranium_238_ni",
+    5,
+    100
+   ],
+   [
+    "strontium_90_dust",
+    2,
+    25
+   ],
+   [
+    "neptunium_236_ni",
+    1,
+    100
+   ],
+   [
+    "neptunium_237_ni",
+    1,
+    100
+   ],
+   [
+    "caesium_137_dust",
+    2,
+    25
+   ]
+  ],
+  "tbu_ox": [
+   [
+    "uranium_233_ox",
+    1,
+    100
+   ],
+   [
+    "uranium_238_ox",
+    5,
+    100
+   ],
+   [
+    "strontium_90_dust",
+    2,
+    25
+   ],
+   [
+    "neptunium_236_ox",
+    1,
+    100
+   ],
+   [
+    "neptunium_237_ox",
+    1,
+    100
+   ],
+   [
+    "caesium_137_dust",
+    2,
+    25
+   ]
+  ],
+  "tbu_tr": [
+   [
+    "uranium_233_c",
+    1,
+    100
+   ],
+   [
+    "uranium_238_c",
+    5,
+    100
+   ],
+   [
+    "strontium_90_dust",
+    2,
+    25
+   ],
+   [
+    "graphite_dust",
+    3,
+    100
+   ],
+   [
+    "neptunium_236_c",
+    1,
+    100
+   ],
+   [
+    "neptunium_237_c",
+    1,
+    100
+   ],
+   [
+    "caesium_137_dust",
+    2,
+    25
+   ],
+   [
+    "silicon_carbide_alloy",
+    1,
+    100
+   ]
+  ],
+  "tbu_za": [
+   [
+    "uranium_233_za",
+    1,
+    100
+   ],
+   [
+    "uranium_238_za",
+    5,
+    100
+   ],
+   [
+    "strontium_90_dust",
+    2,
+    25
+   ],
+   [
+    "zirconium_dust",
+    1,
+    100
+   ],
+   [
+    "neptunium_236_za",
+    1,
+    100
+   ],
+   [
+    "neptunium_237_za",
+    1,
+    100
+   ],
+   [
+    "caesium_137_dust",
+    2,
+    25
+   ]
+  ]
+ },
+ "reflector": {
+  "beryllium_carbon_reflector": {
+   "efficiency": 0.5,
+   "reflectivity": 1.0
+  },
+  "lead_steel_reflector": {
+   "efficiency": 0.25,
+   "reflectivity": 0.5
+  }
+ },
+ "revision": "a2b4bb75bd1ce0d5c60ad5a92508bc0d1e758009"
+}

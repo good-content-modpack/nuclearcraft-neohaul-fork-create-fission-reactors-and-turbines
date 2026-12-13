@@ -1,0 +1,81 @@
+{
+  "status": "Candidate Minecraft reactor fixtures, not in-game verified. The third-party planner models the interiors, not the shells or I/O.",
+  "source": "https://github.com/nathanrreed/Nuclearcraft-Neohaul/tree/a2b4bb75bd1ce0d5c60ad5a92508bc0d1e758009/src/main/resources/assets/nuclearcraftneohaul/guides/nuclearcraftneohaul/guide/fission",
+  "planner": "https://github.com/Rendant/NCO-Optimizer/tree/cf74fb40e5f266cf9a8cbf7c171d0dca59c872c4",
+  "coordinates": "size = [X,Y,Z], shell included. layers[y][z][x], starting at the bottom northwest corner [0,0,0], east = +X, up = +Y, south = +Z. Rows run north to south.",
+  "setup": "Place the blocks without injecting block entity data. Configure port modes through normal interactions, not visual active flags. Keep fuel filters clear. Check assembly, supply coolant and fuel, keep output ports drained, then toggle the external lever on. The lever primes the source; it is not a shutdown control.",
+  "fission_decay_mechanics": true,
+  "external": [{"pos": [-1,1,2], "id": "minecraft:lever", "state": {"face":"wall", "facing":"west", "powered":false}}],
+  "roles": {
+    "I": {"side":"north", "mode":"input", "stream":"fuel"},
+    "O": {"side":"north", "mode":"output", "stream":"spent"},
+    "C": {"side":"north", "role":"controller"},
+    "A": {"side":"south", "mode":"input", "stream":"coolant"},
+    "B": {"side":"south", "mode":"output", "stream":"hot"},
+    "S": {"side":"west", "targetDirection":"east", "target":[1,1,2]}
+  },
+  "common": {
+    "#": "nuclearcraftneohaul:fission_reactor_casing",
+    ".": "minecraft:air",
+    "M": "nuclearcraftneohaul:heavy_water_moderator"
+  },
+  "reactors": {
+    "sfr": {
+      "basis": "basic_moderator.snbt and moderators.md, two-cell line. Cooling, shell, ports and source position adapted here.",
+      "size": [7,3,5], "plannerFuel": "leu-233-nitride",
+      "layers": [
+        ["#######","#######","#######","#######","#######"],
+        ["#I#C#O#","#WK.KW#","SFMMMF#","#W...W#","#A###B#"],
+        ["#######","#######","#######","#######","#######"]
+      ],
+      "palette": {
+        "I":"nuclearcraftneohaul:fission_fuel_cell_port", "O":"nuclearcraftneohaul:fission_fuel_cell_port",
+        "C":"nuclearcraftneohaul:solid_fuel_fission_controller", "S":"nuclearcraftneohaul:radium_beryllium_source",
+        "A":"nuclearcraftneohaul:fission_vent", "B":"nuclearcraftneohaul:fission_vent",
+        "F":"nuclearcraftneohaul:fission_fuel_cell", "W":"nuclearcraftneohaul:water_fission_heat_sink", "K":"nuclearcraftneohaul:copper_fission_heat_sink"
+      },
+      "streams": {
+        "fuel":{"item":"nuclearcraftneohaul:leu_233_ni"}, "spent":{"item":"nuclearcraftneohaul:depleted_leu_233_ni"},
+        "coolant":{"fluid":"minecraft:water"}, "hot":{"fluid":"nuclearcraftneohaul:high_pressure_steam"}
+      }
+    },
+    "msr": {
+      "basis": "Derived from the two-cell line in basic_moderator.snbt using two isolated vessels and standard heaters. Not an upstream MSR blueprint.",
+      "size": [7,3,5], "plannerFuel": "leu-235-fluoride",
+      "layers": [
+        ["#######","#######","#######","#######","#######"],
+        ["#I#C#O#","#H...H#","SVMMMV#","#H...H#","#A###B#"],
+        ["#######","#######","#######","#######","#######"]
+      ],
+      "palette": {
+        "I":"nuclearcraftneohaul:fission_fuel_vessel_port", "O":"nuclearcraftneohaul:fission_fuel_vessel_port",
+        "C":"nuclearcraftneohaul:molten_salt_fission_controller", "S":"nuclearcraftneohaul:radium_beryllium_source",
+        "A":"nuclearcraftneohaul:standard_fission_coolant_heater_port", "B":"nuclearcraftneohaul:standard_fission_coolant_heater_port",
+        "V":"nuclearcraftneohaul:fission_fuel_vessel", "H":"nuclearcraftneohaul:standard_fission_coolant_heater"
+      },
+      "streams": {
+        "fuel":{"fluid":"nuclearcraftneohaul:leu_235_fluoride_flibe"}, "spent":{"fluid":"nuclearcraftneohaul:depleted_leu_235_fluoride_flibe"},
+        "coolant":{"fluid":"nuclearcraftneohaul:nak"}, "hot":{"fluid":"nuclearcraftneohaul:nak_hot"}
+      }
+    },
+    "pbr": {
+      "basis": "reflector.snbt and reflector.md, one chamber facing a reflector across two moderators. Cooling, shell, ports and source position adapted here.",
+      "size": [6,3,5], "plannerFuel": "leu-235-triso",
+      "layers": [
+        ["######","######","######","######","######"],
+        ["#IC#O#","#G...#","SPMMR#","#G...#","#A##B#"],
+        ["######","######","######","######","######"]
+      ],
+      "palette": {
+        "I":"nuclearcraftneohaul:fission_fuel_chamber_port", "O":"nuclearcraftneohaul:fission_fuel_chamber_port",
+        "C":"nuclearcraftneohaul:pebble_bed_fission_controller", "S":"nuclearcraftneohaul:polonium_beryllium_source",
+        "A":"nuclearcraftneohaul:oxygen_fission_gas_cooler_port", "B":"nuclearcraftneohaul:oxygen_fission_gas_cooler_port",
+        "P":"nuclearcraftneohaul:fission_fuel_chamber", "G":"nuclearcraftneohaul:oxygen_fission_gas_cooler", "R":"nuclearcraftneohaul:beryllium_carbon_reflector"
+      },
+      "streams": {
+        "fuel":{"item":"nuclearcraftneohaul:leu_235_tr"}, "spent":{"item":"nuclearcraftneohaul:depleted_leu_235_tr"},
+        "coolant":{"fluid":"nuclearcraftneohaul:oxygen"}, "hot":{"fluid":"nuclearcraftneohaul:oxygen_hot"}
+      }
+    }
+  }
+}

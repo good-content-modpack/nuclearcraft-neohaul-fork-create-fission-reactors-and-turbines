@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "better_nuclear_engineering:block/create_turbine_rotor_bearing"
+    },
+    "facing=south": {
+      "model": "better_nuclear_engineering:block/create_turbine_rotor_bearing",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "better_nuclear_engineering:block/create_turbine_rotor_bearing",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "better_nuclear_engineering:block/create_turbine_rotor_bearing",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "better_nuclear_engineering:block/create_turbine_rotor_bearing",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "better_nuclear_engineering:block/create_turbine_rotor_bearing",
+      "x": 90
+    }
+  }
+}
