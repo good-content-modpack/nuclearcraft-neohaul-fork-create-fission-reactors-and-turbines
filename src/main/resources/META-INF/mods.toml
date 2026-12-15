@@ -27,7 +27,7 @@ side="BOTH"
 [[dependencies.better_nuclear_engineering]]
 modId="forge"
 mandatory=true
-versionRange="[47.4.22]"
+versionRange="[47.4.29]"
 ordering="NONE"
 side="BOTH"
 

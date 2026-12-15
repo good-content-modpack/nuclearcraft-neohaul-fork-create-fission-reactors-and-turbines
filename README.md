@@ -1,6 +1,6 @@
 # Better Nuclear Engineering
 
-Forge 47.4.22 · Minecraft 1.20.1 · Java 17. A selective Neohaul port for Better Content. Solid, liquid and pebble fuel run separate reactor families. Heat serves native coolant loops or Better Industrial Heat; turbines produce Create rotation only. Nothing here installs the mod into Better Content.
+Forge 47.4.29 · Minecraft 1.20.1 · Java 17. A selective Neohaul port for Better Content. Solid, liquid and pebble fuel run separate reactor families. Heat serves native coolant loops or Better Industrial Heat; turbines produce Create rotation only. Nothing here installs the mod into Better Content.
 
 ## Build and test
 
