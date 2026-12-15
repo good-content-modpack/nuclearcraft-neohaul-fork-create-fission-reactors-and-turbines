@@ -22,6 +22,10 @@ def generateNuclearData = tasks.register('generateNuclearData', Exec) {
 }
 sourceSets {
     main.resources.srcDir(generateNuclearData)
+    clientTest {
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.runtimeClasspath
+    }
     gameTest {
         compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
         runtimeClasspath += sourceSets.main.runtimeClasspath
@@ -49,7 +53,11 @@ minecraft {
             arg '--nogui'
         }
         server { arg '--nogui' }
-        client {}
+        client {
+            if (project.hasProperty('clientChecks')) {
+                mods { "${mod_id}" { source sourceSets.clientTest } }
+            }
+        }
     }
 }
 
@@ -76,9 +84,9 @@ dependencies {
     runtimeOnly fg.deobf('io.github.llamalad7:mixinextras-forge:0.3.6')
     implementation fg.deobf('curse.maven:emi-580555:8081375')
     // Both Forge userdev launches scan Industrial Heat's GameTest signatures. Not a shipped dependency.
-    runtimeOnly fg.deobf('curse.maven:pneumaticcraft-repressurized-281849:7307654')
+    runtimeOnly fg.deobf('curse.maven:pneumaticcraft-repressurized-281849:8411196')
     gameTestRuntimeOnly fg.deobf('curse.maven:architectury-api-419699:5137938')
-    gameTestImplementation fg.deobf('maven.modrinth:power-grid:0.5.4')
+    gameTestImplementation fg.deobf('curse.maven:power-grid-1321420:8880703')
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.10.2'
 }
@@ -89,7 +97,7 @@ tasks.register('verifyNuclearRecipes', Exec) {
     dependsOn generateNuclearData
     commandLine 'python3', 'tools/check_recipes.py'
 }
-tasks.named('check') { dependsOn 'gameTestClasses', 'verifyNuclearRecipes' }
+tasks.named('check') { dependsOn 'gameTestClasses', 'clientTestClasses', 'verifyNuclearRecipes' }
 
 // 1.20.1's SNBT fallback reads from disk, not the mod resource path.
 def prepareTemplates = tasks.register('prepareGameTestStructures', Copy) {

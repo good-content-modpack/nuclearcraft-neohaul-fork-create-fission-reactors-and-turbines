@@ -4,7 +4,9 @@ import com.bettercontent.betterindustrialheat.api.ThermalCapabilities;
 import com.bettercontent.nuclear.plant.PlantEntity;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
@@ -95,6 +97,73 @@ public final class PlantGameTests {
         int n=to.fill(s,SIMULATE);
         t.assertTrue(n>0 && to.fill(from.drain(n,EXECUTE),EXECUTE)==n,"Transfer failed: "+s.getDisplayName().getString());return n;
     }
+    private static void roundTrip(GameTestHelper t, BlockPos pos, String... keys) {
+        var original=t.getBlockEntity(pos);
+        var saved=original.saveWithFullMetadata();
+        var restored=net.minecraft.world.level.block.entity.BlockEntity.loadStatic(original.getBlockPos(),original.getBlockState(),saved.copy());
+        t.assertTrue(restored!=null,"Cannot reload "+pos);
+        var before=saved.getCompound("zcvase_payload");
+        var after=restored.saveWithoutMetadata().getCompound("zcvase_payload");
+        for(String key:keys) t.assertTrue(before.contains(key) && before.get(key).equals(after.get(key)),"Lost "+key+" at "+pos+": "+before+" -> "+after);
+    }
+
+    @GameTest(template="plant",timeoutTicks=120)
+    public static void hopperAndCompetingPortUsers(GameTestHelper t) {
+        Grid g=new Grid(t,"sfr");
+        var input=g.at.get('I');
+        var feed=input.north();
+        var first=t.makeMockPlayer();
+        var second=t.makeMockPlayer();
+        t.runAtTickTime(27,()->{
+            var cap=t.getBlockEntity(input).getCapability(ForgeCapabilities.ITEM_HANDLER,NORTH);
+            var pipe=cap.orElseThrow(IllegalStateException::new);
+            t.useBlock(input,first);
+            var fuel=new ItemStack(Catalog.item(g.key("fuel")),6);
+            t.assertTrue(!cap.isPresent() && pipe.insertItem(0,fuel,false).getCount()==6,"Old input remained writable");
+            t.useBlock(input,second);
+            t.setBlock(feed,Blocks.HOPPER.defaultBlockState().setValue(net.minecraft.world.level.block.HopperBlock.FACING,SOUTH));
+            ((net.minecraft.world.Container)t.getBlockEntity(feed)).setItem(0,fuel);
+        });
+        t.runAtTickTime(95,()->{
+            t.assertTrue(((net.minecraft.world.Container)t.getBlockEntity(feed)).isEmpty(),"Hopper blocked");
+            t.useBlock(input,first);
+            var port=g.items('I');
+            t.assertTrue(port.extractItem(0,6,false).isEmpty(),"Nonempty port switched direction");
+            int total=0;
+            for(int i=0;i<port.getSlots();i++) total+=port.getStackInSlot(i).getCount();
+            // Both cells take one charge even before priming.
+            for(int x:new int[]{1,5}) {
+                var payload=t.getBlockEntity(START.offset(x,1,2)).saveWithoutMetadata().getCompound("zcvase_payload");
+                t.assertTrue(g.key("fuel").equals(payload.getCompound("Fuel").getString("Charge")),"Missing cell charge at "+x);
+            }
+            t.assertTrue(total+2==6,"Hopper transfer lost or duplicated fuel: "+total+" in port plus two charges");
+            t.succeed();
+        });
+    }
+
+    @GameTest(template="plant",timeoutTicks=220)
+    public static void createPumpFeedsCoolant(GameTestHelper t) {
+        Grid g=new Grid(t,"sfr");
+        BlockPos pipe=g.at.get('A').south(), pump=pipe.south(), tank=pump.south();
+        t.runAtTickTime(27,()->{
+            g.fill(0);
+            t.setBlock(tank,AllBlocks.FLUID_TANK.getDefaultState());
+            t.setBlock(pipe,AllBlocks.FLUID_PIPE.getDefaultState()
+                    .setValue(BlockStateProperties.NORTH,true).setValue(BlockStateProperties.SOUTH,true));
+            t.setBlock(pump,AllBlocks.MECHANICAL_PUMP.getDefaultState().setValue(BlockStateProperties.FACING,NORTH));
+            t.setBlock(pump.east(),AllBlocks.COGWHEEL.getDefaultState().setValue(BlockStateProperties.AXIS,Direction.Axis.Z));
+            t.setBlock(pump.east().south(),AllBlocks.CREATIVE_MOTOR.getDefaultState().setValue(BlockStateProperties.FACING,NORTH));
+        });
+        t.runAtTickTime(35,()->t.assertTrue(port(t,tank,NORTH).fill(stack("water",500),EXECUTE)==500,"Tank rejected coolant"));
+        t.runAtTickTime(195,()->{
+            var water=g.tank('A').getFluidInTank(0);
+            int left=port(t,tank,NORTH).getFluidInTank(0).getAmount();
+            t.assertTrue(water.getFluid()==Catalog.fluid("water") && water.getAmount()>0 && water.getAmount()+left==500,
+                    "Create coolant route: received="+water.getAmount()+", remaining="+left+", pump RPM="+((KineticBlockEntity)t.getBlockEntity(pump)).getSpeed());
+            t.succeed();
+        });
+    }
+
     private static void cycle(GameTestHelper t,String family) {
         Grid g=new Grid(t,family);TurbineGameTests.build(t);
         boolean salt=family.equals("msr"),gas=family.equals("pbr");
@@ -126,6 +195,9 @@ public final class PlantGameTests {
                 t.assertTrue(hx(t,HX,true,false).getFluidInTank(0).getFluid()==Catalog.fluid("nak"),"Lost carrier");
                 t.assertTrue(g.tank('O').drain(100,SIMULATE).getFluid()==Catalog.fluid(g.key("spent")),"Missing spent salt");
             }
+            roundTrip(t,g.at.get(salt?'V':gas?'P':'F'),"Fuel");
+            for(char port:new char[]{'I','O','A','B'}) roundTrip(t,g.at.get(port),"Output",!salt && (port=='I'||port=='O')?"Items":"Tank");
+            roundTrip(t,new BlockPos(3,3,1),"Inlet","Outlet","RotorRPM","BearingTension");
             g.trip();
         });
         t.runAtTickTime(137,()->stopped[0]=g.burn());

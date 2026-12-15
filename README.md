@@ -4,17 +4,17 @@ Forge 47.4.22 · Minecraft 1.20.1 · Java 17. A selective Neohaul port for Bette
 
 ## Build and test
 
-Build Better Industrial Heat first. Its `better-industrial-heat-0.1.0.jar` is read from `../better-industrial-heat/build/libs/`, or exclusively from `BC_CUSTOM_MOD_JAR_DIR` if set. Create 6.0.8 (slim build 289) and ZeroCore 2 (1.20.1-2.1.47, CurseForge file 5850671) are required on both sides, as is Better Industrial Heat. Power Grid 0.5.4 and Architectury are **test** dependencies, not dependencies of the turbine. Industrial Heat's GameTest discovery also needs PneumaticCraft.
+Build Better Industrial Heat first. Its `better-industrial-heat-0.1.0.jar` is read from `../better-industrial-heat/build/libs/`, or exclusively from `BC_CUSTOM_MOD_JAR_DIR` if set. Create 6.0.8 (slim build 289) and ZeroCore 2 (1.20.1-2.1.47, CurseForge file 5850671) are required on both sides, as is Better Industrial Heat. Power Grid 0.6.2 and Architectury are **test** dependencies, not dependencies of the turbine. Industrial Heat's GameTest discovery also needs PneumaticCraft 6.0.23.
 
 ```sh
-./gradlew check                       # recipe audit, unit tests and GameTest compilation
+./gradlew check                       # recipe audit, unit tests and GameTest/client probe compilation
 ./gradlew runGameTestServer           # disposable server under run/gameTestServer
 ./gradlew stageRuntimeJar             # reobfuscated build/libs/better-nuclear-engineering-0.1.0.jar
 ```
 
 Python 3.10+ generates the resources from the checked-in catalogue. `python3 tools/import_neohaul.py /path/to/pinned/checkout` refreshes the imported data; it is not needed to build. EMI 1.1.24 is a client integration, not a server requirement. Standard Create recipes do the processing. One observer on successful Create Basin operations accounts for radiation from the 87 decay recipes, not simulations or failed operations.
 
-`src/gameTest/resources/reference/reactor-grids.json` retains the original planner inputs in upstream names. `PlantGameTests` remaps and builds these grids, uses normal port interactions, supplies real fuel, toggles a lever and transfers fluids through capabilities. No validation flags, inventory NBT or artificial rotation are injected. The tests use a transfer helper instead of testing pump routing. The runtime JAR excludes tests and templates.
+`src/gameTest/resources/reference/reactor-grids.json` retains the original planner inputs in upstream names. `PlantGameTests` remaps and builds these grids, uses normal port interactions, supplies real fuel, toggles a lever and transfers fluids through capabilities. No validation flags, inventory NBT or artificial rotation are injected. The cycle tests use a transfer helper; separate routes exercise a real hopper and a motor-driven Create pump, pipe and tank. The runtime JAR excludes tests and templates.
 
 ## Building a plant
 
@@ -70,7 +70,21 @@ bottom  +1     +2     +3     top
 2. Feed `better_nuclear_engineering:high_pressure_steam` into the west inlet. Drain `better_nuclear_engineering:exhaust_steam` from the east outlet. The solid-fuel and salt plants above supply this steam.
 3. Power the controller with redstone from the north. Each mB consumed produces four mB of exhaust. Insufficient exhaust space or loss of redstone stops intake and the rotor coasts. Disassembly cuts shaft drive. Sustained overfeed can break the bearings.
 
-The mechanical port retains stage expansion, zero-coil inertia, bearing tension and averaged, shared shaft speed. Expansion losses affect RPM rather than a separate electrical branch. Electricity is generated only by downstream machinery. The Power Grid test uses a real clutch, induction rotor, winding, commutator, device connector and field wires. It checks rotor motion, voltage and current, not sustained power into an external load.
+The mechanical port retains stage expansion, zero-coil inertia, bearing tension and averaged, shared shaft speed. Expansion losses affect RPM rather than a separate electrical branch. Electricity is generated only by downstream machinery. The Power Grid test uses a real clutch, induction rotor, winding, commutator, device connector and field wires. It checks rotor motion, voltage and current. A second circuit checks positive finite power across a wired external resistor at ticks 70, 90 and 110. This is not a long-duration load test.
+
+## Two-client regression fixture
+
+`-PclientChecks` adds `src/clientTest` to `runClient` only. Use two separate working directories and a disposable loopback server, never an existing save. Launch development clients named `PlantCheck` and `CheckTwo` with `--quickPlayMultiplayer` pointing to that server. The probe performs a real interaction and closes the client on success.
+
+1. Build the reference `sfr` grid with its lower northwest corner at `(2,5,3)`. Leave `(7,6,3)` empty and in input mode. Keep `(4,5,1)` air and provide a solid platform at Y=4 in front of the controller.
+2. Wait for **both** consoles to print `BNE_EMI_OK` and `BNE_CLIENT_READY`. The probe checks fresh-input and spent-output lookup plus a workstation for every fuel, and a display with inputs and outputs for every loaded BNE Create manufacturing recipe.
+3. Put `PlantCheck` at `(7.5,5,0.5)` and `CheckTwo` at `(6.5,5,0.5)` with empty hands. Once stationary, set `(4,5,1)` to a gold block. Only `PlantCheck` clicks the port. Require `BNE_SYNC_OK` from **both** clients and `data get block 7 6 3 zcvase_payload.Output` equal to `1b` on the server. A timeout, crash or missing marker is a failure.
+
+## Dedicated persistence check
+
+Use a fresh flat test world. Place the `sfr`, `pbr` and `msr` reference grids with lower northwest corners at `(509,5,510)`, `(541,5,510)` and `(573,5,510)` and the 5³ turbine at `(606,5,510)`. Each crosses chunk boundaries. Feed six items to each solid input with hoppers. For this **persistence-only** fixture, seed 500 mB in the salt port and 120,000 mB in the turbine inlet via NBT. Set the salt spent port to output. Briefly run the machines, then trip all three reactors and cut turbine power **before** reading the two tanks, so they are sampled on the same balance.
+
+Record charge IDs, elapsed burn, remaining input inventories and both turbine fluids. Require positive stored heat and `4 × inlet + exhaust = 480000` with both tanks nonempty. Flush the save, remove all force-load tickets, verify every fixture chunk is absent with `execute unless loaded`, reload and compare. Repeat after a clean server stop and restart. Burn progress and inventories must match while tripped, not accumulated decay heat. Resume briefly, stop flow and verify that every machine advanced and the fluid balance still holds. Check the dimension's radiation save for finite positive fields before and after restart.
 
 ## Validation boundaries
 

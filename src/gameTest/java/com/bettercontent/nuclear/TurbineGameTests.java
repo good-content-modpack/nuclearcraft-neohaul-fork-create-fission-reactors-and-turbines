@@ -116,6 +116,15 @@ public final class TurbineGameTests {
 
     @GameTest(template = "turbine", timeoutTicks = 120)
     public static void drivesPowerGridGenerator(GameTestHelper test) {
+        generator(test, false);
+    }
+
+    @GameTest(template = "turbine", timeoutTicks = 150)
+    public static void drivesExternalResistor(GameTestHelper test) {
+        generator(test, true);
+    }
+
+    private static void generator(GameTestHelper test, boolean external) {
         build(test);
         BlockPos clutch = SHAFT_OUT.east();
         BlockPos rotor = clutch.east();
@@ -128,6 +137,11 @@ public final class TurbineGameTests {
                     .setValue(WindingBlock.AXIS, Direction.Axis.Z).setValue(WindingBlock.ALONG_FIRST_AXIS, true)
                     .setValue(WindingBlock.PART, part));
         }
+        BlockPos resistor = brushes.south(2);
+        if (external) {
+            test.setBlock(resistor.below(), Blocks.STONE);
+            test.setBlock(resistor, ModdedBlocks.RESISTOR.getDefaultState());
+        }
         BlockPos connector = rotor.above(2).north();
         test.setBlock(connector, ModdedBlocks.DEVICE_CONNECTOR.getDefaultState()
                 .setValue(DeviceConnectorBlock.FACING, Direction.DOWN).setValue(DeviceConnectorBlock.POLARIZED, true));
@@ -138,6 +152,12 @@ public final class TurbineGameTests {
                         new BlockWireEndpoint(test.absolutePos(brushes), terminal),
                         new BlockWireEndpoint(test.absolutePos(connector), terminal), ModdedItems.WIRE.asStack(), null);
                 test.assertTrue(test.getLevel().addFreshEntity(wire), "Failed to attach field wire");
+                if (external) {
+                    var branch = HangingWireEntity.create(test.getLevel(),
+                            new BlockWireEndpoint(test.absolutePos(brushes), terminal),
+                            new BlockWireEndpoint(test.absolutePos(resistor), terminal), ModdedItems.WIRE.asStack(), null);
+                    test.assertTrue(test.getLevel().addFreshEntity(branch), "Failed to attach load wire");
+                }
             }
             port(test, INPUT, Direction.WEST).fill(new FluidStack(NuclearContent.HIGH_PRESSURE_STEAM.get(), CHARGE), EXECUTE);
             test.setBlock(POWER, Blocks.REDSTONE_BLOCK);
@@ -151,8 +171,18 @@ public final class TurbineGameTests {
             test.assertTrue(velocity > 0, "Induction rotor did not turn at clutch speed " + load.getSpeed());
             test.assertTrue(source != null && Math.abs(source.getVoltage()) > 0 && Math.abs(source.getCurrent()) > 0,
                     "No Power Grid field current; source=" + source + ", rotor=" + velocity + ", field=" + induction.totalField.get());
-            test.succeed();
+            if (!external) test.succeed();
         });
+        if (external) for (int tick : new int[]{70, 90, 110}) {
+            test.runAtTickTime(tick, () -> {
+                var load = (org.patryk3211.powergrid.electricity.resistor.ResistorBlockEntity) test.getBlockEntity(resistor);
+                var circuit = load.getElectricBehaviour();
+                double voltage = circuit.getTerminal(0).getVoltage() - circuit.getTerminal(1).getVoltage();
+                double watts = voltage * voltage / load.getValue();
+                test.assertTrue(Double.isFinite(watts) && watts > 0, "No external dissipation at " + tick + ": " + watts);
+                if (tick == 110) test.succeed();
+            });
+        }
     }
 
     @GameTest(template = "turbine", timeoutTicks = 210)
