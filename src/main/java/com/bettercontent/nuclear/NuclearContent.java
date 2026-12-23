@@ -59,6 +59,9 @@ public final class NuclearContent {
 
     private static final Map<String, RegistryObject<PlantBlock>> PLANT = new LinkedHashMap<>();
     static {
+        for (String metal : new String[]{"uranium", "thorium"}) {
+            block(metal + "_block", () -> new Block(Block.Properties.copy(net.minecraft.world.level.block.Blocks.IRON_BLOCK)));
+        }
         Catalog.DATA.blocks().forEach((name, part) -> PLANT.put(name, block(name, () -> new PlantBlock(name, part))));
         for (String name : Catalog.DATA.items()) ITEMS.register(name, () -> new Item(new Item.Properties()) {
             @Override public boolean onEntityItemUpdate(net.minecraft.world.item.ItemStack stack, net.minecraft.world.entity.item.ItemEntity drop) {
@@ -70,7 +73,7 @@ public final class NuclearContent {
         for (String name : Catalog.DATA.fluids()) {
             if (name.equals("high_pressure_steam") || name.equals("exhaust_steam")) continue;
             boolean hot = name.endsWith("_hot") || name.endsWith("_heated");
-            processFluid(name, hot ? 800 : name.endsWith("steam") ? 450 : 300,
+            processFluid(name, name.startsWith("molten_") ? 1223 : hot ? 800 : name.endsWith("steam") ? 450 : 300,
                     hot ? 0xFFFF9852 : 0xFF606060 | (name.hashCode() & 0x009F9F9F));
         }
     }

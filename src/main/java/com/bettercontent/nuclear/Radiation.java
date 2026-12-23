@@ -67,7 +67,7 @@ public final class Radiation extends SavedData {
     }
     public static double activity(String name) {
         if(name.isEmpty()) return 0;
-        double fraction=name.endsWith("_portion") || name.endsWith("_nugget")?1d/9:1;
+        double fraction=name.endsWith("_portion") || name.endsWith("_nugget")?1d/9:name.equals("uranium_block") || name.equals("thorium_block")?9:1;
         String key=name;
         if(key.endsWith("_recovery_batch")) { key="depleted_"+key.substring(0,key.length()-15);fraction=9; }
         while(!key.isEmpty()) {
@@ -91,7 +91,8 @@ public final class Radiation extends SavedData {
         double n=activity(e.getItemStack());
         if(n>0) e.getToolTip().add(Component.literal(String.format(Locale.ROOT,"Radioactive: %.3g Rad/t",n)));
         if(protection(e.getItemStack())>0) e.getToolTip().add(Component.literal("Radiation shielding +1"));
-        if(Catalog.key(e.getItemStack().getItem()).equals("radiation_lining")) e.getToolTip().add(Component.literal("Apply to iron, diamond or netherite armor in an anvil"));
+        if(Catalog.key(e.getItemStack().getItem()).equals("radiation_lining")) e.getToolTip().add(Component.translatableWithFallback(
+                "item.better_nuclear_engineering.radiation_lining.tooltip", "Apply to iron, diamond or netherite armor in an anvil"));
     }
     @SubscribeEvent public static void clone(PlayerEvent.Clone e) {
         if(!e.isWasDeath()) e.getEntity().getPersistentData().putDouble(DOSE,e.getOriginal().getPersistentData().getDouble(DOSE));

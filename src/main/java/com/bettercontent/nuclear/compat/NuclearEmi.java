@@ -75,7 +75,7 @@ public final class NuclearEmi implements EmiPlugin {
     private void info(EmiRegistry registry,String key,List<String> names,String text) {
         List<EmiIngredient> stacks=new ArrayList<>();
         for(String name:names) stacks.add(stack(name,false,1));
-        registry.addRecipe(new EmiInfoRecipe(stacks,List.of(Component.literal(text)),Catalog.id("/guide/"+key)));
+        registry.addRecipe(new EmiInfoRecipe(stacks,List.of(Component.translatableWithFallback("emi.better_nuclear_engineering.guide."+key,text)),Catalog.id("/guide/"+key)));
     }
     private void thermal(EmiRegistry registry,String key,String station,ThermalRecipes.Step step,String description) {
         var recipe=new Display(category(registry,key,station),key+"/"+step.in(),description,

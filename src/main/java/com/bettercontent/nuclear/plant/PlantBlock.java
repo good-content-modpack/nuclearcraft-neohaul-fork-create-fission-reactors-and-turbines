@@ -40,7 +40,9 @@ public final class PlantBlock extends Block implements EntityBlock {
 
     @Override public void appendHoverText(ItemStack stack, net.minecraft.world.level.BlockGetter level, List<Component> lines, TooltipFlag flag) {
         var rule=Catalog.DATA.cooling().get(name);
-        if (rule!=null) lines.add(Component.literal(rule.rate()+" H/t: "+rule.rule()));
+        // The layout parser uses the original material names; localize only the hint.
+        if (rule!=null) lines.add(Component.literal(rule.rate()+" H/t: ")
+                .append(Component.translatableWithFallback(getDescriptionId()+".rule",rule.rule())));
         if (part.role().equals("source")) lines.add(Component.literal("Power to prime inward. Removing power does not shut down the reactor."));
         if (part.role().equals("control")) lines.add(Component.literal(part.exchanger()?"Run tubes between opposed ports. Redstone pauses flow.":"Redstone trips reactor. Keep cooling after shutdown."));
         if (part.role().endsWith("_port") || part.role().equals("vent") || part.role().equals("emergency"))

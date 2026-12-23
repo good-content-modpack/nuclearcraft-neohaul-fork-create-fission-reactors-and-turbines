@@ -90,13 +90,21 @@ fluids.update(['high_pressure_steam','exhaust_steam','low_pressure_steam','low_q
 # Never interchange 144 mB nuclear batches with 90 mB pack ingots. A portion is 1/9 of a nuclear batch.
 compact('uranium_assay',['uranium_nugget']*10,['uranium_assay'])
 crush('uranium_assay','uranium_assay',[item('uranium_238_portion',9),'uranium_235_portion'])
-compact('thorium_ingot',['thorium_nugget']*9,['thorium_ingot'])
-compact('thorium_dust',['thorium_dust'],['thorium_ingot'])
+stock_blocks=set()
 for key in ('uranium','thorium'):
-    for tag in ('nuggets','nuggets/'+key):
-        path=out/'data/forge/tags/items'/(tag+'.json')
-        values=json.loads(path.read_text())['values'] if path.exists() else []
-        write(path,{'replace':False,'values':values+[loc(key+'_nugget')]})
+    # Standalone presses; Lineage replaces the presses with hot casting.
+    compact(key+'_ingot',[key+'_nugget']*9,[key+'_ingot'])
+    compact(key+'_dust',[key+'_dust'],[key+'_ingot'])
+    crush(key+'_dust',key+'_ingot',[key+'_dust'])
+    stock_blocks.add(key+'_block')
+    fluids.add('molten_'+key)
+    for group,form in [('nuggets','nugget'),('ingots','ingot'),('dusts','dust'),('storage_blocks','block')]:
+        for tag in (group,group+'/'+key):
+            for kind in (('items','blocks') if form=='block' else ('items',)):
+                path=out/f'data/forge/tags/{kind}'/(tag+'.json')
+                values=json.loads(path.read_text())['values'] if path.exists() else []
+                write(path,{'replace':False,'values':values+[loc(key+'_'+form)]})
+    write(out/f'data/forge/tags/fluids/molten_{key}.json',dict(replace=False,values=[loc('molten_'+key)]))
 for key,c in catalog['decay'].items():
     # A dedicated reagent separates these blends from isotope and coating recipes.
     choices=[item(i) for i in c['inputs']]
@@ -156,12 +164,30 @@ steel='#forge:ingots/steel'
 lead='#forge:ingots/lead'
 compact('radiation_lining',[lead,'boron_dust',mc+'leather'],['radiation_lining'])
 compact('decay_catalyst',[red,mc+'glowstone_dust',mc+'blaze_powder'],[item('decay_catalyst',4)])
-mix('graphite_dust',[mc+'charcoal',mc+'coal'],[item('graphite_dust',2)])
+# Optional pack integration: exact hosts, never a generic stone tag. The
+# crushed item is consumed instead of (not in addition to) the grout route.
+mineral_hosts={
+    'graphite_dust':'dark_slate cobbled_dark_slate schist',
+    'zirconium_dust':'granodiorite deep_granodiorite',
+    'beryllium_dust':'white_granite deep_white_granite',
+    'lithium_blend':'rhyolite deep_rhyolite weathered_rhyolite deep_weathered_rhyolite',
+    'magnesium_blend':'gabbro deep_gabbro pillow_basalt',
+    'boron_dust':'mudstone deep_mudstone slate cobbled_slate',
+    'fluorite_dust':' '.join(prefix+color+'limestone' for prefix in ('','deep_','cobbled_','cobbled_deep_') for color in ('','grey_','beige_')),
+    'manganese_blend':'siltstone deep_siltstone',
+    'arsenopyrite_dust':'phyllite deep_phyllite cobbled_phyllite cobbled_deep_phyllite'
+}
+for product,hosts in mineral_hosts.items():
+    for host in hosts.split():
+        feed='kubejs:crushed_lining_unearthed_'+host
+        for wet in (False,True):
+            recipe('geology/'+host+('_wet' if wet else '_dry'),{
+                'type':'createsifter:sifting','waterlogged':wet,'processingTime':500,
+                'conditions':[{'type':'forge:mod_loaded','modid':'createsifter'},{'type':'forge:item_exists','item':feed}],
+                'ingredients':[item(feed),item('createsifter:brass_mesh')],'results':[item(product)]})
 mix('pyrolytic_carbon',['graphite_dust',mc+'blaze_powder'],['pyrolytic_carbon'])
 mix('silicon_carbide_alloy',['graphite_dust',mc+'quartz'],['silicon_carbide_alloy'])
-compact('mineral_sample',[mc+'sand',mc+'clay_ball',mc+'amethyst_shard'],['mineral_sample'])
-crush('mineral_sample','mineral_sample',['zirconium_dust','beryllium_dust','boron_dust','fluorite_dust'])
-mix('flibe',['beryllium_dust','fluorite_dust',mc+'sugar',fluid('fluorine',250)],[fluid('flibe',576)])
+mix('flibe',['beryllium_dust','fluorite_dust','lithium_blend',fluid('fluorine',250)],[fluid('flibe',576)])
 mix('nak',[mc+'kelp',mc+'bone_meal',mc+'blaze_powder',fluid(mc+'water',250)],[fluid('nak',250)])
 mix('emergency_coolant',[mc+'snowball','boron_dust',fluid(mc+'water',500)],[fluid('emergency_coolant',500)])
 compact('emergency_recovery',[fluid('emergency_coolant_heated',500),mc+'ice'],[fluid('emergency_coolant',500)])
@@ -182,10 +208,13 @@ materials={'water':mc+'ice','standard':pipe,'iron':sheet,'copper':copper,'redsto
     'prismarine':mc+'prismarine_shard','slime':mc+'slime_ball','end_stone':mc+'end_stone','purpur':mc+'purpur_block','diamond':mc+'diamond',
     'emerald':mc+'emerald','tin':'#forge:ingots/tin','lead':lead,'boron':'boron_dust','silver':'#forge:ingots/silver','aluminum':'#forge:ingots/aluminum',
     'fluorite':'fluorite_dust','liquid_nitrogen':mc+'packed_ice','liquid_helium':mc+'blue_ice'}
-for salt,feed in [('lithium','calcite'),('magnesium','diorite'),('manganese','granite'),('villiaumite','red_sand'),('carobbiite','sandstone'),
-                  ('arsenic','tuff'),('enderium','ender_pearl'),('cryotheum','snow_block')]:
+# NaK supplies both alkalis. Recover both fluorides from one charge.
+mix('alkali_fluorides',[fluid('nak',250),fluid('fluorine',500)],['villiaumite_blend','carobbiite_blend'])
+mix('arsenic_blend',['arsenopyrite_dust',fluid('oxygen',250)],['arsenic_blend'])
+mix('enderium_blend',[lead,'#forge:ingots/tin',mc+'ender_pearl'],['enderium_blend'])
+compact('cryotheum_blend',[mc+'blue_ice',mc+'snowball',fluid('nitrogen',500)],['cryotheum_blend'])
+for salt in ('lithium','magnesium','manganese','villiaumite','carobbiite','arsenic','enderium','cryotheum'):
     materials[salt]=salt+'_blend'
-    compact(salt+'_blend',[mc+feed,'mineral_sample'],[salt+'_blend'])
 for key,c in catalog['cooling'].items():
     if c['kind']=='cooler':
         process('filling',key,['gas_cooler_frame',fluid(c['coolant'],250)],[key])
@@ -228,10 +257,7 @@ for key,first,second in [('graphite_block','graphite_dust','graphite_dust'),('be
         ('radium_beryllium_source','radium_dust','beryllium_dust'),('polonium_beryllium_source','polonium_dust','beryllium_dust'),('californium_source','californium_252',lead)]:
     craft(key,['ABA','BAB','ABA'],dict(A=first,B=second))
 
-for key in ('uranium_nugget','thorium_nugget'):
-    metal=key.split('_')[0]
-    old={'uranium':'fallout_wastelands_:uranium_nugget','thorium':'kubejs:thorium_nugget'}[metal]
-    recipe('legacy/'+key,dict(type='minecraft:crafting_shapeless',conditions=[{'type':'forge:item_exists','item':old}],ingredients=[item(old)],result=item(key)))
+assert 'mineral_sample' not in items
 lang['tag.item.forge.nuggets.thorium']='Thorium Nuggets'
 for kind in ('helmet','chestplate','leggings','boots'):
     lang[f'tag.item.{ns}.shielding_{kind}']='Radiation lining: '+kind
@@ -285,7 +311,9 @@ for k in items:
     texture(k,k,'item')
     write(assets/'models/item'/(k+'.json'),dict(parent='minecraft:item/generated',textures={'layer0':loc('item/'+k)}))
 for k in fluids:lang[f'fluid.{ns}.{k}']=title(k)
-for k,info in blocks.items():
+for metal in ('lithium','magnesium','manganese'):
+    lang[f'item.{ns}.{metal}_blend']=metal.title()+' Mineral Concentrate'
+for k,info in (blocks|{k:{'role':'stock'} for k in sorted(stock_blocks)}).items():
     lang[f'block.{ns}.{k}']=title(k)
     model=loc('block/'+k)
     texture(k,info['role'],'block')
@@ -297,7 +325,7 @@ for k,info in blocks.items():
     write(data/'loot_tables/blocks'/(k+'.json'),dict(type='minecraft:block',pools=[dict(rolls=1,entries=[dict(type='minecraft:item',name=loc(k))],conditions=[dict(condition='minecraft:survives_explosion')])]))
 for tag in ('mineable/pickaxe','needs_stone_tool'):
     file=Path('data/minecraft/tags/blocks')/(tag+'.json')
-    write(out/file,dict(replace=False,values=[loc(k) for k in sorted(set(blocks)|turbine)]))
+    write(out/file,dict(replace=False,values=[loc(k) for k in sorted(set(blocks)|turbine|stock_blocks)]))
 lang.update(json.loads((root/'tools/turbine-lang.json').read_text()))
 write(assets/'lang/en_us.json',lang)
 print(f'Generated {len(blocks)} plant components, {len(items)} items, {len(fluids)} fluids, {len(recipes)} recipes')
