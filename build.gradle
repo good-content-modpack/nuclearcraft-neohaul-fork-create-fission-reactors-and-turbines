@@ -12,7 +12,7 @@ def providerDir = providers.environmentVariable('BC_CUSTOM_MOD_JAR_DIR').orNull
 if (providerDir != null && providerDir.isBlank()) throw new GradleException('BC_CUSTOM_MOD_JAR_DIR must not be blank')
 def heatDir = file(providerDir ?: '../better-industrial-heat/build/libs')
 def heatJar = new File(heatDir, "better-industrial-heat-${heat_version}.jar")
-if (!heatJar.isFile()) throw new GradleException("Missing Better Industrial Heat provider: ${heatJar}")
+if (!heatJar.isFile()) throw new GradleException("Missing Heat Pipes & Coolant Loops provider: ${heatJar}")
 
 def generateNuclearData = tasks.register('generateNuclearData', Exec) {
     inputs.files('tools/resources.py', 'tools/neohaul.json', 'tools/turbine-lang.json')
