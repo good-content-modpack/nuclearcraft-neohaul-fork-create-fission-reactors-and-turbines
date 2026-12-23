@@ -1,10 +1,10 @@
-# Better Nuclear Engineering
+# Create: Fission Reactors & Turbines
 
-Forge 47.4.29 · Minecraft 1.20.1 · Java 17. A selective Neohaul port for Better Content. Solid, liquid and pebble fuel run separate reactor families. Heat serves native coolant loops or Better Industrial Heat; turbines produce Create rotation only. Nothing here installs the mod into Better Content.
+Forge 47.4.29 · Minecraft 1.20.1 · Java 17. A selective Neohaul port for Good Content. Solid, liquid and pebble fuel run separate reactor families. Heat serves native coolant loops or Heat Pipes & Coolant Loops; turbines produce Create rotation only. Nothing here installs the mod into Good Content.
 
 ## Build and test
 
-Build Better Industrial Heat first. Its `better-industrial-heat-0.1.0.jar` is read from `../better-industrial-heat/build/libs/`, or exclusively from `BC_CUSTOM_MOD_JAR_DIR` if set. Create 6.0.8 (slim build 289) and ZeroCore 2 (1.20.1-2.1.47, CurseForge file 5850671) are required on both sides, as is Better Industrial Heat. Power Grid 0.6.2 and Architectury are **test** dependencies, not dependencies of the turbine. Industrial Heat's GameTest discovery also needs PneumaticCraft 6.0.23.
+Build Heat Pipes & Coolant Loops first. Its `better-industrial-heat-0.1.0.jar` is read from `../better-industrial-heat/build/libs/`, or exclusively from `BC_CUSTOM_MOD_JAR_DIR` if set. Create 6.0.8 (slim build 289) and ZeroCore 2 (1.20.1-2.1.47, CurseForge file 5850671) are required on both sides, as is Heat Pipes & Coolant Loops. Power Grid 0.6.2 and Architectury are **test** dependencies, not dependencies of the turbine. Industrial Heat's GameTest discovery also needs PneumaticCraft 6.0.23.
 
 ```sh
 ./gradlew check                       # recipe audit, unit tests and GameTest/client probe compilation
