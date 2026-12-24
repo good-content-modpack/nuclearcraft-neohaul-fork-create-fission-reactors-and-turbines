@@ -3,50 +3,50 @@ loaderVersion="[47,48)"
 license="All Rights Reserved; upstream portions MIT (see META-INF/licenses)"
 
 [[mods]]
-modId="better_nuclear_engineering"
+modId="fission_reactors"
 version="${file.jarVersion}"
 displayName="NuclearCraft Neohaul (fork): Create Fission Reactors & Turbines"
 authors="Good Content"
 credits="Nathan Reed (NuclearCraft Neohaul), tomdodd4598 (NuclearCraft), ZeroNoRyouki (ZeroCore)"
 description='''Nuclear engineering for Good Content. Turbines drive Create shafts.'''
 
-[[dependencies.better_nuclear_engineering]]
+[[dependencies.fission_reactors]]
 modId="emi"
 mandatory=false
 versionRange="[1.1.24,)"
 ordering="AFTER"
 side="CLIENT"
 
-[[dependencies.better_nuclear_engineering]]
+[[dependencies.fission_reactors]]
 modId="minecraft"
 mandatory=true
 versionRange="[1.20.1]"
 ordering="NONE"
 side="BOTH"
 
-[[dependencies.better_nuclear_engineering]]
+[[dependencies.fission_reactors]]
 modId="forge"
 mandatory=true
 versionRange="[47.4.29]"
 ordering="NONE"
 side="BOTH"
 
-[[dependencies.better_nuclear_engineering]]
+[[dependencies.fission_reactors]]
 modId="zerocore"
 mandatory=true
 versionRange="[1.20.1-2.1.47,1.20.1-2.2)"
 ordering="AFTER"
 side="BOTH"
 
-[[dependencies.better_nuclear_engineering]]
+[[dependencies.fission_reactors]]
 modId="create"
 mandatory=true
 versionRange="[6.0.8,6.1)"
 ordering="AFTER"
 side="BOTH"
 
-[[dependencies.better_nuclear_engineering]]
-modId="better_industrial_heat"
+[[dependencies.fission_reactors]]
+modId="heat_pipes"
 mandatory=true
 versionRange="[0.1.0,0.2)"
 ordering="AFTER"

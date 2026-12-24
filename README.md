@@ -4,12 +4,12 @@ Forge 47.4.29 · Minecraft 1.20.1 · Java 17. A selective Neohaul port for Good 
 
 ## Build and test
 
-Build Heat Pipes & Coolant Loops first. Its `better-industrial-heat-0.1.0.jar` is read from `../better-industrial-heat/build/libs/`, or exclusively from `BC_CUSTOM_MOD_JAR_DIR` if set. Create 6.0.8 (slim build 289) and ZeroCore 2 (1.20.1-2.1.47, CurseForge file 5850671) are required on both sides, as is Heat Pipes & Coolant Loops. Power Grid 0.6.2 and Architectury are **test** dependencies, not dependencies of the turbine. Industrial Heat's GameTest discovery also needs PneumaticCraft 6.0.23.
+Build Heat Pipes & Coolant Loops first. Its `create-heat-pipes-and-coolant-loops-0.1.0.jar` is read from `../create-heat-pipes-and-coolant-loops/build/libs/`, or exclusively from `BC_CUSTOM_MOD_JAR_DIR` if set. Create 6.0.8 (slim build 289) and ZeroCore 2 (1.20.1-2.1.47, CurseForge file 5850671) are required on both sides, as is Heat Pipes & Coolant Loops. Power Grid 0.6.2 and Architectury are **test** dependencies, not dependencies of the turbine. Industrial Heat's GameTest discovery also needs PneumaticCraft 6.0.23.
 
 ```sh
 ./gradlew check                       # recipe audit, unit tests and GameTest/client probe compilation
 ./gradlew runGameTestServer           # disposable server under run/gameTestServer
-./gradlew stageRuntimeJar             # reobfuscated build/libs/better-nuclear-engineering-0.1.0.jar
+./gradlew stageRuntimeJar             # reobfuscated build/libs/nuclearcraft-neohaul-fork-create-fission-reactors-and-turbines-0.1.0.jar
 ```
 
 Python 3.10+ generates the resources from the checked-in catalogue. `python3 tools/import_neohaul.py /path/to/pinned/checkout` refreshes the imported data; it is not needed to build. EMI 1.1.24 is a client integration, not a server requirement. Standard Create recipes do the processing. One observer on successful Create Basin operations accounts for radiation from the 87 decay recipes, not simulations or failed operations.
@@ -67,7 +67,7 @@ bottom  +1     +2     +3     top
 `#` casing · `.` air · `C` controller · `I` inlet · `O` outlet · `R` rotor bearing · `S` rotor shaft · `B` steel blade.
 
 1. Place a generating turbine bearing just east of the east rotor bearing, facing east. Attach a Create shaft to it. ZeroCore batches structure changes over 20 ticks. Use the controller with an empty hand for status.
-2. Feed `better_nuclear_engineering:high_pressure_steam` into the west inlet. Drain `better_nuclear_engineering:exhaust_steam` from the east outlet. The solid-fuel and salt plants above supply this steam.
+2. Feed `fission_reactors:high_pressure_steam` into the west inlet. Drain `fission_reactors:exhaust_steam` from the east outlet. The solid-fuel and salt plants above supply this steam.
 3. Power the controller with redstone from the north. Each mB consumed produces four mB of exhaust. Insufficient exhaust space or loss of redstone stops intake and the rotor coasts. Disassembly cuts shaft drive. Sustained overfeed can break the bearings.
 
 The mechanical port retains stage expansion, zero-coil inertia, bearing tension and averaged, shared shaft speed. Expansion losses affect RPM rather than a separate electrical branch. Electricity is generated only by downstream machinery. The Power Grid test uses a real clutch, induction rotor, winding, commutator, device connector and field wires. It checks rotor motion, voltage and current. A second circuit checks positive finite power across a wired external resistor at ticks 70, 90 and 110. This is not a long-duration load test.

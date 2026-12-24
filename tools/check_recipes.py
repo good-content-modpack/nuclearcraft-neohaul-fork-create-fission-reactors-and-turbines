@@ -3,7 +3,7 @@ import collections, json
 from pathlib import Path
 
 root=Path(__file__).resolve().parents[1]
-ns='better_nuclear_engineering:'
+ns='fission_reactors:'
 folder=root/'build/generated/nuclear'
 recipes=folder/'data'/ns[:-1]/'recipes'
 raw=json.loads((root/'tools/neohaul.json').read_text())

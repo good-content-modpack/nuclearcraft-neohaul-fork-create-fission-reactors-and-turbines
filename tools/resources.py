@@ -5,7 +5,7 @@ import json, re, shutil, struct, zlib
 root=Path(__file__).resolve().parents[1]
 out=root/'build/generated/nuclear'
 if out.exists(): shutil.rmtree(out)
-ns='better_nuclear_engineering'
+ns='fission_reactors'
 mc='minecraft:'
 cr='create:'
 assets=out/'assets'/ns

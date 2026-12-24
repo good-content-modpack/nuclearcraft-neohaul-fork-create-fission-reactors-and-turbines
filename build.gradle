@@ -3,20 +3,20 @@ plugins {
     id 'net.minecraftforge.gradle' version '6.0.54'
 }
 
-group = 'com.bettercontent'
+group = 'com.goodcontent'
 version = mod_version
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 
 // The provider must be the same artifact the rest of the pack is building against.
 def providerDir = providers.environmentVariable('BC_CUSTOM_MOD_JAR_DIR').orNull
 if (providerDir != null && providerDir.isBlank()) throw new GradleException('BC_CUSTOM_MOD_JAR_DIR must not be blank')
-def heatDir = file(providerDir ?: '../better-industrial-heat/build/libs')
-def heatJar = new File(heatDir, "better-industrial-heat-${heat_version}.jar")
+def heatDir = file(providerDir ?: '../create-heat-pipes-and-coolant-loops/build/libs')
+def heatJar = new File(heatDir, "create-heat-pipes-and-coolant-loops-${heat_version}.jar")
 if (!heatJar.isFile()) throw new GradleException("Missing Heat Pipes & Coolant Loops provider: ${heatJar}")
 
 def generateNuclearData = tasks.register('generateNuclearData', Exec) {
     inputs.files('tools/resources.py', 'tools/neohaul.json', 'tools/turbine-lang.json')
-    inputs.dir('src/main/resources/assets/better_nuclear_engineering/blockstates')
+    inputs.dir('src/main/resources/assets/fission_reactors/blockstates')
     outputs.dir(layout.buildDirectory.dir('generated/nuclear'))
     commandLine 'python3', 'tools/resources.py'
 }
@@ -38,7 +38,7 @@ minecraft {
         configureEach {
             workingDirectory project.file('run/' + name)
             property 'forge.logging.console.level', 'info'
-            args '--mixin', 'better_nuclear_engineering.mixins.json'
+            args '--mixin', 'fission_reactors.mixins.json'
             property 'mixin.env.remapRefMap', 'true'
             property 'mixin.env.refMapRemappingFile', file('build/createSrgToMcp/output.srg').absolutePath
             mods {
@@ -74,7 +74,7 @@ repositories {
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
     implementation fg.deobf("curse.maven:zerocore-247921:${zerocore_file}")
-    implementation fg.deobf("local:better-industrial-heat:${heat_version}")
+    implementation fg.deobf("local:create-heat-pipes-and-coolant-loops:${heat_version}")
     runtimeOnly 'thedarkcolour:kotlinforforge:4.12.0'
     implementation fg.deobf("com.simibubi.create:create-${minecraft_version}:${create_version}:slim")
     implementation fg.deobf("net.createmod.ponder:Ponder-Forge-${minecraft_version}:1.0.91")
@@ -106,7 +106,7 @@ def prepareTemplates = tasks.register('prepareGameTestStructures', Copy) {
 }
 tasks.matching { it.name == 'runGameTestServer' }.configureEach { dependsOn prepareTemplates }
 jar {
-    manifest.attributes('Implementation-Version': project.version, 'MixinConfigs': 'better_nuclear_engineering.mixins.json')
+    manifest.attributes('Implementation-Version': project.version, 'MixinConfigs': 'fission_reactors.mixins.json')
     finalizedBy 'reobfJar'
 }
 tasks.register('stageRuntimeJar') { dependsOn 'reobfJar' }

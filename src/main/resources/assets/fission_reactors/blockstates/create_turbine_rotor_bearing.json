@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "fission_reactors:block/create_turbine_rotor_bearing"
+    },
+    "facing=south": {
+      "model": "fission_reactors:block/create_turbine_rotor_bearing",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "fission_reactors:block/create_turbine_rotor_bearing",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "fission_reactors:block/create_turbine_rotor_bearing",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "fission_reactors:block/create_turbine_rotor_bearing",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "fission_reactors:block/create_turbine_rotor_bearing",
+      "x": 90
+    }
+  }
+}

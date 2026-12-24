@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "fission_reactors:block/steel_turbine_rotor_blade"
+    }
+  }
+}

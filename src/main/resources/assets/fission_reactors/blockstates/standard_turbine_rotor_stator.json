@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "fission_reactors:block/standard_turbine_rotor_stator"
+    }
+  }
+}
