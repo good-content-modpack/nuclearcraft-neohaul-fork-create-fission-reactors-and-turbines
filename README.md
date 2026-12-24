@@ -1,4 +1,4 @@
-# Create: Fission Reactors & Turbines
+# NuclearCraft Neohaul (fork): Create Fission Reactors & Turbines
 
 Forge 47.4.29 · Minecraft 1.20.1 · Java 17. A selective Neohaul port for Good Content. Solid, liquid and pebble fuel run separate reactor families. Heat serves native coolant loops or Heat Pipes & Coolant Loops; turbines produce Create rotation only. Nothing here installs the mod into Good Content.
 

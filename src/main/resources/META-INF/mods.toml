@@ -5,7 +5,7 @@ license="All Rights Reserved; upstream portions MIT (see META-INF/licenses)"
 [[mods]]
 modId="better_nuclear_engineering"
 version="${file.jarVersion}"
-displayName="Create: Fission Reactors & Turbines"
+displayName="NuclearCraft Neohaul (fork): Create Fission Reactors & Turbines"
 authors="Good Content"
 credits="Nathan Reed (NuclearCraft Neohaul), tomdodd4598 (NuclearCraft), ZeroNoRyouki (ZeroCore)"
 description='''Nuclear engineering for Good Content. Turbines drive Create shafts.'''
