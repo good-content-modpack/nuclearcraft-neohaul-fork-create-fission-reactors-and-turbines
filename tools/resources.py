@@ -327,5 +327,7 @@ for tag in ('mineable/pickaxe','needs_stone_tool'):
     file=Path('data/minecraft/tags/blocks')/(tag+'.json')
     write(out/file,dict(replace=False,values=[loc(k) for k in sorted(set(blocks)|turbine|stock_blocks)]))
 lang.update(json.loads((root/'tools/turbine-lang.json').read_text()))
+from ponder import generate
+generate(root, out, assets, catalog, lang, title)
 write(assets/'lang/en_us.json',lang)
 print(f'Generated {len(blocks)} plant components, {len(items)} items, {len(fluids)} fluids, {len(recipes)} recipes')

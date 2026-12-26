@@ -16,9 +16,10 @@ if (!heatJar.isFile()) throw new GradleException("Missing Heat Pipes & Coolant L
 
 def generateNuclearData = tasks.register('generateNuclearData', Exec) {
     inputs.files('tools/resources.py', 'tools/neohaul.json', 'tools/turbine-lang.json')
+    inputs.files('tools/ponder.py', 'tools/ponder_workshop.py', 'src/gameTest/resources/reference/reactor-grids.json')
     inputs.dir('src/main/resources/assets/fission_reactors/blockstates')
     outputs.dir(layout.buildDirectory.dir('generated/nuclear'))
-    commandLine 'python3', 'tools/resources.py'
+    commandLine 'python3', '-B', 'tools/resources.py'
 }
 sourceSets {
     main.resources.srcDir(generateNuclearData)

@@ -16,6 +16,14 @@ Python 3.10+ generates the resources from the checked-in catalogue. `python3 too
 
 `src/gameTest/resources/reference/reactor-grids.json` retains the original planner inputs in upstream names. `PlantGameTests` remaps and builds these grids, uses normal port interactions, supplies real fuel, toggles a lever and transfers fluids through capabilities. No validation flags, inventory NBT or artificial rotation are injected. The cycle tests use a transfer helper; separate routes exercise a real hopper and a motor-driven Create pump, pipe and tank. The runtime JAR excludes tests and templates.
 
+## Ponder guide
+
+Open **Getting started** in the Ponder Index, or hold the Ponder key over a reactor controller. Each family reuses one layout for construction, port setup, startup, shutdown and a plant tour. Tours are flow diagrams: supply your own powered pumps, pipes, drains and controls. The cooling categories show a starter example for each family. Open its family tag to compare all materials. Each placement card shows the **immediate** neighbors; prerequisite cooling blocks must also satisfy their own rules. Use EMI for exact recipes and fuel requirements.
+
+`tools/ponder.py` reads the GameTest grids and generates vanilla structure NBT, ordered lessons, category membership and English captions in the normal resource task. `tools/ponder_workshop.py` covers material processing. `compat/PlantPonder.java` registers the lessons only on clients. `PlantPonderTest` checks reachability, component coverage and caption targets, not visual legibility or operating safety.
+
+For visual checks, use a disposable [Ponder Harness](https://github.com/good-content-modpack/ponder-harness) checkout with its Forge dependency changed to this mod's required **47.4.29**. Preview the reobfuscated mod with Heat Pipes, Create slim, Registrate, ZeroCore, MixinExtras and PneumaticCraft. Example: `-Pitem=fission_reactors:solid_fuel_fission_controller -Pscene=fission_reactors:sfr_build -Pticks=35,145,250,360,465,565,670,805,925,1020`. Also check that opening that controller from Getting started, Safety & shutdown and Plant tours lands on construction, shutdown and the tour respectively. Single-scene captures bypass these routes.
+
 ## Building a plant
 
 Leave space between machines. Build a closed rectangular shell 3–26 blocks on each axis, with casing-only edges and corners. Place a single matching controller and ports on flat faces. All three examples below use solid casing floors and roofs with **one middle layer**. Rows run north to south. Allow up to 20 ticks for ZeroCore. Use an empty hand on the controller for status, or on an empty reactor port to switch between input and output. Pipes and funnels attach to outward faces.
