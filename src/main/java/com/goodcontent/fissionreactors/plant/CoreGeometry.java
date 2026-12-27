@@ -16,11 +16,9 @@ final class CoreGeometry {
         final List<Line> lines=new ArrayList<>();
         int surface,multiplier,flux,primes;
         double quality;
-        boolean emitting;
-        boolean critical() {
-            for(var p:rods) if(p.rod.fuel==null || p.rod.spent() || flux<Math.round(p.rod.threshold())*surface) return false;
-            return true;
-        }
+        boolean emitting, fueled, selfPrimed;
+        long requiredFlux;
+        boolean critical() { return fueled && flux>=requiredFlux; }
     }
     private final PlantController machine;
     private final List<Bunch> bunches=new ArrayList<>();
@@ -98,8 +96,16 @@ final class CoreGeometry {
     private boolean open(Line line) { return !shielded || line.path.stream().noneMatch(p->p.role.equals("shield")); }
     private Bunch receives(Line line) { return line.target.rod!=null?owner.get(line.target):owner.get(line.origin); }
     private void resetFlux(Bunch b) {
-        b.flux=0;
-        for(var p:b.rods) if(p.rod.fuel!=null) b.flux+=p.rod.fuel.intrinsic();
+        b.flux=0;b.requiredFlux=0;b.fueled=true;b.selfPrimed=false;
+        for(var p:b.rods) {
+            var rod=p.rod;
+            if(rod.fuel!=null) b.flux+=rod.fuel.intrinsic();
+            if(rod.fuel==null || rod.spent()) { b.fueled=false;continue; }
+            long threshold=Math.round(rod.threshold());
+            long required=threshold>Long.MAX_VALUE/b.surface?Long.MAX_VALUE:threshold*b.surface;
+            b.requiredFlux=Math.max(b.requiredFlux,required);
+            b.selfPrimed|=rod.running || rod.fuel.selfPriming();
+        }
     }
     boolean update(boolean trip) {
         boolean shields=machine.powered("shield_manager"),manager=machine.powered("source_manager");
@@ -112,8 +118,7 @@ final class CoreGeometry {
         for(var s:sources) if(powered.contains(s.tile)) { s.target.primes++;s.target.quality=Math.max(s.target.quality,s.efficiency); }
         var queue=new ArrayDeque<Bunch>();
         if(!stopped) for(var b:bunches) {
-            if(b.rods.stream().anyMatch(p->p.rod.fuel==null || p.rod.spent())) continue;
-            if(b.primes>=b.surface || b.rods.stream().anyMatch(p->p.rod.running || p.rod.fuel.selfPriming())) {
+            if(b.fueled && (b.primes>=b.surface || b.selfPrimed)) {
                 b.emitting=true;queue.add(b);
             }
         }

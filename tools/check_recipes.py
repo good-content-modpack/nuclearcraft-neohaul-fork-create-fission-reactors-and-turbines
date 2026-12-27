@@ -1,4 +1,7 @@
 """Fail the build on inaccessible local components or drift from the imported recovery table."""
+if not __debug__:
+    raise RuntimeError('Nuclear recipe checks require Python validation assertions; disable optimization')
+
 import collections, json
 from pathlib import Path
 

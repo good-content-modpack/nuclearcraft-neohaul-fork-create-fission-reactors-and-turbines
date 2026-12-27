@@ -1,4 +1,7 @@
 """Generate Forge 1.20.1 data, Create processing and original item/block sprites."""
+if not __debug__:
+    raise RuntimeError('Nuclear resource generation requires Python validation assertions; disable optimization')
+
 from pathlib import Path
 import json, re, shutil, struct, zlib
 

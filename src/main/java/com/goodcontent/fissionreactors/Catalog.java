@@ -48,9 +48,17 @@ public final class Catalog {
     }
 
     public static ResourceLocation id(String name) { return ResourceLocation.fromNamespaceAndPath(BetterNuclearEngineering.ID, name); }
-    public static Item item(String name) { return Objects.requireNonNull(ForgeRegistries.ITEMS.getValue(id(name)), name); }
-    public static Fluid fluid(String name) {
-        return name.equals("water") ? Fluids.WATER : Objects.requireNonNull(ForgeRegistries.FLUIDS.getValue(id(name)), name);
+    public static Item item(String name) { return Objects.requireNonNull(findItem(name), name); }
+    public static Fluid fluid(String name) { return Objects.requireNonNull(findFluid(name), name); }
+    /** Default registry entries are not successful lookups for missing products. */
+    public static Item findItem(String name) {
+        var key=id(name);
+        return ForgeRegistries.ITEMS.containsKey(key)?ForgeRegistries.ITEMS.getValue(key):null;
+    }
+    public static Fluid findFluid(String name) {
+        if(name.equals("water")) return Fluids.WATER;
+        var key=id(name);
+        return ForgeRegistries.FLUIDS.containsKey(key)?ForgeRegistries.FLUIDS.getValue(key):null;
     }
     private static String key(ResourceLocation id) {
         return id != null && id.getNamespace().equals(BetterNuclearEngineering.ID) ? id.getPath() : "";

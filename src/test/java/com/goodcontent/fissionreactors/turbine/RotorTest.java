@@ -22,7 +22,10 @@ class RotorTest {
         assertEquals(0, rotor.acceptedFlow(800, 1000, 3, 4));
         assertEquals(1, rotor.acceptedFlow(800, 1000, 7, 4));
         assertEquals(15, rotor.acceptedFlow(15, 1000, 1000, 4));
+        assertEquals(600, rotor.acceptedFlow(1000, 2000, 4000, 4));
         assertEquals(800, rotor.acceptedFlow(1000, 1000, 4000, 4));
+        assertEquals(800, rotor.acceptedFlow(2000, 1000, 8000, 4));
+        assertEquals(0, rotor.acceptedFlow(1000, 0, 8000, 4));
     }
 
     @Test void zeroCoilInertiaSpinsUpAndCoastsToRest() {

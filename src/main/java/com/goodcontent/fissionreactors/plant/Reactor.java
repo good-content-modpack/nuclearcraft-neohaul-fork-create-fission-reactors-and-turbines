@@ -17,6 +17,11 @@ final class Reactor {
     private final CoreGeometry geometry;
     private final List<Cluster> clusters=new ArrayList<>();
     private final Map<String,Integer> rates=new LinkedHashMap<>();
+    private final Map<String,PortCursor> inputCursors=new HashMap<>();
+    private record ExportKey(String role,String product) {}
+    private record ExchangeKey(String role,ThermalRecipes.Step step) {}
+    private final Set<ExportKey> blockedExports=new HashSet<>();
+    private final Map<ExchangeKey,ThermalPortCursor<PlantEntity>> exchangeCursors=new HashMap<>();
     private int running;
     private double heating,decay,cooling,sparsity;
     private static final class Cluster {
@@ -62,26 +67,45 @@ final class Reactor {
             if(!export("fuel_port",rod.fuel.spent())) return;
             rod.elapsed-=rod.fuel.time();rod.charge("");p.setChanged();geometry.invalidate();
         }
-        if(rod.fuel==null && !stop) {
+        if(rod.canLoadFuel() && !stop) {
             String fuel=take("fuel_port");
             if(!fuel.isEmpty()) { rod.charge(fuel);p.setChanged();geometry.invalidate(); }
         }
     }
     private String take(String role) {
-        for(var port:machine.all(role)) if(!port.output) {
-            if(port.tank!=null) {
-                if(!port.tank.isEmpty()) return Catalog.key(port.tank.drain(1,EXECUTE).getFluid());
-            } else for(int i=0;i<port.items.getSlots();i++) if(!port.items.getStackInSlot(i).isEmpty())
-                return Catalog.key(port.items.extractItem(i,1,false).getItem());
+        return inputCursors.computeIfAbsent(role, ignored->new PortCursor()).take(machine.all(role),
+            port->port.output?0:port.tank!=null?1:port.items.getSlots(), this::takeAt);
+    }
+    private String takeAt(PlantEntity port,int slot) {
+        String key;
+        if(port.tank!=null) {
+            if(port.tank.isEmpty()) return "";
+            key=Catalog.key(port.tank.getFluid().getFluid());
+        } else {
+            var stack=port.items.getStackInSlot(slot);
+            if(stack.isEmpty()) return "";
+            key=Catalog.key(stack.getItem());
         }
-        return "";
+        if(port.role.equals("fuel_port")) {
+            var fuel=Catalog.DATA.fuels().get(key);
+            if(fuel==null || !fuel.family().equals(port.part.family())) return "";
+        } else if(!Catalog.DATA.irradiation().containsKey(key)) return "";
+        if(port.tank!=null) return port.tank.drain(1,EXECUTE).getAmount()==1?key:"";
+        return port.items.extractItem(slot,1,false).getCount()==1?key:"";
     }
     private boolean export(String role,String key) {
+        var export=new ExportKey(role,key);
+        if(blockedExports.contains(export)) return false;
         for(var port:machine.all(role)) if(port.output) {
             if(port.tank!=null) {
-                if(port.tank.fill(new FluidStack(Catalog.fluid(key),1),EXECUTE)==1) return true;
-            } else if(ItemHandlerHelper.insertItemStacked(port.items,new ItemStack(Catalog.item(key)),false).isEmpty()) return true;
+                var fluid=Catalog.findFluid(key);
+                if(fluid!=null && port.tank.fill(new FluidStack(fluid,1),EXECUTE)==1) return true;
+            } else {
+                var item=Catalog.findItem(key);
+                if(item!=null && ItemHandlerHelper.insertItemStacked(port.items,new ItemStack(item),false).isEmpty()) return true;
+            }
         }
+        blockedExports.add(export);
         return false;
     }
     private double irradiate(PlantEntity p) {
@@ -91,7 +115,8 @@ final class Reactor {
         if(process==null) return 0;
         double emission=0;
         if(p.irradiation<process.flux() && flux>0) {
-            p.irradiation+=flux;emission=process.radiation()*flux/process.flux();p.setChanged();
+            long applied=Math.min(flux,process.flux()-p.irradiation);
+            p.irradiation+=applied;emission=process.radiation()*applied/process.flux();p.setChanged();
         }
         if(p.irradiation>=process.flux() && export("irradiator_port",process.result())) {
             p.target="";p.irradiation=0;p.setChanged();
@@ -99,6 +124,7 @@ final class Reactor {
         return emission;
     }
     void tick(boolean stop) {
+        inputCursors.clear();blockedExports.clear();exchangeCursors.clear();
         for(var p:machine.all("fuel")) feed(p,stop);
         if(geometry.update(stop)) rebuild();
         running=0;heating=decay=cooling=0;rates.clear();
@@ -165,7 +191,7 @@ final class Reactor {
                     for(String water:List.of("water","preheated_water")) core.heat-=exchange("vent",ThermalRecipes.FISSION.get(water),core.heat);
                 } else {
                     var step=ThermalRecipes.FISSION.get(key);
-                    core.heat-=exchange("coolant_port",step,Math.min(core.heat,Math.max(step.heat(),e.getValue()*2.0)));
+                    if(step!=null) core.heat-=exchange("coolant_port",step,Math.min(core.heat,Math.max(step.heat(),e.getValue()*2.0)));
                 }
             }
             if(stop || core.heat>machine.capacity*.8) core.heat=emergency(core.heat);
@@ -175,19 +201,24 @@ final class Reactor {
     }
     private double emergency(double heat) { return heat-exchange("emergency",ThermalRecipes.EMERGENCY,heat); }
     private double exchange(String role,ThermalRecipes.Step s,double heat) {
-        int wanted=(int)(heat/s.heat());if(wanted==0) return 0;
-        int remaining=wanted;
-        for(var in:machine.all(role)) if(!in.output && !in.tank.isEmpty() && Catalog.key(in.tank.getFluid().getFluid()).equals(s.in())) {
-            for(var out:machine.all(role)) if(out.output && out.part.material().equals(in.part.material())) {
-                int batch=Math.min(remaining,Math.min(in.tank.getFluidAmount()/s.take(),out.tank.getSpace()/s.give()));
-                if(batch<=0) continue;
-                var product=new FluidStack(Catalog.fluid(s.out()),batch*s.give());
-                if(out.tank.fill(product,SIMULATE)!=product.getAmount()) continue;
-                in.tank.drain(batch*s.take(),EXECUTE);out.tank.fill(product,EXECUTE);remaining-=batch;
-                if(remaining==0) return wanted*s.heat();
-            }
-        }
-        return (wanted-remaining)*s.heat();
+        if(s==null) return 0;
+        int wanted=(int)(heat/s.heat());if(wanted<=0) return 0;
+        var output=Catalog.findFluid(s.out());
+        if(output==null) return 0;
+        // Within a tick this recipe only drains input tanks and fills output tanks. Retire spent candidates
+        // and keep each material's original output order instead of rescanning all ports for each hot cluster.
+        var cursor=exchangeCursors.computeIfAbsent(new ExchangeKey(role,s), key->
+            new ThermalPortCursor<>(machine.all(key.role()), port->port.output, port->port.part.material()));
+        int moved=cursor.exchange(wanted,
+            in->in.tank.isEmpty() || !Catalog.key(in.tank.getFluid().getFluid()).equals(s.in())?0:in.tank.getFluidAmount()/s.take(),
+            out->{
+                int batches=out.tank.getSpace()/s.give();
+                return batches>0 && out.tank.fill(new FluidStack(output,s.give()),SIMULATE)==s.give()?batches:0;
+            }, (in,out,batch)->{
+                in.tank.drain(batch*s.take(),EXECUTE);
+                out.tank.fill(new FluidStack(output,batch*s.give()),EXECUTE);
+            });
+        return moved*s.heat();
     }
     private void melt(List<PlantEntity> affected) {
         var world=machine.control.getLevel();var pos=machine.control.getBlockPos();

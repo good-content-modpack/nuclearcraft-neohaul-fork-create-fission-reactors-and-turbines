@@ -19,6 +19,8 @@ public final class TurbinePartEntity extends AbstractCuboidMultiblockPart<Turbin
     final TurbinePart part;
     final SteamCycle cycle;
     private LazyOptional<IFluidHandler> capability = LazyOptional.empty();
+    private Port activePort;
+    private boolean portsActive = true;
 
     public TurbinePartEntity(BlockPos pos, BlockState state) {
         super(NuclearContent.TURBINE_ENTITY.get(), pos, state);
@@ -57,10 +59,17 @@ public final class TurbinePartEntity extends AbstractCuboidMultiblockPart<Turbin
     @Override
     public <T> LazyOptional<T> getCapability(Capability<T> cap, Direction side) {
         if (cap == ForgeCapabilities.FLUID_HANDLER && (part == TurbinePart.INLET || part == TurbinePart.OUTLET)) {
-            if (!isMachineAssembled() || isRemoved() || (side != null && getOutwardDirection().orElse(null) != side)) {
+            var outward = getOutwardDirection().orElse(null);
+            var controller = getMultiblockController().orElse(null);
+            if (!portsActive || !isMachineAssembled() || isRemoved() || controller == null || (side != null && outward != side))
                 return LazyOptional.empty();
+            if (activePort == null || activePort.controller != controller || activePort.outward != outward || !capability.isPresent()) {
+                var old = capability;
+                var port = new Port(controller, outward);
+                activePort = port;
+                capability = LazyOptional.of(() -> port);
+                old.invalidate();
             }
-            if (!capability.isPresent()) capability = LazyOptional.of(Port::new);
             return capability.cast();
         }
         return super.getCapability(cap, side);
@@ -70,24 +79,44 @@ public final class TurbinePartEntity extends AbstractCuboidMultiblockPart<Turbin
     public void onPostMachineBroken() {
         super.onPostMachineBroken();
         if (cycle != null && level != null && !level.isClientSide) cycle.disassemble();
-        capability.invalidate();
-        capability = LazyOptional.empty();
+        retirePort();
     }
 
     @Override
     public void invalidateCaps() {
+        portsActive = false;
+        retirePort();
         super.invalidateCaps();
-        capability.invalidate();
+    }
+
+    @Override public void reviveCaps() {
+        super.reviveCaps();
+        portsActive = true;
+    }
+
+    private void retirePort() {
+        activePort = null;
+        var old = capability;
         capability = LazyOptional.empty();
+        if (old != null) old.invalidate();
     }
 
     /** Cached pipes must not retain access to a former controller after a split or chunk unload. */
     private final class Port implements IFluidHandler {
         private final boolean inlet = part == TurbinePart.INLET;
+        private final TurbineController controller;
+        private final Direction outward;
+
+        Port(TurbineController controller, Direction outward) {
+            this.controller = controller;
+            this.outward = outward;
+        }
 
         private FluidTank tank() {
-            if (isRemoved() || !isMachineAssembled()) return null;
-            return getMultiblockController().map(c -> c.tank(inlet)).orElse(null);
+            if (activePort != this || isRemoved() || !isMachineAssembled()
+                    || getMultiblockController().orElse(null) != controller
+                    || getOutwardDirection().orElse(null) != outward) return null;
+            return controller.tank(inlet);
         }
 
         @Override public int getTanks() { return 1; }

@@ -20,7 +20,6 @@ public final class ThermalRecipes {
         add(HEAT,"condensate_water",1,"preheated_water",1,8,350,400);
         add(HEAT,"exhaust_steam",1,"low_pressure_steam",1,1,400,550);
         add(COOL,"high_pressure_steam",1,"low_pressure_steam",4,4,600,550);
-        add(COOL,"low_quality_steam",32,"condensate_water",1,2,350,350);
         add(CONDENSE,"exhaust_steam",16,"condensate_water",1,32,550,350);
         add(CONDENSE,"low_quality_steam",32,"condensate_water",1,2,350,350);
         add(TURBINE,"high_pressure_steam",1,"exhaust_steam",4,0,600,550);

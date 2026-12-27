@@ -62,7 +62,9 @@ public final class Rotor {
 
     public int acceptedFlow(int available, int capacity, int outputSpace, int expansion) {
         // Tank pressure permits up to double throughput. Reserve the full exhaust volume first.
-        int limit = (int) (ratedFlow * (1.0 + (double) available / capacity));
+        if (available <= 0 || capacity <= 0) return 0;
+        double pressure = Math.min(1.0, (double) available / capacity);
+        int limit = (int) (ratedFlow * (1.0 + pressure));
         return Math.min(Math.min(available, limit), Math.max(0, outputSpace) / expansion);
     }
 

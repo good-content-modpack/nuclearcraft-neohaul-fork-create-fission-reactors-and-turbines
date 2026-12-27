@@ -37,16 +37,16 @@ public final class RadiationGameTests {
         Radiation.release(t.getLevel(),pos,1);
         double field=Radiation.ambient(t.getLevel(),pos);
         player.tickCount=20;
-        Radiation.exposure(new LivingEvent.LivingTickEvent(player));
+        MinecraftForge.EVENT_BUS.post(new LivingEvent.LivingTickEvent(player));
         double first=player.getPersistentData().getDouble("BneDose");
         t.assertTrue(first>0 && Math.abs(first-field*20)<1e-8,"Incorrect initial exposure");
         player.setItemSlot(EquipmentSlot.HEAD,ItemStack.of(result.save(new CompoundTag())));
         player.tickCount=40;
-        Radiation.exposure(new LivingEvent.LivingTickEvent(player));
+        MinecraftForge.EVENT_BUS.post(new LivingEvent.LivingTickEvent(player));
         double second=player.getPersistentData().getDouble("BneDose");
         t.assertTrue(Math.abs(second-first*Math.pow(1-5e-7,20)-20*field*field/(field+1))<1e-8,"Shield or cumulative dose lost");
         var clone=t.makeMockPlayer();
-        Radiation.clone(new PlayerEvent.Clone(clone,player,false));
+        MinecraftForge.EVENT_BUS.post(new PlayerEvent.Clone(clone,player,false));
         t.assertTrue(clone.getPersistentData().getDouble("BneDose")==second,"Dimension transfer erased exposure");
         t.succeed();
     }
@@ -56,15 +56,26 @@ public final class RadiationGameTests {
         var player=t.makeMockSurvivalPlayer();
         var pos=t.absolutePos(new BlockPos(2,2,2));
         player.setPos(pos.getCenter());
+        var bystander=t.makeMockSurvivalPlayer();
+        bystander.setPos(pos.getCenter());
         var fuel=new ItemStack(Catalog.item("leu_233_ni"),3);
         player.getInventory().setItem(0,fuel);
         double initial=Radiation.ambient(t.getLevel(),pos);
-        for(int i=1;i<=39;i++) {
-            player.tickCount=i;
-            Radiation.exposure(new LivingEvent.LivingTickEvent(player));
+        double activity=3*Radiation.activity("leu_233_ni");
+        for(int i=1;i<=40;i++) {
+            player.tickCount=i;bystander.tickCount=i;
+            double before=Radiation.ambient(t.getLevel(),pos);
+            var first = i==20?player:bystander;
+            var second = i==20?bystander:player;
+            MinecraftForge.EVENT_BUS.post(new LivingEvent.LivingTickEvent(first));
+            MinecraftForge.EVENT_BUS.post(new LivingEvent.LivingTickEvent(second));
+            t.assertTrue(Radiation.ambient(t.getLevel(),pos)==before,"Carried source changed field during exposure sampling");
+            t.assertTrue(player.getPersistentData().getDouble("BneDose")==bystander.getPersistentData().getDouble("BneDose"),
+                "Carried exposure depends on living entity dispatch order");
+            Radiation.data(t.getLevel()).flushCarried();
+            double delta=Radiation.ambient(t.getLevel(),pos)-initial;
+            t.assertTrue(Math.abs(delta-(i/20)*activity)<1e-10,"Wrong stack emission through tick "+i+": "+delta);
         }
-        double delta=Radiation.ambient(t.getLevel(),pos)-initial;
-        t.assertTrue(delta>0 && Math.abs(delta-3*Radiation.activity("leu_233_ni"))<1e-10,"Wrong stack emission: "+delta);
         t.succeed();
     }
 }

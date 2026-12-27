@@ -15,6 +15,8 @@ final class FuelState {
         key=name;
         fuel=Catalog.DATA.fuels().get(name);
     }
+    // A nonempty unknown key is quarantined escrow, not a slot available for new fuel.
+    boolean canLoadFuel() { return key.isEmpty(); }
     boolean spent() { return fuel!=null && elapsed>=fuel.time(); }
     double threshold() { return fuel==null ? Double.POSITIVE_INFINITY : fuel.criticality()*(1-fuel.decayFactor()+poison); }
     double fluxEfficiency(double flux) {
@@ -47,8 +49,20 @@ final class FuelState {
         return tag;
     }
     void load(CompoundTag tag) {
-        charge(tag.getString("Charge"));running=tag.getBoolean("Started") && fuel!=null;elapsed=tag.getDouble("Elapsed");
-        decay=tag.getDouble("Decay");iodine=tag.getDouble("Iodine");poison=tag.getDouble("Poison");
-        factor=tag.getDouble("Factor");heat=tag.getDouble("BaseHeat");
+        charge(tag.getString("Charge"));running=tag.getBoolean("Started") && fuel!=null;
+        double progress=tag.getDouble("Elapsed");
+        if (fuel!=null && (!Double.isFinite(progress) || progress-fuel.time()>1)) {
+            // Do not grant another burn for unrecoverable progress or spend this debt on the next charge.
+            elapsed=fuel.time();
+            running=false;
+        } else if (canLoadFuel() && progress>1) {
+            elapsed=0; // A normally emptied charge carries only the fractional overshoot of its last tick.
+        } else {
+            elapsed=nonNegativeFinite(progress);
+        }
+        decay=nonNegativeFinite(tag.getDouble("Decay"));iodine=nonNegativeFinite(tag.getDouble("Iodine"));
+        poison=nonNegativeFinite(tag.getDouble("Poison"));factor=nonNegativeFinite(tag.getDouble("Factor"));
+        heat=nonNegativeFinite(tag.getDouble("BaseHeat"));
     }
+    private static double nonNegativeFinite(double value) { return Double.isFinite(value) && value>0 ? value : 0; }
 }

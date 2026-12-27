@@ -26,7 +26,7 @@ final class Exchanger {
         Path(boolean tube) { this.tube=tube; }
         Step recipe(Map<String,Step> recipes) { return recipes.get(Catalog.key(in.tank.getFluid().getFluid())); }
         int limit(Step step) {
-            if(step==null || !out.tank.isEmpty() && !step.out().equals(Catalog.key(out.tank.getFluid().getFluid()))) return 0;
+            if(step==null || Catalog.findFluid(step.out())==null || !out.tank.isEmpty() && !step.out().equals(Catalog.key(out.tank.getFluid().getFluid()))) return 0;
             return Math.min(in.tank.getFluidAmount()/step.take(),out.tank.getSpace()/step.give());
         }
         void convert(Step step,int n) {
@@ -84,8 +84,9 @@ final class Exchanger {
         return p!=null && (condenser?ThermalRecipes.CONDENSE:p.tube?ThermalRecipes.COOL:ThermalRecipes.HEAT).containsKey(key);
     }
     String status() { return (condenser?"Condenser":"Heat exchanger")+" | "+paths.size()+" flow paths | "+Math.round(transferred)+" H/t"; }
-    void tick() {
+    void tick(boolean stop) {
         transferred=0;
+        if(stop) return;
         if(condenser) {
             for(Path p:paths) {
                 Step s=p.recipe(ThermalRecipes.CONDENSE);
@@ -95,22 +96,22 @@ final class Exchanger {
             }
             return;
         }
+        var control=machine.control;
         for(var contact:contacts) {
             Path tube=contact.hot,shell=contact.cold;
-            Step hot=tube.recipe(ThermalRecipes.COOL),cold=shell.recipe(ThermalRecipes.HEAT);
-            if(hot==null || cold==null || hot.fromK()<cold.toK() || hot.toK()<cold.fromK()) continue;
+            Step offered=tube.recipe(ThermalRecipes.COOL),cold=shell.recipe(ThermalRecipes.HEAT);
+            var paidBy=control.exchangeSource;
+            Step hot=paidBy==null?offered:ThermalRecipes.COOL.get(paidBy.recipe());
+            if(hot==null || cold==null) continue;
+            var source=new ExchangerEscrow.Source(tube.in.getBlockPos().asLong(),hot.in());
             double delta=(hot.fromK()-cold.toK()+hot.toK()-cold.fromK())/2.0;
             double conductance=contact.area*Math.max(1,delta)*(shell.rise()>0?1.5:1);
-            // Store only paid heat in the controller. Fractional batches survive a blocked shell or restart.
-            double available=machine.control.heat;
-            int demand=shell.limit(cold);
-            if(demand==0) continue;
-            int n=(int)Math.min(tube.limit(hot),Math.ceil(Math.max(0,Math.min(conductance,demand*cold.heat())-available)/hot.heat()));
-            int m=(int)Math.min(demand,Math.min(available+n*hot.heat(),Math.max(cold.heat(),conductance))/cold.heat());
-            if(n+m==0) continue;
-            tube.convert(hot,n);shell.convert(cold,m);
-            machine.control.heat=available+n*hot.heat()-m*cold.heat();
-            machine.control.setChanged();transferred+=m*cold.heat();
+            var exchange=ExchangerEscrow.plan(control.heat,paidBy,source,hot,cold,
+                hot.equals(offered)?tube.limit(hot):0,shell.limit(cold),conductance);
+            if(exchange==null) continue;
+            tube.convert(hot,exchange.hotBatches());shell.convert(cold,exchange.coldBatches());
+            control.heat=exchange.remaining();control.exchangeSource=exchange.source();
+            control.setChanged();transferred+=exchange.coldBatches()*cold.heat();
         }
     }
 }

@@ -228,9 +228,12 @@ public final class TurbineGameTests {
             test.assertTrue(control(test).isMachineAssembled(), "Rotor did not assemble after repair");
             IFluidHandler cached = port(test, INPUT, Direction.WEST);
             cached.fill(new FluidStack(NuclearContent.HIGH_PRESSURE_STEAM.get(), CHARGE), EXECUTE);
+            FluidStack[] beforeBreak = new FluidStack[2];
             test.setBlock(POWER, Blocks.REDSTONE_BLOCK);
             test.runAtTickTime(2 * ASSEMBLY + 28, () -> {
                 test.assertTrue(((KineticBlockEntity) test.getBlockEntity(SHAFT_OUT)).getSpeed() > 0, "No shaft drive before break");
+                beforeBreak[0] = cached.getFluidInTank(0).copy();
+                beforeBreak[1] = port(test, OUTPUT, Direction.EAST).getFluidInTank(0).copy();
                 test.setBlock(BLADE, Blocks.AIR);
             });
             test.runAtTickTime(2 * ASSEMBLY + 32, () -> {
@@ -245,9 +248,16 @@ public final class TurbineGameTests {
             });
             test.runAtTickTime(4 * ASSEMBLY + 28, () -> {
                 test.assertTrue(control(test).isMachineAssembled(), "Repaired turbine not assembled");
-                int steam = port(test, INPUT, Direction.WEST).getFluidInTank(0).getAmount();
-                int exhaust = port(test, OUTPUT, Direction.EAST).getFluidInTank(0).getAmount();
-                test.assertTrue(steam > 0 && exhaust > 0 && 4 * steam + exhaust == 4 * CHARGE, "Reassembly lost or duplicated fluid");
+                var fresh = port(test, INPUT, Direction.WEST);
+                var steam = fresh.getFluidInTank(0);
+                var exhaust = port(test, OUTPUT, Direction.EAST).getFluidInTank(0);
+                test.assertTrue(steam.getAmount() > 0 && exhaust.getAmount() > 0 && 4 * steam.getAmount() + exhaust.getAmount() == 4 * CHARGE,
+                    "Reassembly lost or duplicated fluid");
+                test.assertTrue(steam.isFluidStackIdentical(beforeBreak[0]) && exhaust.isFluidStackIdentical(beforeBreak[1]),
+                    "Breaking the rotor changed tank fluid identities or amounts");
+                var probe = new FluidStack(NuclearContent.HIGH_PRESSURE_STEAM.get(), 10);
+                test.assertTrue(cached.fill(probe, SIMULATE) == 0 && fresh.fill(probe, SIMULATE) == 10,
+                    "A stale handler revived, or a freshly acquired handler could not use the repaired inlet");
             });
             test.runAtTickTime(4 * ASSEMBLY + 53, () -> {
                 test.assertTrue(((KineticBlockEntity) test.getBlockEntity(SHAFT_OUT)).getSpeed() == 0, "New rotor inherited speed from broken shaft");

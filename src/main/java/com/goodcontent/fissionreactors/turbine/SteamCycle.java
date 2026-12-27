@@ -39,8 +39,9 @@ final class SteamCycle {
         Rotor rotor = expansion == 4 ? steamRotor : gasRotor;
         int flow = enabled && recipe != null ? rotor.acceptedFlow(input.getFluidAmount(), input.getCapacity(), output.getSpace(), expansion) : 0;
         if (flow > 0) {
-            FluidStack exhaust = new FluidStack(Catalog.fluid(recipe.out()), flow * expansion);
-            if (output.isEmpty() || output.getFluid().isFluidEqual(exhaust)) {
+            var product = Catalog.findFluid(recipe.out());
+            FluidStack exhaust = product == null ? FluidStack.EMPTY : new FluidStack(product, flow * expansion);
+            if (!exhaust.isEmpty() && (output.isEmpty() || output.getFluid().isFluidEqual(exhaust))) {
                 input.drain(flow, EXECUTE);
                 output.fill(exhaust, EXECUTE);
             } else {
@@ -79,7 +80,12 @@ final class SteamCycle {
     void load(CompoundTag tag) {
         input.readFromNBT(tag.getCompound("Inlet"));
         output.readFromNBT(tag.getCompound("Outlet"));
-        rpm = tag.getDouble("RotorRPM");
-        tension = tag.getDouble("BearingTension");
+        rpm = savedMechanicalValue(tag, "RotorRPM");
+        tension = savedMechanicalValue(tag, "BearingTension");
+    }
+
+    static double savedMechanicalValue(CompoundTag tag, String key) {
+        double value = tag.getDouble(key);
+        return Double.isFinite(value) && value > 0 ? value : 0;
     }
 }

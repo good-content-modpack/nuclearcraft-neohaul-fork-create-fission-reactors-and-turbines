@@ -1,8 +1,10 @@
 package com.goodcontent.fissionreactors;
 
+import com.mojang.logging.LogUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
@@ -22,6 +24,7 @@ import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import java.util.*;
+import java.util.function.LongPredicate;
 
 /** Sparse per-dimension contamination. Diffusion never loads or generates a chunk. */
 @Mod.EventBusSubscriber(modid=BetterNuclearEngineering.ID)
@@ -29,12 +32,24 @@ public final class Radiation extends SavedData {
     private static final String DOSE="BneDose", SHIELD="BneShielding";
     private static final double FLOOR=1e-14;
     private final Map<Long,Double> fields=new HashMap<>();
-    private static Radiation data(ServerLevel world) {
+    private final Map<Long,Double> carriedThisTick=new HashMap<>();
+    static Radiation data(ServerLevel world) {
         return world.getDataStorage().computeIfAbsent(Radiation::load,Radiation::new,"fission_reactors_radiation");
     }
-    private static Radiation load(CompoundTag tag) {
+    static Radiation load(CompoundTag tag) {
         var result=new Radiation();
-        for(String key:tag.getAllKeys()) result.fields.put(Long.parseLong(key),tag.getDouble(key));
+        int skipped=0;
+        for(String key:tag.getAllKeys()) {
+            long position;
+            try { position=Long.parseLong(key); }
+            catch (NumberFormatException malformed) { skipped++;continue; }
+            double value=tag.getDouble(key);
+            if (!Long.toString(position).equals(key) || !tag.contains(key,Tag.TAG_DOUBLE) || !Double.isFinite(value) || value<0) {
+                skipped++;continue;
+            }
+            result.fields.put(position,value);
+        }
+        if (skipped>0) LogUtils.getLogger().warn("Ignored {} invalid fission radiation save entries",skipped);
         return result;
     }
     @Override public CompoundTag save(CompoundTag tag) {
@@ -42,28 +57,45 @@ public final class Radiation extends SavedData {
     }
     public static void release(Level world,BlockPos pos,double n) {
         if(world instanceof ServerLevel server && n>0 && Double.isFinite(n)) {
-            Radiation field=data(server);field.fields.merge(ChunkPos.asLong(pos),n,Double::sum);field.setDirty();
+            Radiation field=data(server);field.fields.merge(ChunkPos.asLong(pos),n,Radiation::sum);field.setDirty();
         }
     }
+    private static double sum(double left,double right) { return Math.min(Double.MAX_VALUE,left+right); }
     public static double ambient(ServerLevel world,BlockPos pos) { return data(world).fields.getOrDefault(ChunkPos.asLong(pos),0d); }
+    void stageCarried(long chunk,double amount) {
+        if(amount>0 && Double.isFinite(amount)) carriedThisTick.merge(chunk,amount,Radiation::sum);
+    }
+    void flushCarried() {
+        if(carriedThisTick.isEmpty()) return;
+        carriedThisTick.forEach((pos,amount)->fields.merge(pos,amount,Radiation::sum));
+        carriedThisTick.clear();setDirty();
+    }
     @SubscribeEvent public static void diffuse(TickEvent.LevelTickEvent event) {
-        if(event.phase!=TickEvent.Phase.END || !(event.level instanceof ServerLevel world) || world.getGameTime()%20!=0) return;
+        if(event.phase!=TickEvent.Phase.END || !(event.level instanceof ServerLevel world)) return;
         var field=data(world);
-        if(field.fields.isEmpty()) return;
+        // All living entities sample the same field before any carried emissions for this tick are added.
+        field.flushCarried();
+        if(world.getGameTime()%20==0) field.spread(key->world.hasChunk(ChunkPos.getX(key),ChunkPos.getZ(key)));
+    }
+    void spread(LongPredicate loaded) {
+        if(fields.isEmpty()) return;
+        var updated=new ArrayList<Long>();
         var next=new HashMap<Long,Double>();
-        field.fields.forEach((key,n)->{
+        fields.forEach((key,n)->{
+            if(!loaded.test(key)) return;
+            updated.add(key);
             var c=new ChunkPos(key);
-            if(!world.hasChunk(c.x,c.z)) { next.put(key,n);return; }
             double left=n*Math.pow(.999,20);
             for(var dir:net.minecraft.core.Direction.Plane.HORIZONTAL) {
-                int x=c.x+dir.getStepX(),z=c.z+dir.getStepZ();
-                if(!world.hasChunk(x,z)) continue;
-                long neighbor=ChunkPos.asLong(x,z);double gap=n-field.fields.getOrDefault(neighbor,0d);
-                if(gap>n*.5 && gap*.025>FLOOR) { next.merge(neighbor,gap*.025,Double::sum);left-=gap*.025; }
+                long neighbor=ChunkPos.asLong(c.x+dir.getStepX(),c.z+dir.getStepZ());
+                if(!loaded.test(neighbor)) continue;
+                double gap=n-fields.getOrDefault(neighbor,0d);
+                if(gap>n*.5 && gap*.025>FLOOR) { next.merge(neighbor,gap*.025,Radiation::sum);left-=gap*.025; }
             }
-            if(left>FLOOR) next.merge(key,left,Double::sum);
+            if(left>FLOOR) next.merge(key,left,Radiation::sum);
         });
-        field.fields.clear();field.fields.putAll(next);field.setDirty();
+        if(updated.isEmpty()) return;
+        updated.forEach(fields::remove);fields.putAll(next);setDirty();
     }
     public static double activity(String name) {
         if(name.isEmpty()) return 0;
@@ -104,7 +136,7 @@ public final class Radiation extends SavedData {
         if(living instanceof Player player) {
             if(player.isCreative()) return;
             for(int i=0;i<player.getInventory().getContainerSize();i++) carried+=activity(player.getInventory().getItem(i));
-            if(carried>0) release(world,living.blockPosition(),carried);
+            if(carried>0) data(world).stageCarried(ChunkPos.asLong(living.blockPosition()),carried);
         }
         var tag=living.getPersistentData();double prior=tag.getDouble(DOSE);
         double field=ambient(world,living.blockPosition());

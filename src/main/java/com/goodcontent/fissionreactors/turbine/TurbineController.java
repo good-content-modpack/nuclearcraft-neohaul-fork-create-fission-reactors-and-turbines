@@ -14,10 +14,12 @@ import java.util.List;
 
 /** ZeroCore owns attachment and shell validation. The rotor is scanned only on structural changes. */
 public final class TurbineController extends AbstractCuboidMultiblockController<TurbineController> {
+    private static final int CLEARANCE_CHECKS_PER_TICK = 256;
     private final List<TurbinePartEntity> bearings = new ArrayList<>();
     private final List<GeneratingBearingEntity> couplings = new ArrayList<>();
     private TurbinePartEntity control;
     private Rotor rotor, lowExpansionRotor;
+    private RotorClearance<BlockPos> clearance;
 
     public TurbineController(Level level) { super(level); }
 
@@ -69,6 +71,7 @@ public final class TurbineController extends AbstractCuboidMultiblockController<
         BlockPos origin = min.relative(u).relative(v);
         if (flow.getAxisDirection() == Direction.AxisDirection.NEGATIVE) origin = origin.relative(flow.getOpposite(), length + 1);
         List<Rotor.Stage> stages = new ArrayList<>();
+        List<BlockPos> air = new ArrayList<>();
         for (int depth = 0; depth <= length + 1; depth++) {
             BlockPos plane = origin.relative(flow, depth);
             boolean end = depth == 0 || depth == length + 1;
@@ -79,8 +82,10 @@ public final class TurbineController extends AbstractCuboidMultiblockController<
                     boolean centerY = y >= radius && y < radius + width;
                     if (end && !(centerX && centerY)) continue;
                     BlockPos pos = plane.relative(u, x).relative(v, y);
+                    if (!getWorld().hasChunkAt(pos)) return invalid(validator, "incomplete");
                     if (!centerX && !centerY) {
                         if (!getWorld().isEmptyBlock(pos)) return invalid(validator, "clearance");
+                        air.add(pos);
                         continue;
                     }
                     if (!(getWorld().getBlockEntity(pos) instanceof TurbinePartEntity tile) || !containsPart(tile)) {
@@ -99,6 +104,7 @@ public final class TurbineController extends AbstractCuboidMultiblockController<
         if (stages.stream().allMatch(s -> s == Rotor.Stage.STATOR)) return invalid(validator, "blades");
         rotor = new Rotor(width, radius, stages, 4);
         lowExpansionRotor = new Rotor(width, radius, stages, 2);
+        clearance = new RotorClearance<>(air);
         control.cycle.resize((diameter + 2) * (diameter + 2) * (length + 2));
         return true;
     }
@@ -115,8 +121,13 @@ public final class TurbineController extends AbstractCuboidMultiblockController<
 
     @Override
     protected boolean updateServer() {
-        if (rotor == null || control == null || control.isRemoved()) return false;
+        if (rotor == null || clearance == null || control == null || control.isRemoved()) return false;
         Level level = getWorld();
+        if (!clearance.check(CLEARANCE_CHECKS_PER_TICK, pos -> level.hasChunkAt(pos) && level.isEmptyBlock(pos))) {
+            // Jammed or unavailable clearance cannot consume fluid or publish shaft rotation. Keep the tanks intact.
+            if (control.cycle.rpm() != 0) control.cycle.disassemble();
+            return false;
+        }
         if (control.cycle.tick(rotor, lowExpansionRotor, level.hasNeighborSignal(control.getBlockPos()))) {
             // Destroy the stressed end bearings. ZeroCore schedules normal disassembly on removal.
             for (var bearing : List.copyOf(bearings)) level.destroyBlock(bearing.getBlockPos(), false);
@@ -140,6 +151,7 @@ public final class TurbineController extends AbstractCuboidMultiblockController<
     private void clearGeometry() {
         control = null;
         rotor = lowExpansionRotor = null;
+        clearance = null;
         bearings.clear();
         couplings.clear();
     }

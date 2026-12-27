@@ -35,6 +35,7 @@ public final class PlantController extends AbstractCuboidMultiblockController<Pl
     }
     private boolean fail(String error) { problem=error; clear(); return false; }
     @Override protected boolean isMachineWhole(IMultiblockValidator validator) {
+        problem=null;
         clear();
         if(!super.isMachineWhole(validator)) return false;
         for(var raw:getConnectedParts()) {
@@ -68,7 +69,7 @@ public final class PlantController extends AbstractCuboidMultiblockController<Pl
     @Override protected boolean updateServer() {
         if(!ready()) return false;
         boolean stop=control.powered() || powered("scram");
-        if(reactor!=null) reactor.tick(stop); else if(!stop) exchanger.tick();
+        if(reactor!=null) reactor.tick(stop); else exchanger.tick(stop);
         // Only dirty I/O and the shared buffer are visible externally. Never synchronize a full core per tick.
         if(ready() && getWorld().getGameTime()%20==0) {
             for(var port:ports) port.sendChanges();

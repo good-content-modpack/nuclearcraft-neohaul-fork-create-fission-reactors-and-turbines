@@ -109,6 +109,10 @@ public final class PlantGameTests {
 
     @GameTest(template="plant",timeoutTicks=120)
     public static void hopperAndCompetingPortUsers(GameTestHelper t) {
+        t.assertTrue(Catalog.findItem("missing_registry_fixture")==null && Catalog.findFluid("missing_registry_fixture")==null,
+            "Missing product references must not resolve to AIR or EMPTY");
+        t.assertTrue(Catalog.findFluid("water")==net.minecraft.world.level.material.Fluids.WATER,
+            "Vanilla water remains a valid catalogue endpoint");
         Grid g=new Grid(t,"sfr");
         var input=g.at.get('I');
         var feed=input.north();

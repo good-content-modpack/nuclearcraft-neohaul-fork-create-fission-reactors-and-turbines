@@ -32,6 +32,7 @@ public final class PlantEntity extends AbstractCuboidMultiblockPart<PlantControl
     final FuelState rod;
     boolean output;
     double heat;
+    ExchangerEscrow.Source exchangeSource;
     long irradiation;
     String target="";
     private boolean changed;
@@ -99,7 +100,8 @@ public final class PlantEntity extends AbstractCuboidMultiblockPart<PlantControl
         if(items!=null) tag.put("Items",items.serializeNBT());
         if(rod!=null) tag.put("Fuel",rod.save());
         if(switchable()) tag.putBoolean("Output",output);
-        if(heat>0) tag.putDouble("Heat",heat);
+        if(heat>0) tag.putDouble("Heat",heat); else tag.remove("Heat");
+        if(heat>0 && exchangeSource!=null) tag.put("ExchangeSource",exchangeSource.save()); else tag.remove("ExchangeSource");
         if(!target.isEmpty()) { tag.putString("Target",target);tag.putLong("Irradiation",irradiation); }
         return tag;
     }
@@ -110,6 +112,8 @@ public final class PlantEntity extends AbstractCuboidMultiblockPart<PlantControl
         if(rod!=null && tag.contains("Fuel")) rod.load(tag.getCompound("Fuel"));
         if(switchable()) output=tag.getBoolean("Output");
         heat=tag.getDouble("Heat");
+        exchangeSource=part.exchanger() && role.equals("control") && heat>0
+            ? ExchangerEscrow.Source.load(tag.getCompound("ExchangeSource")) : null;
         target=tag.getString("Target");irradiation=tag.getLong("Irradiation");
     }
     @Override public <T> LazyOptional<T> getCapability(Capability<T> cap, Direction side) {

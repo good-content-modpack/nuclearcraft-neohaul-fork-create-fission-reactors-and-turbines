@@ -1,19 +1,23 @@
 """Refresh the checked-in simulation and fuel inputs from a pinned MIT Neohaul checkout."""
+if not __debug__:
+    raise RuntimeError('Neohaul import requires Python validation assertions; disable optimization')
+
 from pathlib import Path
-import json, re, subprocess, sys
+import json, re, sys
+from pinned_neohaul import PinnedTree
 
 root = Path(__file__).resolve().parents[1]
 checkout = Path(sys.argv[1])
 revision = 'a2b4bb75bd1ce0d5c60ad5a92508bc0d1e758009'
-assert subprocess.check_output(['git', '-C', checkout, 'rev-parse', 'HEAD'], text=True).strip() == revision
-src = checkout / 'src/main/java/com/nred/nuclearcraft'
-data = checkout / 'src/generated/resources/data/nuclearcraftneohaul'
-config = (src/'config/NCConfig.java').read_text()
-placement = (src/'multiblock/fisson/FissionPlacement.java').read_text()
+tree = PinnedTree(checkout, revision)
+src = 'src/main/java/com/nred/nuclearcraft'
+data = 'src/generated/resources/data/nuclearcraftneohaul'
+config = tree.read(f'{src}/config/NCConfig.java')
+placement = tree.read(f'{src}/multiblock/fisson/FissionPlacement.java')
 
 def recipes(name):
-    for p in sorted((data/'recipe'/name).glob('*.json')):
-        yield p.stem, json.loads(p.read_text())
+    for path in tree.json_files(f'{data}/recipe/{name}'):
+        yield Path(path).stem, json.loads(tree.read(path))
 
 def name(value):
     return next(iter(value.values())).split(':')[-1]
@@ -59,13 +63,13 @@ for kind,suffix in [('sink','heat_sink'),('heater','coolant_heater'),('cooler','
         coolant = '' if kind=='sink' else material if kind=='cooler' else 'nak' if material=='standard' else material+'_nak'
         catalog['cooling'][material+'_fission_'+suffix]=dict(kind=kind,material=material,rate=rate,rule=rule,coolant=coolant)
 for kind in ('moderator','reflector'):
-    catalog[kind]={k.split(':')[1]:v for k,v in json.loads((data/f'data_maps/block/fission_{kind}_data.json').read_text())['values'].items()}
+    catalog[kind]={k.split(':')[1]:v for k,v in json.loads(tree.read(f'{data}/data_maps/block/fission_{kind}_data.json'))['values'].items()}
 # Extract constants, never execute source text.
 activity = catalog['activity']
 def number(s):
     s=s.strip().removesuffix('D')
     return activity[s.lower()] if s.lower() in activity else float(s)
-for key,expr in re.findall(r'public static final double (\w+) = (.*?);',(src/'radiation/RadSources.java').read_text()):
+for key,expr in re.findall(r'public static final double (\w+) = (.*?);',tree.read(f'{src}/radiation/RadSources.java')):
     if re.fullmatch(r'[\d.D]+(?: / [\d.D]+)?',expr):
         a,_,b=expr.partition(' / '); activity[key.lower()]=number(a)/number(b or '1')
     elif expr.startswith(('getFuelRadiation(', 'getDepletedFuelRadiation(')):
