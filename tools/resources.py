@@ -3,17 +3,20 @@ if not __debug__:
     raise RuntimeError('Nuclear resource generation requires Python validation assertions; disable optimization')
 
 from pathlib import Path
-import json, re, shutil, struct, zlib
+import json, re, struct, tempfile, zlib
+from nuclear_data_io import publish_generated
 
 root=Path(__file__).resolve().parents[1]
-out=root/'build/generated/nuclear'
-if out.exists(): shutil.rmtree(out)
+catalog=json.loads((root/'tools/neohaul.json').read_text())
+destination=root/'build/generated/nuclear'
+destination.parent.mkdir(parents=True, exist_ok=True)
+staging=tempfile.TemporaryDirectory(prefix='.nuclear-', dir=destination.parent)
+out=Path(staging.name)/'nuclear'
 ns='fission_reactors'
 mc='minecraft:'
 cr='create:'
 assets=out/'assets'/ns
 data=out/'data'/ns
-catalog=json.loads((root/'tools/neohaul.json').read_text())
 items=set()
 fluids=set()
 blocks={}
@@ -333,4 +336,6 @@ lang.update(json.loads((root/'tools/turbine-lang.json').read_text()))
 from ponder import generate
 generate(root, out, assets, catalog, lang, title)
 write(assets/'lang/en_us.json',lang)
+publish_generated(out, destination)
+staging.cleanup()
 print(f'Generated {len(blocks)} plant components, {len(items)} items, {len(fluids)} fluids, {len(recipes)} recipes')

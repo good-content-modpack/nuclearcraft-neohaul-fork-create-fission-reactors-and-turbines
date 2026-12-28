@@ -51,7 +51,7 @@ Prime by powering the west source. The lever is **not a shutdown switch**: a cri
 
 ### Exchanger and condenser
 
-A tested 5×4×4 layout uses three connected copper tubes along X at local y=1,z=1 and inlet/outlet on the two end faces at x=0,4. Put the controller at x=2,y=2,z=0. For a heat exchanger, put another inlet/outlet pair directly above the tube ports at y=2 for the surrounding cold fluid. Leave interior space for shell flow. Baffles partition paths; each connected path needs its own inlet and outlet. For a condenser, omit the shell pair and leave open space around the tubes. A powered controller pauses transfer. Every 16 mB of turbine exhaust condenses to 1 mB of condensate. Warm condensate to preheated water in a separate exchanger before reuse.
+A tested 5×4×4 layout uses three connected copper tubes along X at local y=1,z=1 and inlet/outlet on the two end faces at x=0,4. Put the controller at x=2,y=2,z=0. For a heat exchanger, put another inlet/outlet pair directly above the tube ports at y=2 for the surrounding cold fluid. Leave interior space for shell flow. Baffles partition paths; each connected path needs its own inlet and outlet. For a condenser, omit the shell pair and leave open space around the tubes. A powered controller pauses transfer. Every 16 mB of turbine exhaust condenses to 1 mB of condensate. Warm condensate to preheated water in a separate exchanger before reuse. To recover fluid remaining in an assembled exchanger or condenser inlet, use a compatible fluid container on its outside face. Small remainders require a container that accepts partial fills; pipes still treat the port as an inlet.
 
 ### Fuel manufacturing
 

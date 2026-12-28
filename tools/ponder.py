@@ -68,6 +68,15 @@ class Stage:
         return self
 
 
+def baffle_passages(stage, tube):
+    for hot, cold in ((1, 2), (5, 4)):
+        for x in range(1, 6):
+            stage.put('tube', (x, 1, hot), tube)
+        for x, role in ((0, 'inlet'), (6, 'outlet')):
+            stage.put('tube', (x, 1, hot), 'heat_exchanger_' + role)
+            stage.put('shell', (x, 1, cold), 'heat_exchanger_' + role)
+
+
 def generate(root, out, assets, catalog, lang, title):
     ref = json.loads((root/'src/gameTest/resources/reference/reactor-grids.json').read_text())
     folder = assets/'ponder'
@@ -321,10 +330,7 @@ def generate(root, out, assets, catalog, lang, title):
     s.step('', 'Feed a cast thorium ingot. Leave the reactor running until TBP dust comes out.', 'target')
     lesson('irradiate','Adding an irradiation branch',s,['fission_irradiator','fission_irradiator_port','thorium_ingot','tbp_dust'],'core fuel')
     s = Stage(7)
-    for z in (1,5):
-        for x in range(1,6): s.put('tube',(x,1,z),tubes[0])
-        for x,role in [(0,'inlet'),(6,'outlet')]:
-            s.put('shell',(x,1,2 if z==1 else 4),'heat_exchanger_'+role)
+    baffle_passages(s, tubes[0])
     for x in range(1,6): s.put('divider',(x,1,3),'heat_exchanger_shell_baffle')
     s.put('pause',(3,1,0),'heat_exchanger_redstone_port')
     s.step('tube','Inside a one-layer exchanger, connect each tube run to its own inlet and outlet.')

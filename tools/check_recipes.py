@@ -4,6 +4,7 @@ if not __debug__:
 
 import collections, json
 from pathlib import Path
+from nuclear_data_io import recovery_quantities
 
 root=Path(__file__).resolve().parents[1]
 ns='fission_reactors:'
@@ -13,9 +14,6 @@ raw=json.loads((root/'tools/neohaul.json').read_text())
 catalog=json.loads((folder/'nuclear_catalog.json').read_text())
 files={p.relative_to(recipes).with_suffix('').as_posix():json.loads(p.read_text()) for p in recipes.rglob('*.json')}
 assert set(catalog['fuels'])==set(raw['recovery']) and len(catalog['fuels'])==135
-
-def quantities(results):
-    return collections.Counter((o['item'].removeprefix(ns),o.get('count',1),round(o.get('chance',1)*100)) for o in results)
 
 # Nuclear quantities are counted per item roll, not per output slot. Repeated outcomes matter.
 for key,f in catalog['fuels'].items():
@@ -35,8 +33,8 @@ for key,f in catalog['fuels'].items():
             assert files['compacting/'+output+'_portion']['ingredients']==[{'item':ns+output+'_portion'}]*9
     else:
         assert press['ingredients']==[{'item':ns+f['spent']}]*9
-    expected=collections.Counter((n+('_portion' if salt else ''),qty,chance) for n,qty,chance in raw['recovery'][key])
-    assert quantities(wheel['results']+press['results'][1:])==expected,key
+    expected=collections.Counter((n+('_portion' if salt else ''),qty,chance/100) for n,qty,chance in raw['recovery'][key])
+    assert recovery_quantities(wheel['results']+press['results'][1:], ns)==expected,key
 
 # Reachability from pack stock. Deliberately do not assume legacy conversions, spent fuel or
 # nuclear-specific ingredients exist. External item/tag availability still needs pack validation.

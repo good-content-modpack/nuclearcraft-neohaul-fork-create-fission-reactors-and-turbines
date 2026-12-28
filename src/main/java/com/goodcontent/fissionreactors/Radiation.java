@@ -101,7 +101,11 @@ public final class Radiation extends SavedData {
         if(name.isEmpty()) return 0;
         double fraction=name.endsWith("_portion") || name.endsWith("_nugget")?1d/9:name.equals("uranium_block") || name.equals("thorium_block")?9:1;
         String key=name;
-        if(key.endsWith("_recovery_batch")) { key="depleted_"+key.substring(0,key.length()-15);fraction=9; }
+        if(key.endsWith("_recovery_batch")) {
+            // Pressed salt batches use 144 mB (one residue); solid batches represent nine.
+            fraction=key.endsWith("_fluoride_flibe_recovery_batch")?1:9;
+            key="depleted_"+key.substring(0,key.length()-"_recovery_batch".length());
+        }
         while(!key.isEmpty()) {
             var value=Catalog.DATA.activity().get(key);
             if(value!=null) return fraction*value;

@@ -8,6 +8,23 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class RadiationTest {
+    @Test void eachRecoveryFormHasItsSourceActivity() {
+        double saltResidue=Radiation.activity("depleted_leu_235_residue");
+        double solidRod=Radiation.activity("depleted_leu_235_ox");
+        assertTrue(saltResidue>0 && solidRod>0);
+        assertEquals(saltResidue,Radiation.activity("leu_235_fluoride_flibe_recovery_batch"));
+        assertEquals(9*solidRod,Radiation.activity("leu_235_ox_recovery_batch"));
+    }
+
+    @Test void radioactiveStockBlocksHaveSameActivityAsTheirNineIngots() {
+        for (String metal : new String[]{"uranium", "thorium"}) {
+            double ingot = Radiation.activity(metal + "_ingot");
+            assertTrue(ingot > 0);
+            assertEquals(ingot * 9, Radiation.activity(metal + "_block"));
+        }
+        assertEquals(0, Radiation.activity("cobblestone"));
+    }
+
     @Test void unloadedFieldsStayUntouchedAndCarriedDeltasFlushOnce() {
         var saved=new CompoundTag();saved.putDouble("3",1);
         var radiation=Radiation.load(saved);

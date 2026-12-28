@@ -91,14 +91,21 @@ public final class NuclearEmi implements EmiPlugin {
         if(station==null) return;
         var cat=category(registry,type,"create:"+station);
         String note=switch(type) {
-            case "compacting"->"Basin + Mechanical Press";case "mixing"->"Heated Basin + Mixer";
+            case "compacting", "mixing" -> {
+                String heat = r instanceof ProcessingRecipe<?> process ? switch (process.getRequiredHeat()) {
+                    case NONE -> "Basin";
+                    case HEATED -> "Heated Basin";
+                    case SUPERHEATED -> "Superheated Basin";
+                } : "Basin";
+                yield heat + (type.equals("mixing") ? " + Mixer" : " + Mechanical Press");
+            }
             case "crushing"->"Per batch, independent rolls";
             case "filling"->"Spout";default->"Mechanical Crafters";
         };
         String path=r.getId().getPath();
         if(path.startsWith("mixing/decay/")) {
             var d=Catalog.DATA.decay().get(path.substring(13));
-            if(d!=null) note=String.format(Locale.ROOT,"Heated | %.3g Rad",d.radiation());
+            if(d!=null) note+=String.format(Locale.ROOT," | %.3g Rad",d.radiation());
         }
         var display=new Display(cat,"factory/"+path,note);
         if(r instanceof MechanicalCraftingRecipe shaped) {
@@ -123,11 +130,14 @@ public final class NuclearEmi implements EmiPlugin {
         void in(EmiIngredient i) { inputs.add(i); }
         void out(EmiStack i) { outputs.add(i); }
         private int rows() { return Math.max((inputs.size()+columns-1)/columns,(outputs.size()+2)/3); }
+        private int arrowX() { return columns * 18 + 4; }
+        private int outputX() { return arrowX() + 28; }
+        @Override public int getDisplayWidth() { return outputX() + 56; }
         @Override public int getDisplayHeight() { return rows()*18+text.length*11+4; }
         @Override public void addWidgets(WidgetHolder w) {
             for(int i=0;i<inputs.size();i++) w.addSlot(inputs.get(i),i%columns*18,i/columns*18);
-            w.addFillingArrow(76,1,1500);
-            for(int i=0;i<outputs.size();i++) w.addSlot(outputs.get(i),104+i%3*18,i/3*18).recipeContext(this);
+            w.addFillingArrow(arrowX(),1,1500);
+            for(int i=0;i<outputs.size();i++) w.addSlot(outputs.get(i),outputX()+i%3*18,i/3*18).recipeContext(this);
             for(int i=0;i<text.length;i++) w.addText(Component.literal(text[i]),1,rows()*18+3+i*11,0x404040,false);
         }
     }

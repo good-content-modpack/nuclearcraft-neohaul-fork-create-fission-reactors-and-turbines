@@ -16,6 +16,7 @@ final class CoreGeometry {
         final List<Line> lines=new ArrayList<>();
         int surface,multiplier,flux,primes;
         double quality;
+        BunchHeating heating;
         boolean emitting, fueled, selfPrimed;
         long requiredFlux;
         boolean critical() { return fueled && flux>=requiredFlux; }
@@ -25,8 +26,7 @@ final class CoreGeometry {
     private final Map<PlantEntity,Bunch> owner=new HashMap<>();
     private final List<Source> sources=new ArrayList<>();
     private final Set<PlantEntity> activeParts=new HashSet<>();
-    private final Map<PlantEntity,Double> efficiency=new HashMap<>();
-    final Map<PlantEntity,Integer> multipliers=new HashMap<>(),irradiation=new HashMap<>(),shieldFlux=new HashMap<>();
+    final Map<PlantEntity,Integer> irradiation=new HashMap<>(),shieldFlux=new HashMap<>();
     final Set<PlantEntity> cooling=new LinkedHashSet<>();
     private boolean stopped,shielded,dirty=true;
     private final Set<PlantEntity> powered=new HashSet<>();
@@ -81,9 +81,10 @@ final class CoreGeometry {
             owner.get(start).lines.add(new Line(start,p,flux,quality/path.size(),path));return;
         }
     }
+    double heatMultiplier(PlantEntity p) { return owner.get(p).heating.multiplier(); }
     double effectiveness(PlantEntity p) {
         var b=owner.get(p);
-        return efficiency.getOrDefault(p,0d)*p.rod.fluxEfficiency((double)b.flux/b.surface);
+        return b.heating.moderatorEfficiency()*p.rod.fluxEfficiency((double)b.flux/b.surface);
     }
     double sparsity(int connectedParts) {
         var span=machine.getBoundingBox().getMax().subtract(machine.getBoundingBox().getMin());
@@ -113,7 +114,7 @@ final class CoreGeometry {
         stopped=trip;shielded=shields;
         for(var s:sources) dirty|=(manager || s.tile.powered())?powered.add(s.tile):powered.remove(s.tile);
         if(!dirty) return false;
-        dirty=false;activeParts.clear();efficiency.clear();multipliers.clear();irradiation.clear();shieldFlux.clear();
+        dirty=false;activeParts.clear();irradiation.clear();shieldFlux.clear();
         for(var b:bunches) { b.primes=0;b.quality=0;resetFlux(b);b.emitting=false; }
         for(var s:sources) if(powered.contains(s.tile)) { s.target.primes++;s.target.quality=Math.max(s.target.quality,s.efficiency); }
         var queue=new ArrayDeque<Bunch>();
@@ -140,15 +141,17 @@ final class CoreGeometry {
                 if(p.rod.running!=b.emitting) { p.rod.running=b.emitting;p.setChanged(); }
                 if(b.emitting || p.rod.decay>0) activeParts.add(p);
             }
-            if(!b.emitting) continue;
+            if(!b.emitting) { b.heating=null;continue; }
+            int lines=0;
+            double quality=0;
             for(var l:b.lines) if(open(l) && (l.target.rod==null || owner.get(l.target).emitting)) {
                 activeParts.addAll(l.path);activeParts.add(l.target);
                 for(var p:l.path) if(p.role.equals("shield")) shieldFlux.merge(p,l.flux,Integer::sum);
                 if(l.target.role.equals("irradiator")) irradiation.merge(l.target,l.flux,Integer::sum);
-                multipliers.merge(l.origin,b.multiplier,Integer::sum);
-                efficiency.merge(l.origin,l.efficiency*(b.quality==0?1:b.quality),Double::sum);
+                lines++;
+                quality+=l.efficiency*(b.quality==0?1:b.quality);
             }
-            for(var p:b.rods) if(multipliers.containsKey(p)) efficiency.put(p,efficiency.get(p)*b.multiplier/multipliers.get(p));
+            b.heating=BunchHeating.forBurningRods(b.rods.size(),b.multiplier,lines,quality);
         }
         validateCooling();return true;
     }

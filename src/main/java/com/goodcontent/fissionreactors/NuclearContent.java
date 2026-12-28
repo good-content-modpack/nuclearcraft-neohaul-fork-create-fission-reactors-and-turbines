@@ -12,6 +12,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.material.Fluid;
@@ -58,17 +60,19 @@ public final class NuclearContent {
     public static final RegistryObject<ForgeFlowingFluid.Source> EXHAUST_STEAM = processFluid("exhaust_steam", 500, 0xFFABB1BD);
 
     private static final Map<String, RegistryObject<PlantBlock>> PLANT = new LinkedHashMap<>();
+    private static final Map<String, RegistryObject<Block>> STOCK = new LinkedHashMap<>();
     static {
         for (String metal : new String[]{"uranium", "thorium"}) {
-            block(metal + "_block", () -> new Block(Block.Properties.copy(net.minecraft.world.level.block.Blocks.IRON_BLOCK)));
+            String name = metal + "_block";
+            var stock = BLOCKS.register(name, () -> new Block(Block.Properties.copy(net.minecraft.world.level.block.Blocks.IRON_BLOCK)));
+            STOCK.put(name, stock);
+            ITEMS.register(name, () -> new BlockItem(stock.get(), new Item.Properties()) {
+                @Override public boolean onEntityItemUpdate(ItemStack stack, ItemEntity drop) { return updateDroppedStock(stack, drop); }
+            });
         }
         Catalog.DATA.blocks().forEach((name, part) -> PLANT.put(name, block(name, () -> new PlantBlock(name, part))));
         for (String name : Catalog.DATA.items()) ITEMS.register(name, () -> new Item(new Item.Properties()) {
-            @Override public boolean onEntityItemUpdate(net.minecraft.world.item.ItemStack stack, net.minecraft.world.entity.item.ItemEntity drop) {
-                if (!drop.level().isClientSide && drop.tickCount % 20 == 0)
-                    Radiation.release(drop.level(),drop.blockPosition(),Radiation.activity(stack));
-                return false;
-            }
+            @Override public boolean onEntityItemUpdate(ItemStack stack, ItemEntity drop) { return updateDroppedStock(stack, drop); }
         });
         for (String name : Catalog.DATA.fluids()) {
             if (name.equals("high_pressure_steam") || name.equals("exhaust_steam")) continue;
@@ -80,6 +84,14 @@ public final class NuclearContent {
     public static final RegistryObject<BlockEntityType<PlantEntity>> PLANT_ENTITY = ENTITIES.register("plant_part",
             () -> BlockEntityType.Builder.of(PlantEntity::new, PLANT.values().stream().map(RegistryObject::get).toArray(Block[]::new)).build(null));
     public static PlantBlock plant(String name) { return PLANT.get(name).get(); }
+
+    private static boolean updateDroppedStock(ItemStack stack, ItemEntity drop) {
+        if (!drop.level().isClientSide && drop.tickCount % 20 == 0) {
+            double activity = Radiation.activity(stack);
+            if (activity > 0) Radiation.release(drop.level(), drop.blockPosition(), activity);
+        }
+        return false;
+    }
 
     public static TurbineBlock turbine(TurbinePart part) {
         return TURBINE.get(part).get();
@@ -136,6 +148,7 @@ public final class NuclearContent {
             event.accept(COUPLING.get());
             PLANT.values().forEach(event::accept);
         } else if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
+            STOCK.values().forEach(event::accept);
             Catalog.DATA.items().forEach(name -> event.accept(Catalog.item(name)));
         }
     }

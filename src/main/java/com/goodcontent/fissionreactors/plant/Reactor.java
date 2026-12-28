@@ -60,6 +60,18 @@ final class Reactor {
             }
         }
         sparsity=geometry.sparsity(clusters.stream().filter(c->c.connected).mapToInt(c->c.parts.size()).sum());
+
+        // A previously valid sink can still be hot after SCRAM, a rebuild or a reload.
+        // Keep it in physical safety accounting without linking active clusters through invalid sinks.
+        var retired=new LinkedHashSet<PlantEntity>();
+        for(var p:machine.all("cooling")) if(p.heat>0 && !geometry.cooling.contains(p)) retired.add(p);
+        for(var start:new ArrayList<>(retired)) if(retired.remove(start)) {
+            var c=new Cluster();clusters.add(c);c.parts.add(start);
+            for(int i=0;i<c.parts.size();i++) for(var d:Direction.values()) {
+                var near=machine.parts.get(c.parts.get(i).getBlockPos().relative(d));
+                if(near!=null && retired.remove(near)) c.parts.add(near);
+            }
+        }
     }
     private void feed(PlantEntity p,boolean stop) {
         var rod=p.rod;
@@ -132,14 +144,14 @@ final class Reactor {
         var core=machine.control;
         double before=core.heat;
         for(var c:clusters) {
-            double raw=0,effective=0,stored=0,residualHeat=0;
+            double raw=0,effective=0,stored=0,storedUseful=0,residualHeat=0;
             for(var p:c.parts) {
-                stored+=p.heat;
+                stored+=p.heat;storedUseful+=p.usefulHeat;
                 if(p.rod!=null) {
                     var rod=p.rod;
                     if(rod.running) {
                         running++;
-                        double heat=rod.fuel.heat()*geometry.multipliers.getOrDefault(p,0);
+                        double heat=rod.fuel.heat()*geometry.heatMultiplier(p);
                         raw+=heat;effective+=heat*rod.fuel.efficiency()*geometry.effectiveness(p);
                         emission+=rod.fuel.radiation();
                     }
@@ -173,14 +185,16 @@ final class Reactor {
             raw+=residualHeat;
             // Cluster-local excess cannot be siphoned by a thermal port. Only useful heat transported
             // through a valid, casing-connected cooling path reaches the common coolant buffer.
-            double carried=Math.min(raw+stored,rate);
-            double useful=raw==0?carried:Math.min(raw,carried)*effective/raw+Math.max(0,carried-raw);
-            core.heat+=useful;
-            double excess=stored+raw-carried;
-            if(excess>0 || stored>0) {
-                excess=emergency(excess);
-                if(excess>=32000.0*c.parts.size()) { melt(c.parts);return; }
-                for(var p:c.parts) { p.heat=excess/c.parts.size();p.setChanged(); }
+            var moved=ReactorHeat.cool(new ReactorHeat(raw,effective),new ReactorHeat(stored,storedUseful),rate);
+            core.heat+=moved.delivered();
+            var excess=moved.remaining();
+            if(excess.physical()>0 || stored>0) {
+                excess=excess.afterEmergency(emergency(excess.physical()));
+                if(excess.physical()>=32000.0*c.parts.size()) { melt(c.parts);return; }
+                double physical=excess.physical()/c.parts.size(), useful=excess.useful()/c.parts.size();
+                for(var p:c.parts) if(p.heat!=physical || p.usefulHeat!=useful) {
+                    p.heat=physical;p.usefulHeat=useful;p.setChanged();
+                }
             }
         }
         if(emission>0) Radiation.release(core.getLevel(),core.getBlockPos(),emission);

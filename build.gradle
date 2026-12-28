@@ -15,7 +15,7 @@ def heatJar = new File(heatDir, "create-heat-pipes-and-coolant-loops-${heat_vers
 if (!heatJar.isFile()) throw new GradleException("Missing Heat Pipes & Coolant Loops provider: ${heatJar}")
 
 def generateNuclearData = tasks.register('generateNuclearData', Exec) {
-    inputs.files('tools/resources.py', 'tools/neohaul.json', 'tools/turbine-lang.json')
+    inputs.files('tools/resources.py', 'tools/nuclear_data_io.py', 'tools/neohaul.json', 'tools/turbine-lang.json')
     inputs.files('tools/ponder.py', 'tools/ponder_workshop.py', 'src/gameTest/resources/reference/reactor-grids.json')
     inputs.dir('src/main/resources/assets/fission_reactors/blockstates')
     outputs.dir(layout.buildDirectory.dir('generated/nuclear'))
@@ -101,7 +101,7 @@ tasks.register('verifyNuclearRecipes', Exec) {
 tasks.named('check') { dependsOn 'gameTestClasses', 'clientTestClasses', 'verifyNuclearRecipes' }
 
 // 1.20.1's SNBT fallback reads from disk, not the mod resource path.
-def prepareTemplates = tasks.register('prepareGameTestStructures', Copy) {
+def prepareTemplates = tasks.register('prepareGameTestStructures', Sync) {
     from 'src/gameTest/resources/gameteststructures'
     into 'run/gameTestServer/gameteststructures'
 }

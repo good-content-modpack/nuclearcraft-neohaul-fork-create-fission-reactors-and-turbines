@@ -31,7 +31,7 @@ public final class PlantEntity extends AbstractCuboidMultiblockPart<PlantControl
     final ItemStackHandler items;
     final FuelState rod;
     boolean output;
-    double heat;
+    double heat, usefulHeat;
     ExchangerEscrow.Source exchangeSource;
     long irradiation;
     String target="";
@@ -82,10 +82,13 @@ public final class PlantEntity extends AbstractCuboidMultiblockPart<PlantControl
     }
     Component status() {
         if (tank!=null || items!=null) {
-            StringBuilder text=new StringBuilder(output?"Output":"Input");
-            if(tank!=null && !tank.isEmpty()) text.append(": ").append(tank.getFluidAmount()).append(" mB ").append(tank.getFluid().getDisplayName().getString());
-            if(items!=null) for(int i=0;i<items.getSlots();i++) if(!items.getStackInSlot(i).isEmpty()) text.append(" | ").append(items.getStackInSlot(i));
-            return Component.literal(text.toString());
+            var text=Component.literal(output?"Output":"Input");
+            if(tank!=null && !tank.isEmpty()) PortInteraction.appendFluid(text,tank.getFluidAmount(),tank.getFluid().getDisplayName());
+            if(items!=null) for(int i=0;i<items.getSlots();i++) {
+                var stack=items.getStackInSlot(i);
+                if(!stack.isEmpty()) PortInteraction.appendItem(text,stack.getCount(),stack.getHoverName());
+            }
+            return text;
         }
         if(role.equals("monitor") && level instanceof net.minecraft.server.level.ServerLevel world) {
             double ambient=com.goodcontent.fissionreactors.Radiation.ambient(world,worldPosition);
@@ -101,6 +104,7 @@ public final class PlantEntity extends AbstractCuboidMultiblockPart<PlantControl
         if(rod!=null) tag.put("Fuel",rod.save());
         if(switchable()) tag.putBoolean("Output",output);
         if(heat>0) tag.putDouble("Heat",heat); else tag.remove("Heat");
+        if(part.interior() && !part.exchanger()) ReactorHeat.saveUseful(tag,heat,usefulHeat);
         if(heat>0 && exchangeSource!=null) tag.put("ExchangeSource",exchangeSource.save()); else tag.remove("ExchangeSource");
         if(!target.isEmpty()) { tag.putString("Target",target);tag.putLong("Irradiation",irradiation); }
         return tag;
@@ -112,6 +116,10 @@ public final class PlantEntity extends AbstractCuboidMultiblockPart<PlantControl
         if(rod!=null && tag.contains("Fuel")) rod.load(tag.getCompound("Fuel"));
         if(switchable()) output=tag.getBoolean("Output");
         heat=tag.getDouble("Heat");
+        if(part.interior() && !part.exchanger()) {
+            if(!Double.isFinite(heat) || heat<0) heat=0;
+            usefulHeat=ReactorHeat.loadUseful(tag,heat);
+        }
         exchangeSource=part.exchanger() && role.equals("control") && heat>0
             ? ExchangerEscrow.Source.load(tag.getCompound("ExchangeSource")) : null;
         target=tag.getString("Target");irradiation=tag.getLong("Irradiation");
